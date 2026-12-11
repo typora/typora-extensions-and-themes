@@ -1,0 +1,112 @@
+/* Only paint existing boxes. Typora owns document measurement and scrolling. */
+:is(.ty-document .md-table, .typora-export .md-table-grid) th {
+  color: var(--theme-heading, #0B2B86);
+}
+
+:is(.ty-document, .typora-export) .md-toc {
+  background-color: var(--theme-code-bg, #F3F6FD);
+  box-shadow: inset 0 0 0 1px var(--theme-border, #BCCAE6);
+}
+
+:is(.ty-document, .typora-export) .md-toc-inner,
+:is(.ty-document, .typora-export) .md-footnote {
+  color: var(--theme-link, #164998);
+}
+
+:is(.ty-document .md-math-block, .typora-export .math-display) {
+  background-color: var(--theme-bg, #FDFDFE);
+  outline: 1px solid var(--theme-border, #BCCAE6);
+  outline-offset: -1px;
+}
+
+:is(.ty-document .md-diagram-panel, .typora-export .md-diagram-export) {
+  background-color: var(--theme-bg, #FDFDFE);
+  color: var(--theme-text, #253247);
+}
+
+/* Pele lays out the SVG before CSS applies. Only override its paint tokens. */
+:is(.ty-document, .typora-export) .md-diagram-svg.pele {
+  /* These two tokens have inline values in Typora 2 beta. */
+  --pele-line: #345A95 !important;
+  --pele-border: #7893C0 !important;
+  --pele-accent: #0032A0;
+  --pele-series-1: #2058BC;
+  --pele-series-2: #13845D;
+  --pele-series-3: #A66B10;
+  --pele-series-4: #7752BC;
+  --pele-series-5: #576C8D;
+  --pele-series-6: #127688;
+  --pele-series-7: #AD3B58;
+  --pele-series-8: #5E701F;
+}
+
+:is(.ty-document, .typora-export) .md-alert-note {
+  --blueprint-alert-accent: var(--theme-alert-note);
+  background-color: #EFF5FE;
+}
+
+:is(.ty-document, .typora-export) .md-alert-tip {
+  --blueprint-alert-accent: var(--theme-alert-tip);
+  background-color: #EDF7F0;
+}
+
+:is(.ty-document, .typora-export) .md-alert-important {
+  --blueprint-alert-accent: var(--theme-alert-important);
+  background-color: #F4F0FC;
+}
+
+:is(.ty-document, .typora-export) .md-alert-warning {
+  --blueprint-alert-accent: var(--theme-alert-warning);
+  background-color: #FFF7E7;
+}
+
+:is(.ty-document, .typora-export) .md-alert-caution {
+  --blueprint-alert-accent: var(--theme-alert-caution);
+  background-color: #FDF0F2;
+}
+
+/* Standalone HTML lacks some of the editor's layout rules for these blocks. */
+.typora-export .md-toc {
+  padding: 0.65em 1em;
+}
+
+.typora-export .md-toc-item {
+  display: block;
+  padding-inline-start: calc(var(--md-toc-depth, 0) * 1em);
+}
+
+.typora-export .md-list-task {
+  list-style: none;
+}
+
+.typora-export .md-task-list-item > .md-task-list-control {
+  accent-color: var(--theme-accent, #0032A0);
+  margin-inline-end: 0.5em;
+}
+
+.typora-export .md-task-list-control + .md-p {
+  display: inline;
+}
+
+.typora-export .md-alert {
+  border-inline-start-color: var(--blueprint-alert-accent, var(--theme-accent));
+}
+
+.typora-export .md-alert .md-alert-title {
+  color: var(--blueprint-alert-accent, var(--theme-accent));
+}
+
+.typora-export .md-alert-title[aria-label] > .md-alert-text-container::after {
+  content: none;
+}
+
+.typora-export .md-alert-title[aria-label]::after {
+  content: attr(aria-label);
+  margin-inline-start: 0.45em;
+}
+
+@media print {
+  :is(.ty-document, .typora-export) .md-toc {
+    box-shadow: none;
+  }
+}

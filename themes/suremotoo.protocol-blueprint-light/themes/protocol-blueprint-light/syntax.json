@@ -1,0 +1,372 @@
+{
+  "name": "Protocol Blueprint Light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#F3F6FD",
+    "editor.foreground": "#253247"
+  },
+  "tokenColors": [
+    {
+      "name": "Blueprint annotations",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#53647D",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Protocol keywords",
+      "scope": [
+        "keyword",
+        "storage"
+      ],
+      "settings": {
+        "foreground": "#08754B",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Payload strings",
+      "scope": [
+        "string",
+        "string.quoted",
+        "markup.inline.raw"
+      ],
+      "settings": {
+        "foreground": "#946400",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Numbers and constants",
+      "scope": [
+        "constant.numeric",
+        "constant.language",
+        "constant.character"
+      ],
+      "settings": {
+        "foreground": "#91501D",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Types and interfaces",
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "support.type",
+        "support.class"
+      ],
+      "settings": {
+        "foreground": "#185B95",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Functions and methods",
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "variable.function"
+      ],
+      "settings": {
+        "foreground": "#6842AD",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Identifiers",
+      "scope": [
+        "variable",
+        "meta.definition.variable"
+      ],
+      "settings": {
+        "foreground": "#253247",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Parameters",
+      "scope": [
+        "variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#334C70",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Properties",
+      "scope": [
+        "variable.other.property",
+        "variable.other.object.property",
+        "meta.object-literal.key",
+        "support.type.property-name"
+      ],
+      "settings": {
+        "foreground": "#086574",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Tags",
+      "scope": [
+        "entity.name.tag"
+      ],
+      "settings": {
+        "foreground": "#0032A0",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Attributes",
+      "scope": [
+        "entity.other.attribute-name"
+      ],
+      "settings": {
+        "foreground": "#086574",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Punctuation",
+      "scope": [
+        "punctuation"
+      ],
+      "settings": {
+        "foreground": "#53647D",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Operators",
+      "scope": [
+        "keyword.operator"
+      ],
+      "settings": {
+        "foreground": "#3D4F6A",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Escapes",
+      "scope": [
+        "constant.character.escape"
+      ],
+      "settings": {
+        "foreground": "#086574",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Heading",
+      "scope": [
+        "markup.heading",
+        "entity.name.section"
+      ],
+      "settings": {
+        "foreground": "#0032A0",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Bold",
+      "scope": [
+        "markup.bold"
+      ],
+      "settings": {
+        "foreground": "#0B2B86",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Italic",
+      "scope": [
+        "markup.italic"
+      ],
+      "settings": {
+        "foreground": "#0B2B86",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Links",
+      "scope": [
+        "markup.underline.link",
+        "string.other.link"
+      ],
+      "settings": {
+        "foreground": "#0032A0",
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "name": "Access and storage modifiers",
+      "scope": [
+        "storage.modifier",
+        "keyword.other.import",
+        "keyword.other.package",
+        "keyword.control.import",
+        "keyword.control.export",
+        "keyword.control.from",
+        "keyword.control.as"
+      ],
+      "settings": {
+        "foreground": "#28558B",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Type and function declaration words",
+      "scope": [
+        "storage.type.class",
+        "storage.type.interface",
+        "storage.type.enum",
+        "storage.type.function",
+        "storage.type.type",
+        "storage.type.namespace",
+        "storage.type.internaldeclaration",
+        "storage.modifier.class.java",
+        "storage.modifier.interface.java",
+        "storage.modifier.enum.java",
+        "storage.modifier.record.java"
+      ],
+      "settings": {
+        "foreground": "#08754B",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Primitive and return types",
+      "scope": [
+        "storage.type.primitive",
+        "storage.type.primitive.array",
+        "storage.type.numeric",
+        "support.type.primitive"
+      ],
+      "settings": {
+        "foreground": "#6842AD",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Java generic arguments",
+      "scope": [
+        "storage.type.generic.java"
+      ],
+      "settings": {
+        "foreground": "#08754B",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Java generic brackets",
+      "scope": [
+        "punctuation.bracket.angle.java"
+      ],
+      "settings": {
+        "foreground": "#65718A",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Java declaration words in native declaration context",
+      "scope": [
+        "meta.class.identifier.java storage.modifier.java",
+        "meta.record.identifier.java storage.modifier.java"
+      ],
+      "settings": {
+        "foreground": "#08754B",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Java container and nominal types",
+      "scope": [
+        "storage.type.java",
+        "storage.type.object.array.java"
+      ],
+      "settings": {
+        "foreground": "#185B95",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Java access and import keywords",
+      "scope": [
+        "storage.modifier.java",
+        "keyword.other.import.java",
+        "keyword.other.package.java"
+      ],
+      "settings": {
+        "foreground": "#946400",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Java primitive return types",
+      "scope": [
+        "storage.type.primitive.java",
+        "storage.type.primitive.array.java"
+      ],
+      "settings": {
+        "foreground": "#185B95",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Java package and import paths",
+      "scope": [
+        "storage.modifier.import.java",
+        "storage.modifier.package.java"
+      ],
+      "settings": {
+        "foreground": "#334C70",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Annotations and decorators",
+      "scope": [
+        "storage.type.annotation",
+        "entity.name.type.annotation",
+        "meta.decorator variable.other.readwrite"
+      ],
+      "settings": {
+        "foreground": "#086574"
+      }
+    },
+    {
+      "name": "YAML keys and JSON properties",
+      "scope": [
+        "entity.name.tag.yaml",
+        "support.type.property-name.json"
+      ],
+      "settings": {
+        "foreground": "#185B95"
+      }
+    },
+    {
+      "name": "Diff insertion",
+      "scope": [
+        "markup.inserted"
+      ],
+      "settings": {
+        "foreground": "#08754B"
+      }
+    },
+    {
+      "name": "Diff deletion and invalid tokens",
+      "scope": [
+        "markup.deleted",
+        "invalid"
+      ],
+      "settings": {
+        "foreground": "#A52D46"
+      }
+    }
+  ]
+}

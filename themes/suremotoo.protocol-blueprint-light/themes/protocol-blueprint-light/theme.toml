@@ -1,0 +1,195 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Protocol Blueprint Light"
+version = "1.0.2"
+author = "Suremotoo"
+description = "A light blueprint theme for technical writing, with cobalt accents and a quiet paper background."
+color-scheme = "light"
+css = "theme.css"
+
+[vars]
+body-font = '"Zenbones Slab", "PingFang SC", "Noto Sans CJK SC", "Songti SC", Georgia, serif'
+heading-font = "$body-font"
+mono-font = '"Zenbones Mono", "Fantasque Sans Mono", "SF Mono", Menlo, Consolas, monospace'
+font-size = "17px"
+font-weight = 700
+line-height = 1.68
+letter-spacing = "0"
+content-width = "760px"
+paragraph-spacing = "0.82em"
+bg = "#FDFDFE"
+text = "#253247"
+heading = "#0B2B86"
+muted = "#53647D"
+accent = "#0032A0"
+link = "#164998"
+syntax-marker = "#53647D"
+surface = "#EDF3FE"
+surface-hover = "#E8EEFC"
+code-bg = "#F3F6FD"
+inline-code-bg = "#EDF3FE"
+border = "#BCCAE6"
+highlight = "#FFD97659"
+selection = "#BDD4FFB3"
+block-selection = "#E5EDFF"
+caret = "#0032A0"
+del = "#785066"
+placeholder = "#53647D"
+alert-note = "#185B95"
+alert-tip = "#08754B"
+alert-important = "#6842AD"
+alert-warning = "#885900"
+alert-caution = "#A52D46"
+
+[syntax]
+light = "syntax.json"
+
+[elements.headings]
+weight = 800
+line-height = 1.27
+letter-spacing = "0"
+
+[elements.h1]
+size = "2.2em"
+margin = ["1.08em", "0.48em"]
+rule = "below"
+rule-color = "#7E9BCF"
+
+[elements.h2]
+size = "1.62em"
+margin = ["1.25em", "0.42em"]
+rule = "below"
+rule-color = "$border"
+
+[elements.h3]
+size = "1.28em"
+margin = ["1.18em", "0.35em"]
+color = "#123B89"
+
+[elements.h4]
+size = "1.12em"
+color = "#24477F"
+
+[elements.h5]
+size = "1em"
+color = "#334C70"
+
+[elements.h6]
+size = "0.94em"
+color = "$muted"
+
+[elements.strong]
+color = "#1D2D50"
+weight = 800
+
+[elements.link]
+underline = "always"
+
+[elements.blockquote]
+style = "bar"
+bar-width = "3px"
+bar-color = "#7393C9"
+color = "#334C70"
+bg = "#F3F6FD"
+italic = false
+
+[elements.code-block]
+style = "card"
+color = "$text"
+border = "$border"
+radius = "6px"
+font-size = "0.88em"
+
+[elements.inline-code]
+color = "#164998"
+border = "#DCE5F6"
+radius = "4px"
+
+[elements.table]
+style = "grid"
+border = "$border"
+header-bg = "#E8EEFC"
+header-transform = "none"
+stripe = "#F5F8FE"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[elements.list]
+marker-color = "#345A95"
+
+[chrome]
+sidebar-bg = "#F3F6FD"
+page-bg = "$bg"
+detail-bg = "#F3F6FD"
+text = "$text"
+text-muted = "$muted"
+text-faint = "$muted"
+accent = "$accent"
+divider = "$border"
+border = "$border"
+hover-bg = "$surface"
+active-bg = "#DCE7FC"
+panel-bg = "$bg"
+panel-border = "$border"
+tree-fg = "$text"
+tree-dir-fg = "#24477F"
+tree-icon = "#456390"
+tree-selected-bg = "#DEE8FB"
+tree-selected-fg = "$heading"
+
+[[fonts]]
+family = "Zenbones Slab"
+src = "fonts/Zenbones-Slab-Bold.woff2"
+weight = 700
+style = "normal"
+unicode-range = "U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F"
+
+[[fonts]]
+family = "Zenbones Slab"
+src = "fonts/Zenbones-Slab-BoldItalic.woff2"
+weight = 700
+style = "italic"
+unicode-range = "U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F"
+
+[[fonts]]
+family = "Zenbones Slab"
+src = "fonts/Zenbones-Slab-ExtraBold.woff2"
+weight = 800
+style = "normal"
+unicode-range = "U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F"
+
+[[fonts]]
+family = "Zenbones Slab"
+src = "fonts/Zenbones-Slab-ExtraBoldItalic.woff2"
+weight = 800
+style = "italic"
+unicode-range = "U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F"
+
+[[fonts]]
+family = "Zenbones Mono"
+src = "fonts/Zenbones-Mono-Regular.woff2"
+weight = 400
+style = "normal"
+unicode-range = "U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F"
+
+[[fonts]]
+family = "Zenbones Mono"
+src = "fonts/Zenbones-Mono-Italic.woff2"
+weight = 400
+style = "italic"
+unicode-range = "U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F"
+
+[[fonts]]
+family = "Zenbones Mono"
+src = "fonts/Zenbones-Mono-Bold.woff2"
+weight = 700
+style = "normal"
+unicode-range = "U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F"
+
+[[fonts]]
+family = "Zenbones Mono"
+src = "fonts/Zenbones-Mono-BoldItalic.woff2"
+weight = 700
+style = "italic"
+unicode-range = "U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F"
