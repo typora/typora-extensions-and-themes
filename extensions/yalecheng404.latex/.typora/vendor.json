@@ -1,0 +1,26 @@
+{
+  "themes/latex/fonts/lmmono10-italic.otf": {
+    "built": "Unmodified OTF file extracted from the GUST Latin Modern 2.007 OpenType archive at https://www.gust.org.pl/projects/e-foundry/latin-modern/download/Latin_Modern-otf-2_007-31_03_2026.zip",
+    "sha256": "b85836a234e898c19cdce32b260b5fe1a250048d7315a8fe5d38aabd1029d0d3"
+  },
+  "themes/latex/fonts/lmmono10-regular.otf": {
+    "built": "Unmodified OTF file extracted from the GUST Latin Modern 2.007 OpenType archive at https://www.gust.org.pl/projects/e-foundry/latin-modern/download/Latin_Modern-otf-2_007-31_03_2026.zip",
+    "sha256": "93dbe7d8918ea67cbfc79ae6f9ff6da39e4dc60dd537cb8bcecc86c7b71f6766"
+  },
+  "themes/latex/fonts/lmroman10-bold.otf": {
+    "built": "Unmodified OTF file extracted from the GUST Latin Modern 2.007 OpenType archive at https://www.gust.org.pl/projects/e-foundry/latin-modern/download/Latin_Modern-otf-2_007-31_03_2026.zip",
+    "sha256": "179c69246a2ba9955bd102a885940c68f94f124e4748ad6d66f98555c9f48af1"
+  },
+  "themes/latex/fonts/lmroman10-bolditalic.otf": {
+    "built": "Unmodified OTF file extracted from the GUST Latin Modern 2.007 OpenType archive at https://www.gust.org.pl/projects/e-foundry/latin-modern/download/Latin_Modern-otf-2_007-31_03_2026.zip",
+    "sha256": "b3a112282e313b4929022216bce6f01aec052d98718f4189189dc4ef4d69a47f"
+  },
+  "themes/latex/fonts/lmroman10-italic.otf": {
+    "built": "Unmodified OTF file extracted from the GUST Latin Modern 2.007 OpenType archive at https://www.gust.org.pl/projects/e-foundry/latin-modern/download/Latin_Modern-otf-2_007-31_03_2026.zip",
+    "sha256": "1478f83a29e2c3d3e4c4c6f2fda7ebfd87ef42d3c6c6173ab8682a6c135e48fd"
+  },
+  "themes/latex/fonts/lmroman10-regular.otf": {
+    "built": "Unmodified OTF file extracted from the GUST Latin Modern 2.007 OpenType archive at https://www.gust.org.pl/projects/e-foundry/latin-modern/download/Latin_Modern-otf-2_007-31_03_2026.zip",
+    "sha256": "c8ba7614bebcc097f28a10087da9c9b102be3bfb22b9cbece4827ddabb00e3a8"
+  }
+}

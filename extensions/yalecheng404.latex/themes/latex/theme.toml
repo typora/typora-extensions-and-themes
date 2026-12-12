@@ -1,0 +1,171 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "LaTeX"
+author = "Keldos-Li and contributors"
+description = "中文 LaTeX 风格排版，适用于课程论文和实验报告"
+color-scheme = "auto"
+css = "theme.css"
+
+[vars]
+body-font = '"Latin Modern Roman", "Times New Roman", Times, "Family Song", "家族宋", "Songti SC", "宋体-简", STSong, "华文宋体", SimSun, "Noto Serif CJK SC", "Noto Serif SC", serif'
+heading-font = '"Latin Modern Roman", "Times New Roman", Times, "方正公文黑体", FZDocHei, "华文黑体", STHeiti, "Heiti SC", SimHei, "Noto Sans CJK SC", "Noto Sans SC", sans-serif'
+mono-font = '"Latin Modern Mono", Menlo, Consolas, "Courier New", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", monospace'
+latin-font = '"Latin Modern Roman", "Times New Roman", Times'
+kai-font = '"方正公文楷体", FZDocKai, "华文楷体", STKaiti, "Kaiti SC", KaiTi, "Noto Serif CJK SC", "Noto Serif SC"'
+fangsong-font = '"方正公文仿宋", FZDocFangSong, "华文仿宋", STFangsong, FangSong, "Noto Serif CJK SC", "Noto Serif SC"'
+font-size = "9.5pt"
+line-height = 1.618
+content-width = "643px"
+paragraph-spacing = "1em"
+text-align = "left"
+
+[vars.light]
+bg = "#ffffff"
+text = "#333333"
+heading = "#222222"
+accent = "#2e67d3"
+muted = "#626262"
+border = "#c8c8c8"
+surface = "#f3f4f5"
+selection = "#c9dafb"
+code-bg = "#f5f5f5"
+inline-code-bg = "#fefefe"
+inline-code-text = "#3c70c6"
+inline-code-border = "#c8d3df"
+table-rule = "#5c5c5c"
+cover-ink = "#17365b"
+
+[vars.dark]
+bg = "#1e1e1e"
+text = "#dcdcdc"
+heading = "#dddddd"
+accent = "#8bb1f9"
+muted = "#b5b5b5"
+border = "#686868"
+surface = "#282828"
+selection = "#9ab1cf66"
+code-bg = "#242424"
+inline-code-bg = "#161616"
+inline-code-text = "#8bb1f9"
+inline-code-border = "#535353"
+table-rule = "#aaaaaa"
+cover-ink = "#c5d8f2"
+
+[elements.headings]
+align = "left"
+color = "$heading"
+weight = 700
+
+[elements.h1]
+align = "center"
+size = "1.9em"
+margin = ["1em", "0.6em"]
+rule = "none"
+
+[elements.h2]
+size = "1.5em"
+margin = ["1em", "0.5em"]
+rule = "none"
+
+[elements.h3]
+size = "1.25em"
+margin = ["0.85em", "0.4em"]
+
+[elements.h4]
+size = "1.15em"
+
+[elements.h5]
+size = "1.10em"
+
+[elements.h6]
+size = "1.05em"
+
+[elements.blockquote]
+style = "bar"
+bar-width = "4px"
+bar-color = "$border"
+color = "$text"
+bg = "transparent"
+indent = "1em"
+
+[elements.table]
+style = "plain"
+border = "$table-rule"
+header-bg = "transparent"
+
+[elements.code-block]
+style = "flat"
+bg = "$code-bg"
+color = "$text"
+
+[elements.inline-code]
+bg = "$inline-code-bg"
+color = "$inline-code-text"
+border = "$inline-code-border"
+radius = "2px"
+
+[elements.link]
+color = "$accent"
+underline = "hover"
+
+[elements.strong]
+weight = 900
+
+[elements.list]
+marker-color = "$text"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[layout]
+editor = "card"
+
+[chrome]
+surface-radius = "2px"
+surface-inset = "8px"
+surface-shadow = "lg"
+
+[chrome.light]
+window-bg = "#ebedef"
+sidebar-bg = "#f3f4f5"
+
+[chrome.dark]
+window-bg = "#171717"
+sidebar-bg = "#282828"
+
+[syntax]
+light = "github-light"
+dark = "github-dark"
+
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/lmroman10-regular.otf"
+weight = 400
+
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/lmroman10-bold.otf"
+weight = 700
+
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/lmroman10-italic.otf"
+weight = 400
+style = "italic"
+
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/lmroman10-bolditalic.otf"
+weight = 700
+style = "italic"
+
+[[fonts]]
+family = "Latin Modern Mono"
+src = "fonts/lmmono10-regular.otf"
+weight = 400
+
+[[fonts]]
+family = "Latin Modern Mono"
+src = "fonts/lmmono10-italic.otf"
+weight = 400
+style = "italic"
