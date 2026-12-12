@@ -17,7 +17,7 @@
 .latex-title,
 .latex-subtitle {
   font-family: var(--ty-heading-font, serif);
-  font-weight: 700;
+  font-weight: var(--ty-heading-weight, 500);
 }
 
 .latex-title {
@@ -34,6 +34,7 @@
 
 :root[data-ty-table="plain"] :is(.ty-document, .typora-export-content) .md-table th {
   font-family: var(--ty-heading-font, serif);
+  font-weight: var(--ty-heading-weight, 500);
 }
 
 :root[data-ty-table="plain"] .ty-document .md-table th {
@@ -205,7 +206,7 @@
 }
 
 .latex-cover-fields dt {
-  font-weight: 700;
+  font-weight: var(--ty-strong-weight, 600);
 }
 
 .latex-cover-fields dd {

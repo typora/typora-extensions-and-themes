@@ -6,13 +6,14 @@ color-scheme = "auto"
 css = "theme.css"
 
 [vars]
-body-font = '"Latin Modern Roman", "Times New Roman", Times, "Family Song", "家族宋", "Songti SC", "宋体-简", STSong, "华文宋体", SimSun, "Noto Serif CJK SC", "Noto Serif SC", serif'
-heading-font = '"Latin Modern Roman", "Times New Roman", Times, "方正公文黑体", FZDocHei, "华文黑体", STHeiti, "Heiti SC", SimHei, "Noto Sans CJK SC", "Noto Sans SC", sans-serif'
+body-font = '"Latin Modern Roman", "Times New Roman", Times, "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "宋体-简", SimSun, STSong, "华文宋体", "Family Song", "家族宋", serif'
+heading-font = '"Latin Modern Roman", "Times New Roman", Times, "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Heiti SC", STHeiti, "华文黑体", SimHei, sans-serif'
 mono-font = '"Latin Modern Mono", Menlo, Consolas, "Courier New", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", monospace'
 latin-font = '"Latin Modern Roman", "Times New Roman", Times'
 kai-font = '"方正公文楷体", FZDocKai, "华文楷体", STKaiti, "Kaiti SC", KaiTi, "Noto Serif CJK SC", "Noto Serif SC"'
 fangsong-font = '"方正公文仿宋", FZDocFangSong, "华文仿宋", STFangsong, FangSong, "Noto Serif CJK SC", "Noto Serif SC"'
-font-size = "9.5pt"
+font-size = "11pt"
+font-weight = 400
 line-height = 1.618
 content-width = "643px"
 paragraph-spacing = "1em"
@@ -53,7 +54,7 @@ cover-ink = "#c5d8f2"
 [elements.headings]
 align = "left"
 color = "$heading"
-weight = 700
+weight = 500
 
 [elements.h1]
 align = "center"
@@ -108,7 +109,7 @@ color = "$accent"
 underline = "hover"
 
 [elements.strong]
-weight = 900
+weight = 600
 
 [elements.list]
 marker-color = "$text"
