@@ -1,8 +1,4 @@
-:is(.ty-document, .typora-export-content) .md-h4 {
-  font-family: var(--theme-latin-font), var(--theme-kai-font), serif;
-}
-
-:is(.ty-document, .typora-export-content) :is(.md-h5, .md-h6, .md-blockquote) {
+:is(.ty-document, .typora-export-content) .md-blockquote {
   font-family: var(--theme-latin-font), var(--theme-fangsong-font), serif;
 }
 
@@ -17,15 +13,16 @@
 .latex-title,
 .latex-subtitle {
   font-family: var(--ty-heading-font, serif);
-  font-weight: var(--ty-heading-weight, 500);
+  font-weight: var(--ty-heading-weight, 700);
+  line-height: var(--ty-heading-line-height, 1.5);
 }
 
 .latex-title {
-  font-size: var(--ty-h1-size, 1.9em);
+  font-size: var(--ty-h1-size, 22pt);
 }
 
 .latex-subtitle {
-  font-size: var(--ty-h3-size, 1.25em);
+  font-size: var(--ty-h2-size, 16pt);
 }
 
 :is(.ty-document, .typora-export-content) .md-table {
@@ -34,7 +31,7 @@
 
 :root[data-ty-table="plain"] :is(.ty-document, .typora-export-content) .md-table th {
   font-family: var(--ty-heading-font, serif);
-  font-weight: var(--ty-heading-weight, 500);
+  font-weight: var(--ty-heading-weight, 700);
 }
 
 :root[data-ty-table="plain"] .ty-document .md-table th {
@@ -139,7 +136,10 @@
   }
 
   .typora-export-content .md-table {
+    break-before: avoid-page;
     break-inside: avoid-page;
+    border-block: 1.2pt solid var(--theme-table-rule);
+    box-shadow: none;
   }
 }
 
@@ -150,13 +150,9 @@
   text-align: center;
 }
 
-.latex-cover-university,
-.latex-cover-title {
+.latex-cover-university {
   font-family: var(--ty-heading-font, serif);
   font-weight: 400;
-}
-
-.latex-cover-university {
   color: var(--theme-cover-ink);
   font-size: 26pt;
   line-height: 1.2;
@@ -189,8 +185,10 @@
 .latex-cover-title {
   max-width: 130mm;
   margin: 2mm auto 0;
-  font-size: 21pt;
-  line-height: 1.35;
+  font-family: var(--ty-heading-font, serif);
+  font-size: var(--ty-h1-size, 22pt);
+  font-weight: var(--ty-heading-weight, 700);
+  line-height: var(--ty-heading-line-height, 1.5);
   overflow-wrap: anywhere;
 }
 
@@ -206,7 +204,7 @@
 }
 
 .latex-cover-fields dt {
-  font-weight: var(--ty-strong-weight, 600);
+  font-weight: var(--ty-strong-weight, 700);
 }
 
 .latex-cover-fields dd {

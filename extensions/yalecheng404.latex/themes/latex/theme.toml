@@ -10,11 +10,10 @@ body-font = '"Latin Modern Roman", "Times New Roman", Times, "Noto Serif SC", "N
 heading-font = '"Latin Modern Roman", "Times New Roman", Times, "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Heiti SC", STHeiti, "华文黑体", SimHei, sans-serif'
 mono-font = '"Latin Modern Mono", Menlo, Consolas, "Courier New", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", monospace'
 latin-font = '"Latin Modern Roman", "Times New Roman", Times'
-kai-font = '"方正公文楷体", FZDocKai, "华文楷体", STKaiti, "Kaiti SC", KaiTi, "Noto Serif CJK SC", "Noto Serif SC"'
 fangsong-font = '"方正公文仿宋", FZDocFangSong, "华文仿宋", STFangsong, FangSong, "Noto Serif CJK SC", "Noto Serif SC"'
-font-size = "11pt"
+font-size = "12pt"
 font-weight = 400
-line-height = 1.618
+line-height = 1.5
 content-width = "643px"
 paragraph-spacing = "1em"
 text-align = "left"
@@ -54,31 +53,32 @@ cover-ink = "#c5d8f2"
 [elements.headings]
 align = "left"
 color = "$heading"
-weight = 500
+weight = 700
+line-height = 1.5
 
 [elements.h1]
 align = "center"
-size = "1.9em"
+size = "22pt"
 margin = ["1em", "0.6em"]
 rule = "none"
 
 [elements.h2]
-size = "1.5em"
+size = "16pt"
 margin = ["1em", "0.5em"]
 rule = "none"
 
 [elements.h3]
-size = "1.25em"
+size = "14pt"
 margin = ["0.85em", "0.4em"]
 
 [elements.h4]
-size = "1.15em"
+size = "12pt"
 
 [elements.h5]
-size = "1.10em"
+size = "12pt"
 
 [elements.h6]
-size = "1.05em"
+size = "12pt"
 
 [elements.blockquote]
 style = "bar"
@@ -109,7 +109,7 @@ color = "$accent"
 underline = "hover"
 
 [elements.strong]
-weight = 600
+weight = 700
 
 [elements.list]
 marker-color = "$text"
