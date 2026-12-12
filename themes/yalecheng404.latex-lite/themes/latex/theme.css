@@ -1,0 +1,143 @@
+:is(.ty-document, .typora-export-content) .md-h4 {
+  font-family: var(--theme-latin-font), var(--theme-kai-font), serif;
+}
+
+:is(.ty-document, .typora-export-content) :is(.md-h5, .md-h6, .md-blockquote) {
+  font-family: var(--theme-latin-font), var(--theme-fangsong-font), serif;
+}
+
+.latex-title,
+.latex-subtitle,
+.latex-author {
+  display: block;
+  margin-block: var(--ty-paragraph-spacing, 1em);
+  text-align: center;
+}
+
+.latex-title,
+.latex-subtitle {
+  font-family: var(--ty-heading-font, serif);
+  font-weight: 700;
+}
+
+.latex-title {
+  font-size: var(--ty-h1-size, 1.9em);
+}
+
+.latex-subtitle {
+  font-size: var(--ty-h3-size, 1.25em);
+}
+
+:is(.ty-document, .typora-export-content) .md-table {
+  box-shadow: 0 -1.2pt var(--theme-table-rule), 0 1.2pt var(--theme-table-rule);
+}
+
+:root[data-ty-table="plain"] :is(.ty-document, .typora-export-content) .md-table th {
+  font-family: var(--ty-heading-font, serif);
+}
+
+:root[data-ty-table="plain"] .ty-document .md-table th {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -0.5pt var(--theme-table-rule);
+}
+
+:root[data-ty-table="plain"] .typora-export-content .md-table th {
+  border-bottom: 0.5pt solid var(--theme-table-rule);
+}
+
+.typora-export-content .md-toc-inner {
+  display: block;
+  padding-inline-start: calc(var(--md-toc-depth, 0) * 1.5em);
+}
+
+.typora-export-content .md-html-block-preview + .md-html-block-inner {
+  display: none;
+}
+
+:is(.ty-document, .typora-export-content) sup.md-footnote {
+  color: inherit;
+  background: transparent;
+}
+
+:is(.ty-document, .typora-export-content) sup.md-footnote > :is(.md-plain, a)::before,
+.typora-export-content .md-def-footnote > .md-def-name::before {
+  content: "[";
+}
+
+:is(.ty-document, .typora-export-content) sup.md-footnote > :is(.md-plain, a)::after,
+.typora-export-content .md-def-footnote > .md-def-name::after {
+  content: "]";
+}
+
+.typora-export-content .md-def-footnote > .md-blockmeta {
+  display: none;
+}
+
+.typora-export-content .md-def-footnote > .md-def-name {
+  margin-inline-end: 0.5em;
+}
+
+.typora-export-content section.footnotes li::marker {
+  content: "[" counter(list-item) "] ";
+}
+
+.ty-document :is(.md-list-ul, .md-list-task) :is(.md-list-ul, .md-list-task)
+  > .md-list-item:not(.md-task-list-item)::after {
+  top: 0.21em;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: transparent;
+  content: "–";
+}
+
+.ty-document :is(.md-list-ul, .md-list-task) :is(.md-list-ul, .md-list-task)
+  :is(.md-list-ul, .md-list-task) > .md-list-item:not(.md-task-list-item)::after {
+  content: "◦";
+}
+
+.ty-document .md-list-ol .md-list-ol > .md-list-item::after {
+  content: "(" counter(list-item, lower-alpha) ")";
+}
+
+.ty-document .md-list-ol .md-list-ol .md-list-ol > .md-list-item::after {
+  content: counter(list-item, lower-roman) ".";
+}
+
+@counter-style latex-alpha {
+  system: extends lower-alpha;
+  prefix: "(";
+  suffix: ") ";
+}
+
+.typora-export-content :is(.md-list-ul, .md-list-task) :is(.md-list-ul, .md-list-task)
+  > li:not(.md-task-list-item) {
+  list-style-type: "–  ";
+}
+
+.typora-export-content :is(.md-list-ul, .md-list-task) :is(.md-list-ul, .md-list-task)
+  :is(.md-list-ul, .md-list-task) > li:not(.md-task-list-item) {
+  list-style-type: "◦  ";
+}
+
+.typora-export-content .md-list-ol .md-list-ol {
+  list-style-type: latex-alpha;
+}
+
+.typora-export-content .md-list-ol .md-list-ol .md-list-ol {
+  list-style-type: lower-roman;
+}
+
+.typora-export-content .md-task-list-item {
+  list-style-type: none;
+}
+
+@media print {
+  .typora-export-content .md-heading {
+    break-after: avoid-page;
+  }
+
+  .typora-export-content .md-table {
+    break-inside: avoid-page;
+  }
+}
