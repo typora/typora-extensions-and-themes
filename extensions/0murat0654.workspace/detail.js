@@ -1,19 +1,29 @@
 import {slash} from './core.js'
 import {database} from './ui.js'
-const v=window.typora.view
+
+const view=window.typora.view
+const main=document.querySelector('main')
+const open=view.openFile ? path=>view.openFile(root+'/'+path) : null
+const draw=database(main,{},open)
 let root='',file='',last='',busy=false
-const open=p=>v.openFile(root+'/'+p)
-const db=database(document.querySelector('main'),{},open)
-v.onActiveFile(a=>{root=slash(a.folder||'');file=slash(a.path||'');last='';tick()})
+function active(a){
+  file=slash(a?.path||'')
+  last=''
+  tick()
+}
+if(view.onActiveFile)view.onActiveFile(active)
+else view.onDocument(active)
 async function tick(){
   if(busy)return
   busy=true
   try{
-    const r=root,index=await v.storage.get('currentIndex')
-    const data=index&&index.root===r?index:null
-    if(r!==root)return
-    const key=JSON.stringify(data)+file
-    if(key!==last){last=key;db(data||{notes:[]},file.slice(root.length+1))}
+    const index=await view.storage.get('currentIndex')
+    const key=JSON.stringify(index)+file
+    if(key===last)return
+    root=index?.root||''
+    draw(index||{notes:[]},file.startsWith(root+'/')?file.slice(root.length+1):'')
+    last=key
   }finally{busy=false}
 }
-setInterval(tick,900)
+tick()
+setInterval(tick,2000)

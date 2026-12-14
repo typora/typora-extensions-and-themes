@@ -24,7 +24,8 @@ export function database(root,spec,open,save=()=>{}){
     function row(n){
       const b=el('button',n.title,'row')
       b.append(el('small',[n.path,n.type,...n.tags.map(t=>'#'+t)].join('  ·  ')))
-      b.onclick=()=>Promise.resolve(open(n.path)).catch(e=>status.textContent=String(e))
+      if(!open)b.disabled=true
+      else b.onclick=()=>Promise.resolve(open(n.path)).catch(e=>status.textContent=String(e))
       list.append(b)
     }
     if(active&&!search.value&&!type.value){
@@ -45,3 +46,4 @@ export function database(root,spec,open,save=()=>{}){
     draw()
   }
 }
+

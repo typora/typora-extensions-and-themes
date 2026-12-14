@@ -3,7 +3,7 @@ const {workspace,document:doc,editor,ui,storage}=typora
 let snapshot={root:'',notes:[]}, pending
 async function scan(){
   const root=slash((await workspace.folders())[0]||'')
-  if(!root){snapshot={root,notes:[]};return snapshot}
+  if(!root){snapshot={root,notes:[]};await storage.remove('currentIndex');return snapshot}
   const files=await workspace.listFiles(root)
   const records=[]
   let errors=0
@@ -15,7 +15,7 @@ async function scan(){
   }
   if(root!==slash((await workspace.folders())[0]||''))throw Error('Workspace changed during indexing')
   const next={root,notes:graph(records),errors,limit:files.length>=5000}
-  if(JSON.stringify(next)!==JSON.stringify(snapshot))await storage.set('currentIndex',next)
+  if(!snapshot.root||JSON.stringify(next)!==JSON.stringify(snapshot))await storage.set('currentIndex',next)
   snapshot=next
   return snapshot
 }
@@ -50,3 +50,4 @@ export function activate(ctx){
   ctx.subscriptions.push(()=>clearInterval(timer))
   run()
 }
+
