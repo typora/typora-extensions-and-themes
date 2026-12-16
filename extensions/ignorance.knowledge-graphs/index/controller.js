@@ -1,6 +1,9 @@
 import { parseVaultNote } from "./parse.js";
 import { contentHash, excludedPath, relativePath, scanNotes } from "./scan.js";
-import { cacheFile, loadIndex, saveIndex } from "./store.js";
+import { cacheFile, loadIndex, saveIndex, storedFiles } from "./store.js";
+
+const MAX_CACHES = 5;
+const USED_KEY = "index-used";
 
 export function createIndex(api) {
   const inFlight = new Map();
@@ -30,10 +33,36 @@ export function createIndex(api) {
     return data;
   }
 
+  // Typora counts every file of the extension against one quota, so caches of old workspaces are dropped.
+  async function pruneCaches(key, keep = MAX_CACHES) {
+    if (!api.storage.files.delete || !api.storage.files.list) return 0;
+    const used = (await api.storage.get(USED_KEY)) ?? {};
+    const others = (await storedFiles(api.storage))
+      .filter(({ path }) => /^index-.+\.json$/.test(path) && path !== key)
+      .map((file) => ({ path: file.path, at: used[file.path] ?? file.mtime ?? 0 }))
+      .sort((a, b) => b.at - a.at)
+      .map(({ path }) => path);
+    const stale = others.slice(Math.max(0, keep - 1));
+    for (const file of stale) {
+      await api.storage.files.delete(file);
+      await api.storage.remove?.(file + "-revision");
+      delete used[file];
+      persisted.delete(file);
+    }
+    await api.storage.set(USED_KEY, { ...used, [key]: Date.now() });
+    return stale.length;
+  }
+
   async function writeSnapshot(key, data) {
     const baseRevision = await api.storage.get(key + "-revision");
     memory.set(key, { data, baseRevision });
-    await saveIndex(api.storage, key, data);
+    await pruneCaches(key);
+    try {
+      await saveIndex(api.storage, key, data);
+    } catch (error) {
+      if (!/quota/i.test(error.message) || !(await pruneCaches(key, 1))) throw error;
+      await saveIndex(api.storage, key, data);
+    }
     await api.storage.set(key + "-revision", data.revision);
     persisted.set(key, data);
     memory.delete(key);
@@ -71,7 +100,7 @@ export function createIndex(api) {
       }
       const elapsed = Math.round(performance.now() - started);
       const notices = [`已索引 ${result.entries.length} 个文件，${elapsed} 毫秒`];
-      if (result.limit) notices.push("最多只读取前 5,000 个文件");
+      if (result.limit) notices.push("笔记超过 5,000 篇，只索引前 5,000 篇");
       if (result.depthLimit) notices.push("已达到 Typora 的 8 层目录扫描范围");
       else if (announce) notices.push("Typora 最多读取 8 层目录");
       if (result.unreadable.length) notices.push(`${result.unreadable.length} 个文件读取失败`);
@@ -125,7 +154,19 @@ export function createIndex(api) {
       const existing = await readSnapshot(key);
       if (!existing) return;
       const position = existing.entries.findIndex((item) => item.note.path === path);
-      if (position < 0) return;
+      if (position < 0) {
+        // A note saved for the first time is not in the last scan yet.
+        if (existing.limit) return;
+        // A tab restored for a file that was deleted, or not yet saved, has no file on disk.
+        try { await api.workspace.readFile(info.path); } catch { return; }
+        const updated = { ...existing, entries: [...existing.entries, { hash: digest, note: parseVaultNote(path, markdown) }], revision: globalThis.crypto.randomUUID() };
+        try {
+          await writeSnapshot(key, updated);
+        } catch (error) {
+          await api.ui.toast(`索引缓存未写入：${error.message}`);
+        }
+        return;
+      }
       const entry = { ...existing.entries[position] };
       if (digest === entry.hash) {
         if (!entry.live) return;

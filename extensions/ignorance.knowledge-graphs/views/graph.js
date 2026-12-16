@@ -13,17 +13,29 @@ const LABEL_GROUP_LIMIT = 20;
 const MAX_RADIUS = 14;
 const REGION_MIN_NODES = 8;
 const PREFS = "graph-view-prefs";
+function readPrefs(saved) {
+  return { layout: saved?.layout === "side" ? "side" : "stack", grouped: saved?.grouped !== false };
+}
 function loadPrefs() {
   try {
-    const saved = JSON.parse(localStorage.getItem(PREFS) ?? "{}");
-    return { layout: saved.layout === "side" ? "side" : "stack", grouped: saved.grouped !== false };
+    return readPrefs(JSON.parse(localStorage.getItem(PREFS) ?? "{}"));
   } catch {
-    return { layout: "stack", grouped: true };
+    return readPrefs();
   }
 }
+// The host can clear view localStorage on restart, so extension storage is the durable copy.
+let prefsTouched = false;
 function savePrefs() {
-  try { localStorage.setItem(PREFS, JSON.stringify({ layout: state.layout, grouped: state.grouped })); } catch { /* storage unavailable */ }
+  prefsTouched = true;
+  const prefs = { layout: state.layout, grouped: state.grouped };
+  try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch { /* storage unavailable */ }
+  void Promise.resolve(sdk.storage?.set(PREFS, prefs)).catch(() => {});
 }
+const prefsReady = Promise.resolve(sdk.storage?.get(PREFS)).then((saved) => {
+  if (!saved || prefsTouched) return;
+  Object.assign(state, readPrefs(saved));
+  if (data) build();
+}).catch(() => {});
 const state = { ...loadPrefs(), full: false, scope: "local", depth: 1, query: "", orphans: true, broken: true, parents: true, tasks: true, arrows: false, selected: undefined, group: undefined, dock: false, hover: undefined, view: undefined, refreshing: false, refreshError: "" };
 let currentContext;
 let shownSnapshot;
@@ -37,12 +49,14 @@ let dockBox;
 let countRefs = {};
 let sideBox;
 let miniBox;
+let emptyBox;
 let sideSignature = "";
 let infoMap = {};
 let globalGraph;
 let loadedGlobalId;
 let graphRequest = 0;
 let frame;
+let rendered = { nodes: [], radius: new Map() };
 const aiResults = new Map();
 const aiPending = new Set();
 
@@ -143,9 +157,12 @@ function drawHulls(graph, groups, unit) {
     const ys = nodes.map((node) => node.y);
     const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
     const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-    // An ellipse through the corners of the bounding box would cover a lot of empty space, so 1.2 of the half extent plus padding.
-    const rx = ((Math.max(...xs) - Math.min(...xs)) / 2) * 1.2 + pad;
-    const ry = ((Math.max(...ys) - Math.min(...ys)) / 2) * 1.2 + pad;
+    const hx = Math.max((Math.max(...xs) - Math.min(...xs)) / 2, 1);
+    const hy = Math.max((Math.max(...ys) - Math.min(...ys)) / 2, 1);
+    // Scale the bounding ellipse just enough to enclose every member node before adding padding.
+    const spread = Math.max(1, ...nodes.map((node) => Math.hypot((node.x - cx) / hx, (node.y - cy) / hy)));
+    const rx = hx * spread + pad;
+    const ry = hy * spread + pad;
     const index = groups.get(name) ?? 0;
     const box = make("g", { class: `graph-hull g${index}` });
     box.append(make("ellipse", { class: "graph-hull-box", cx, cy, rx, ry, "stroke-width": unit, "stroke-dasharray": `${4 * unit} ${4 * unit}` }));
@@ -224,6 +241,10 @@ function fitView(size) {
 
 function draw() {
   const { graph: full, size } = shown();
+  if (state.group !== undefined && !full.nodes.some((node) => !node.broken && node.group === state.group)) {
+    state.group = undefined;
+    sideSignature = "";
+  }
   const graph = filtered(full);
   const terms = globalThis.graphMatch.parseQuery(state.query);
   const near = adjacency(graph.edges);
@@ -298,20 +319,31 @@ function draw() {
   const taken = [];
   const labelSize = 12 * unit;
   candidates.sort((a, b) => b.rank - a.rank || b.degree - a.degree);
+  const clash = (box) => taken.some((other) => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top);
   for (const { node, r, dimmed, strong } of candidates) {
-    const x = node.x + r + 3 * unit;
-    const box = { left: x, right: x + textUnits(node.name) * labelSize + 10 * unit, top: node.y - labelSize * 0.7, bottom: node.y + labelSize * 0.7 };
-    if (taken.some((other) => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)) continue;
-    taken.push(box);
-    labelLayer.append(pill(x, node.y, node.name, labelSize, unit, dimmed ? "graph-dim" : "", { strong }));
+    // Try right, left, above and below before giving the label up.
+    const width = textUnits(node.name) * labelSize + 10 * unit;
+    const gap = r + 3 * unit;
+    const spots = [
+      { x: node.x + gap, y: node.y },
+      { x: node.x - gap - width, y: node.y },
+      { x: node.x - width / 2, y: node.y - gap - labelSize },
+      { x: node.x - width / 2, y: node.y + gap + labelSize },
+    ];
+    const spot = spots.find(({ x, y }) => !clash({ left: x, right: x + width, top: y - labelSize * 0.7, bottom: y + labelSize * 0.7 }));
+    if (!spot) continue;
+    taken.push({ left: spot.x, right: spot.x + width, top: spot.y - labelSize * 0.7, bottom: spot.y + labelSize * 0.7 });
+    labelLayer.append(pill(spot.x, spot.y, node.name, labelSize, unit, dimmed ? "graph-dim" : "", { strong }));
   }
   svg.append(nodeLayer);
   if (state.grouped && dense) drawRegions(graph, groups, unit);
   svg.append(labelLayer);
+  rendered = { nodes: graph.nodes, radius };
   drawCounts(graph, full);
   drawDock(full, groups);
   drawLegend(graph, groups);
   drawMini(graph, size, groups);
+  if (emptyBox) emptyBox.hidden = graph.nodes.length > 0;
   drawSide(sideGraph(full), full, groups);
 }
 
@@ -320,6 +352,10 @@ function drawMini(graph, size, groups) {
   const dot = Math.max(size.width, size.height) / 55;
   miniBox.setAttribute("viewBox", `0 0 ${size.width} ${size.height}`);
   miniBox.replaceChildren();
+  // The minimap only helps when part of the graph is out of view; otherwise it just covers nodes.
+  const { x: vx, y: vy, width: vw, height: vh } = state.view;
+  const whole = vx <= 0 && vy <= 0 && vx + vw >= size.width && vy + vh >= size.height;
+  miniBox.classList.toggle("off", whole || graph.nodes.length === 0);
   for (const node of graph.nodes) miniBox.append(make("circle", { class: `mini-dot ${node.broken ? "broken" : `g${groups.get(node.group) ?? 0}`}`, cx: node.x, cy: node.y, r: dot }));
   const { x, y, width, height } = state.view;
   miniBox.append(make("rect", { class: "mini-view", x, y, width, height }));
@@ -341,6 +377,17 @@ function orphanNotes(full) {
   return full.nodes.filter((node) => !node.broken && !linked.has(node.id) && (state.group === undefined || node.group === state.group));
 }
 
+// Keep the filter counts in step with the folder filter: its notes, plus broken links they point to.
+function groupScope(full) {
+  if (state.group === undefined) return full;
+  const members = new Set(full.nodes.filter((node) => !node.broken && node.group === state.group).map((node) => node.id));
+  const edges = full.edges.filter(({ source, target }) => members.has(source) || members.has(target));
+  const touched = new Set(edges.flatMap(({ source, target }) => [source, target]));
+  const nodes = full.nodes.filter((node) => members.has(node.id) || (node.broken && touched.has(node.id)));
+  const ids = new Set(nodes.map((node) => node.id));
+  return { nodes, edges: edges.filter(({ source, target }) => ids.has(source) && ids.has(target)) };
+}
+
 function drawCounts(graph, full) {
   const stat = (glyph, value, title) => {
     const item = control("span", { title });
@@ -348,14 +395,15 @@ function drawCounts(graph, full) {
     return item;
   };
   countLine.replaceChildren(stat(control("i", { className: "swatch ink" }), graph.nodes.length, "节点"), stat(icon("link"), graph.edges.length, "链接"));
-  const open = full.nodes.filter((node) => infoMap[node.path]?.open).length;
-  const values = { orphans: noteStats(full)[2][2], broken: full.nodes.filter((node) => node.broken).length, tasks: open };
+  const scoped = groupScope(full);
+  const open = scoped.nodes.filter((node) => infoMap[node.path]?.open).length;
+  const values = { orphans: noteStats(scoped)[2][2], broken: scoped.nodes.filter((node) => node.broken).length, tasks: open };
   for (const [key, value] of Object.entries(values)) if (countRefs[key]) countRefs[key].textContent = String(value);
 }
 
 function drawDock(full, groups) {
   if (!dockBox) return;
-  const list = isDense(filtered(full)) && state.orphans ? orphanNotes(full) : [];
+  const list = isDense(full) && state.orphans ? orphanNotes(full) : [];
   dockBox.hidden = list.length === 0;
   dockBox.replaceChildren();
   if (!list.length) return;
@@ -754,6 +802,7 @@ function build() {
   layoutButton.setAttribute("aria-label", `${layoutName}，点击切换`);
   layoutButton.addEventListener("click", () => {
     state.layout = state.layout === "side" ? "stack" : "side";
+    if (state.layout === "stack" && !state.full) state.group = undefined;
     savePrefs();
     state.view = undefined;
     build();
@@ -793,7 +842,7 @@ function build() {
     button.addEventListener("click", () => {
       state[key] = !state[key];
       button.setAttribute("aria-pressed", String(state[key]));
-      if (key === "grouped") sideSignature = "";
+      if (key === "grouped") { savePrefs(); sideSignature = ""; }
       draw();
     });
     toggles.append(button);
@@ -824,7 +873,11 @@ function build() {
   fitButton.addEventListener("click", () => { state.view = undefined; draw(); });
   zoom.append(fitButton);
   dockBox = control("div", { className: "graph-dock" });
-  stage.append(svg, zoom, dockBox);
+  emptyBox = control("div", { className: "graph-empty", title: "没有可显示的笔记", hidden: true });
+  emptyBox.setAttribute("role", "img");
+  emptyBox.setAttribute("aria-label", "没有可显示的笔记");
+  emptyBox.append(icon("orphan"));
+  stage.append(svg, zoom, dockBox, emptyBox);
   miniBox = make("svg", { class: "graph-mini graph-scope", "aria-label": "缩略图" });
   stage.append(miniBox);
   bindMini();
@@ -832,6 +885,8 @@ function build() {
   left.append(stage, legendBox);
   const body = control("div", { className: `graph-body ${state.full ? "side" : state.layout}` });
   sideSignature = "";
+  // The folder filter is only visible and clearable in the side tree.
+  if (!state.full && state.layout !== "side") state.group = undefined;
   if (state.full || state.layout === "side") {
     sideBox = control("aside", { className: "graph-side" });
     body.append(sideBox, left, detailBox);
@@ -940,7 +995,8 @@ const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], Arrow
 
 function bindKeys() {
   svg.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && state.selected && !state.full) {
+    if (event.key === "Escape" && state.selected) {
+      event.stopPropagation();
       state.selected = undefined;
       renderDetail();
       draw();
@@ -963,6 +1019,26 @@ function bindPointer() {
     const view = state.view;
     return { x: view.x + ((event.clientX - box.left) / box.width) * view.width, y: view.y + ((event.clientY - box.top) / box.height) * view.height };
   };
+  const hitNode = (event) => {
+    const direct = event.target.closest?.("circle[data-id]")?.getAttribute("data-id");
+    if (direct) return direct;
+    if (!rendered.nodes.length || !state.view || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return undefined;
+    const box = svg.getBoundingClientRect();
+    if (!box.width || !box.height) return undefined;
+    const point = toView(event);
+    const unit = state.view.width / box.width;
+    let best;
+    let bestDist = Infinity;
+    for (const node of rendered.nodes) {
+      const limit = Math.max(rendered.radius.get(node.id) ?? 0, 10 * unit);
+      const dist = Math.hypot(node.x - point.x, node.y - point.y);
+      if (dist <= limit && dist < bestDist) {
+        best = node.id;
+        bestDist = dist;
+      }
+    }
+    return best;
+  };
   svg.addEventListener("wheel", (event) => {
     event.preventDefault();
     const view = state.view;
@@ -975,9 +1051,8 @@ function bindPointer() {
     setViewBox();
   }, { passive: false });
   svg.addEventListener("pointerdown", (event) => {
-    const target = event.target.closest?.("circle[data-id]");
-    if (target) {
-      const id = target.getAttribute("data-id");
+    const id = hitNode(event);
+    if (id) {
       state.selected = state.selected === id ? undefined : id;
       renderDetail();
       draw();
@@ -995,7 +1070,7 @@ function bindPointer() {
       return;
     }
     if (shown().graph.nodes.length > HOVER_LIMIT) return;
-    const id = event.target.closest?.("circle[data-id]")?.getAttribute("data-id");
+    const id = hitNode(event);
     if (id !== state.hover) {
       state.hover = id;
       scheduleDraw();
@@ -1042,8 +1117,13 @@ async function readGraph() {
   }
 
   if (!model.globalId || globalGraph) shownSnapshot = signature;
-  const changed = !data || data.scope !== model.scope || data.current !== model.current;
+  const scopeChanged = !data || data.scope !== model.scope;
+  const changed = scopeChanged || data.current !== model.current;
   data = model;
+  if (scopeChanged) {
+    state.group = undefined;
+    state.dock = false;
+  }
   if (changed) {
     state.selected = undefined;
     state.view = undefined;
@@ -1066,6 +1146,6 @@ sdk.onDocument(({ blocks }) => {
   emptyTimer = setTimeout(() => {
     if (context === currentContext && shownSnapshot === "null") output.textContent = "保存笔记后显示图谱";
   }, 6000);
-  void readGraph().catch(() => {});
+  void prefsReady.then(readGraph).catch(() => {});
 });
 setInterval(() => { void readGraph().catch(() => {}); }, 1000);

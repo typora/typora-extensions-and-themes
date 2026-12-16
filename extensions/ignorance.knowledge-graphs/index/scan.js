@@ -43,10 +43,12 @@ export async function contentHash(text, cryptoProvider = globalThis.crypto) {
 export async function scanNotes(workspace, root, previous, options = {}) {
   const { exclude = [], hash = contentHash, onProgress = () => {} } = options;
   const listed = await workspace.listFiles(root);
-  const notes = listed.slice(0, MAX_FILES).flatMap((file) => {
+  // Count only notes that will be indexed, so attachments and excluded folders do not use up the limit.
+  const matched = listed.flatMap((file) => {
     const path = relativePath(root, file);
     return path && NOTE_EXTENSION.test(path) && !excludedPath(path, exclude) ? [{ file, path }] : [];
   });
+  const notes = matched.slice(0, MAX_FILES);
   const cached = new Map((previous?.entries ?? []).map((entry) => [entry.note.path, entry]));
   const entries = [];
   const unreadable = [];
@@ -77,7 +79,7 @@ export async function scanNotes(workspace, root, previous, options = {}) {
   }
   return {
     entries, reused, unreadable,
-    limit: listed.length >= MAX_FILES,
+    limit: matched.length > MAX_FILES,
     depthLimit: listed.some((file) => (relativePath(root, file)?.split("/").length ?? 0) >= MAX_DEPTH),
   };
 }

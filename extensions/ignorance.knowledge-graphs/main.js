@@ -66,6 +66,14 @@ export function activate(ctx) {
   const aiTimer = setInterval(() => void graphAi.poll().catch((error) => typora.ui.toast(`图谱整理失败：${error.message}`)), 400);
   ctx.subscriptions.push({ dispose() { clearInterval(refreshTimer); clearInterval(aiTimer); } });
   const report = (error) => typora.ui.toast(`图谱索引失败：${error.message}`);
+  // Typora only reports edits in the tab that was open when the extension started, so check the current note on a timer too.
+  let lastCurrentError = "";
+  const currentTimer = setInterval(() => void index.updateCurrent().then(() => { lastCurrentError = ""; }, (error) => {
+    if (error.message === lastCurrentError) return;
+    lastCurrentError = error.message;
+    report(error);
+  }), 1500);
+  ctx.subscriptions.push({ dispose() { clearInterval(currentTimer); } });
   ctx.subscriptions.push(
     typora.commands.register("rebuild-graph", () => index.rebuild({ announce: true }).catch(report)),
     typora.document.onDidChange(() => index.updateCurrent().catch(report)),
