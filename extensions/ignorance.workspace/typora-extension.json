@@ -1,0 +1,121 @@
+{
+  "id": "ignorance.workspace",
+  "name": "Ignorance Workspace",
+  "version": "0.1.0",
+  "description": "统一工作区索引：跨笔记搜索、反向链接、属性查询、任务汇总、数值追踪与间隔复习。",
+  "author": "Ignorance",
+  "tags": [
+    "Markdown Extension",
+    "Productivity",
+    "Detail View"
+  ],
+  "engines": {
+    "typora": ">=2.0.0"
+  },
+  "main": "main.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:search-workspace",
+    "onCommand:rebuild-workspace",
+    "onCommand:rebuild-flashcards",
+    "onCommand:export-flashcards",
+    "onCommand:import-flashcards",
+    "onFence:query",
+    "onFence:tasks",
+    "onFence:track"
+  ],
+  "permissions": {
+    "workspace": "read",
+    "document": "read"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "search-workspace",
+        "title": "搜索工作区",
+        "category": "工作区"
+      },
+      {
+        "id": "rebuild-workspace",
+        "title": "重建工作区索引",
+        "category": "工作区"
+      },
+      {
+        "id": "rebuild-flashcards",
+        "title": "重建卡片索引",
+        "category": "复习"
+      },
+      {
+        "id": "export-flashcards",
+        "title": "导出复习排期",
+        "category": "复习"
+      },
+      {
+        "id": "import-flashcards",
+        "title": "导入复习排期",
+        "category": "复习"
+      }
+    ],
+    "fenceRenderers": [
+      {
+        "id": "query",
+        "lang": ["query"],
+        "mode": "interactive",
+        "resolver": true
+      },
+      {
+        "id": "tasks",
+        "lang": ["tasks"],
+        "mode": "interactive",
+        "resolver": true
+      },
+      {
+        "id": "track",
+        "lang": ["track"],
+        "mode": "interactive",
+        "resolver": true
+      }
+    ],
+    "detailViews": [
+      {
+        "id": "search",
+        "title": "工作区搜索",
+        "icon": "search",
+        "entry": "views/search.html"
+      },
+      {
+        "id": "relations",
+        "title": "关系",
+        "icon": "hash",
+        "entry": "views/relations.html"
+      },
+      {
+        "id": "week",
+        "title": "未来七天任务",
+        "icon": "list-checks",
+        "entry": "views/week.html"
+      },
+      {
+        "id": "review",
+        "title": "复习",
+        "icon": "layers",
+        "entry": "views/review.html"
+      }
+    ],
+    "configuration": {
+      "title": "Ignorance Workspace",
+      "properties": {
+        "excludeFolders": {
+          "type": "string",
+          "title": "排除目录",
+          "default": "templates/, archive/"
+        },
+        "reviewReminders": {
+          "type": "boolean",
+          "title": "提醒复习到期卡片",
+          "default": true
+        }
+      }
+    }
+  }
+}
