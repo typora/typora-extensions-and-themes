@@ -1,5 +1,5 @@
-// Built-in chart renderer for slides: draws an option object (bar, line and
-// pie; see chart-source.js for the fence format) as an SVG string. No chart
+// Built-in chart renderer for slides: draws an option object (bar, stacked bar,
+// line, area, pie, donut, scatter and radar; see chart-source.js for the fence format) as an SVG string. No chart
 // library is bundled.
 import { palette, esc, textWidth } from "./colors.js";
 
@@ -83,15 +83,20 @@ export function renderChartSvg(option, theme, size = {}) {
 
   const isPie = series.every((s) => s.type === "pie");
   if (!isPie && series.some((s) => s.type === "pie")) throw new Error("pie 不能与 bar、line 画在同一张图里。");
+  for (const solo of ["scatter", "radar"]) {
+    if (series.some((s) => s.type === solo) && !series.every((s) => s.type === solo)) throw new Error(`${solo} 不能与其他类型画在同一张图里。`);
+  }
+  const isRadar = series[0].type === "radar";
+  const isScatter = series[0].type === "scatter";
 
   const catAxis = one(option.xAxis);
   const valAxis = one(option.yAxis);
   const dataLen = Math.max(...series.map((s) => list(s.data).length));
-  const categories = isPie ? [] : list(catAxis.data).length ? list(catAxis.data).map((d) => (d && typeof d === "object" ? d.value : d)) : Array.from({ length: dataLen }, (_, i) => String(i + 1));
+  const categories = isPie || isRadar || isScatter ? [] : list(catAxis.data).length ? list(catAxis.data).map((d) => (d && typeof d === "object" ? d.value : d)) : Array.from({ length: dataLen }, (_, i) => String(i + 1));
 
   // Legend: series names, or slice names for a pie.
-  const names = isPie ? list(series[0].data).map((d, i) => String(d?.name ?? i + 1)) : series.map((s, i) => String(s.name ?? `系列 ${i + 1}`));
-  const showLegend = option.legend !== undefined ? option.legend?.show !== false : isPie ? false : series.length > 1;
+  const names = isPie || isRadar ? list(series[0].data).map((d, i) => String(d?.name ?? i + 1)) : series.map((s, i) => String(s.name ?? `系列 ${i + 1}`));
+  const showLegend = option.legend !== undefined ? option.legend?.show !== false : isPie || isScatter ? false : names.length > 1;
   if (showLegend) {
     const items = names.map((n) => ({ n, w: 12 + 8 + textWidth(n, 18) + 28 }));
     const total = items.reduce((a, b) => a + b.w, 0) - 28;
@@ -135,10 +140,70 @@ export function renderChartSvg(option, theme, size = {}) {
     return wrap(out, width, height, c);
   }
 
+  if (isRadar) {
+    const axes = list(one(option.radar).indicator).map((d) => String(d?.name ?? ""));
+    const data = list(series[0].data).map((d) => list(d?.value ?? d).map(num));
+    const max = niceScale(0, Math.max(...data.flat(), ...list(one(option.radar).indicator).map((d) => num(d?.max)))).hi;
+    const cx = width / 2;
+    const cy = top + (height - top) / 2;
+    const r = Math.min(width * 0.32, (height - top) / 2 - 40);
+    const at = (k, v) => {
+      const a = -Math.PI / 2 + (k / axes.length) * Math.PI * 2;
+      return [cx + r * v * Math.cos(a), cy + r * v * Math.sin(a)];
+    };
+    for (let ring = 1; ring <= 4; ring++) out.push(`<polygon points="${axes.map((_, k) => at(k, ring / 4).map(f).join(",")).join(" ")}" fill="none" stroke="${c.grid}" stroke-width="1.5"/>`);
+    axes.forEach((name, k) => {
+      const [x, y] = at(k, 1);
+      out.push(`<line data-spoke x1="${f(cx)}" y1="${f(cy)}" x2="${f(x)}" y2="${f(y)}" stroke="${c.grid}" stroke-width="1.5"/>`);
+      const [lx, ly] = at(k, 1.12);
+      out.push(text(lx, ly + 6, name, { anchor: Math.abs(lx - cx) < 4 ? "middle" : lx > cx ? "start" : "end", fill: c.fg }));
+    });
+    data.forEach((vals, i) => {
+      const color = colors[i % colors.length];
+      const pts = axes.map((_, k) => at(k, Math.max(0, vals[k] ?? 0) / max));
+      out.push(`<polygon points="${pts.map((p) => p.map(f).join(",")).join(" ")}" fill="${color}" fill-opacity="0.18" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>`);
+      pts.forEach((p) => out.push(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="4.5" fill="${c.bg}" stroke="${color}" stroke-width="2.5"/>`));
+    });
+    return wrap(out, width, height, c);
+  }
+
+  if (isScatter) {
+    const pts = series.flatMap((s, i) => list(s.data).map((d) => ({ i, xy: list(d?.value ?? d).map(num) })));
+    const sx = niceScale(Math.min(0, ...pts.map((p) => p.xy[0])), Math.max(...pts.map((p) => p.xy[0])));
+    const sy = niceScale(Math.min(0, ...pts.map((p) => p.xy[1])), Math.max(...pts.map((p) => p.xy[1])));
+    const yl = sy.ticks.map(fmt);
+    const x0 = 8 + Math.max(...yl.map((t) => textWidth(t, 18))) + 16;
+    const x1 = width - 24;
+    const y0 = top + 12;
+    const y1 = height - 44;
+    const px = (v) => x0 + ((v - sx.lo) / (sx.hi - sx.lo)) * (x1 - x0);
+    const py = (v) => y1 - ((v - sy.lo) / (sy.hi - sy.lo)) * (y1 - y0);
+    sy.ticks.forEach((t, k) => {
+      out.push(`<line x1="${x0}" y1="${f(py(t))}" x2="${x1}" y2="${f(py(t))}" stroke="${c.grid}" stroke-width="1.5"/>`);
+      out.push(text(x0 - 14, py(t) + 6, yl[k], { anchor: "end" }));
+    });
+    sx.ticks.forEach((t) => out.push(text(px(t), y1 + 28, fmt(t))));
+    pts.forEach((p) => out.push(`<circle cx="${f(px(p.xy[0]))}" cy="${f(py(p.xy[1]))}" r="7" fill="${colors[p.i % colors.length]}" fill-opacity="0.85"/>`));
+    return wrap(out, width, height, c);
+  }
+
   // Cartesian geometry: categories along x, values along y.
   const values = series.map((s) => categories.map((_, k) => num(list(s.data)[k])));
-  let lo = Math.min(0, ...values.flat());
-  let hi = Math.max(0, ...values.flat());
+  // Stacked bars: each series starts where the previous one in its stack ended.
+  const base = values.map((row) => row.map(() => 0));
+  const sums = {};
+  series.forEach((s, i) => {
+    if (s.type !== "bar" || s.stack === undefined) return;
+    const acc = (sums[s.stack] ||= { pos: categories.map(() => 0), neg: categories.map(() => 0) });
+    values[i].forEach((v, k) => {
+      const side = v >= 0 ? acc.pos : acc.neg;
+      base[i][k] = side[k];
+      side[k] += v;
+    });
+  });
+  const ends = values.flatMap((row, i) => row.map((v, k) => base[i][k] + v));
+  let lo = Math.min(0, ...ends);
+  let hi = Math.max(0, ...ends);
   if (Number.isFinite(valAxis.min)) lo = valAxis.min;
   if (Number.isFinite(valAxis.max)) hi = valAxis.max;
   const scale = niceScale(lo, hi === lo ? lo + 1 : hi);
@@ -160,19 +225,31 @@ export function renderChartSvg(option, theme, size = {}) {
   out.push(`<line x1="${x0}" y1="${f(zero)}" x2="${x1}" y2="${f(zero)}" stroke="${c.border}" stroke-width="1.5"/>`);
   categories.forEach((k, i) => out.push(text(x0 + band * (i + 0.5), y1 + 28, k)));
 
-  // Bars: one slot per bar series, side by side.
+  // Bars: one slot per unstacked series or per stack, side by side.
+  const groups = [];
+  const slotOf = new Map();
+  series.forEach((s, i) => {
+    if (s.type !== "bar") return;
+    const key = s.stack === undefined ? `#${i}` : `stack:${s.stack}`;
+    let gi = groups.indexOf(key);
+    if (gi < 0) gi = groups.push(key) - 1;
+    slotOf.set(s, gi);
+  });
   const bars = series.map((s, i) => ({ s, i })).filter((e) => e.s.type === "bar");
-  const slot = Math.min(56, (band * 0.64) / Math.max(1, bars.length));
+  const slot = Math.min(56, (band * 0.64) / Math.max(1, groups.length));
   const gap = 6;
-  bars.forEach(({ i }, g) => {
+  bars.forEach(({ s, i }) => {
+    const g = slotOf.get(s);
     const color = colors[i % colors.length];
+    const stacked = s.stack !== undefined;
     categories.forEach((_, k) => {
       const v = values[i][k];
       if (!v) return;
-      const a = along(0);
-      const b = along(v);
-      const m = x0 + band * (k + 0.5) - (bars.length * (slot + gap) - gap) / 2 + g * (slot + gap);
-      out.push(`<path d="${barPath(m, Math.min(a, b), slot, Math.abs(b - a), 6, v >= 0 ? "top" : "bottom")}" fill="${color}"/>`);
+      const a = along(base[i][k]);
+      const b = along(base[i][k] + v);
+      const m = x0 + band * (k + 0.5) - (groups.length * (slot + gap) - gap) / 2 + g * (slot + gap);
+      const outer = !stacked || !series.some((t, j) => j > i && t.stack === s.stack && Math.sign(values[j][k]) === Math.sign(v));
+      out.push(`<path d="${barPath(m, Math.min(a, b), slot, Math.abs(b - a), outer ? 6 : 0, v >= 0 ? "top" : "bottom")}" fill="${color}"/>`);
     });
   });
 

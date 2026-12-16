@@ -1,8 +1,8 @@
 {
   "id": "ignorance.advanced",
   "name": "Ignorance Advanced",
-  "version": "0.1.0",
-  "description": "演示模式（内置图表与流程图）、行内徽章与彩色高亮、图表索引侧栏、中英文空格格式化。",
+  "version": "0.1.1",
+  "description": "当前文档编辑与演示扩展：Markdown 整理与中英文空格、表格排序与公式计算、列表大纲、自然语言日期、行内徽章与彩色高亮、图表索引侧栏，以及演示模式（内置基础图表与部分 Mermaid 图）。",
   "author": "ignorance-shiyao",
   "repository": "https://github.com/ignorance-shiyao/ignorance-for-typora",
   "engines": {
@@ -11,8 +11,18 @@
   "keywords": [
     "slides",
     "presentation",
+    "markdown",
+    "lint",
     "cjk",
     "chinese",
+    "table",
+    "formula",
+    "sort",
+    "csv",
+    "outline",
+    "outliner",
+    "date",
+    "natural language",
     "badge",
     "template"
   ],
@@ -24,6 +34,7 @@
   "main": "main.js",
   "activationEvents": [
     "onStartupFinished",
+    "onCommand:heading-adjust-levels",
     "onCommand:date-insert",
     "onCommand:date-convert",
     "onCommand:outline-up",
@@ -43,56 +54,116 @@
   ],
   "contributes": {
     "commands": [
-      {"id": "date-insert", "title": "插入自然语言日期", "category": "日期"},
-      {"id": "date-convert", "title": "将选中文字转换为日期", "category": "日期"},
-      {"id": "outline-up", "title": "上移列表项", "category": "列表"},
-      {"id": "outline-down", "title": "下移列表项", "category": "列表"},
-      {"id": "outline-promote", "title": "提升列表层级", "category": "列表"},
-      {"id": "outline-demote", "title": "降低列表层级", "category": "列表"},
-      {"id": "outline-branch", "title": "查看列表分支", "category": "列表"},
-      {"id": "outline-depth", "title": "查看列表前几层", "category": "列表"},
-      {"id": "outline-to-list", "title": "将选中文本转换为列表", "category": "列表"},
-      {"id": "outline-to-headings", "title": "将选中列表转换为标题", "category": "列表"},
+      {
+        "id": "heading-adjust-levels",
+        "title": "调整标题层级",
+        "category": "标题"
+      },
+      {
+        "id": "date-insert",
+        "title": "插入自然语言日期",
+        "category": "日期"
+      },
+      {
+        "id": "date-convert",
+        "title": "将选中文字转换为日期",
+        "category": "日期"
+      },
+      {
+        "id": "outline-up",
+        "title": "上移列表项",
+        "category": "列表"
+      },
+      {
+        "id": "outline-down",
+        "title": "下移列表项",
+        "category": "列表"
+      },
+      {
+        "id": "outline-promote",
+        "title": "提升列表层级",
+        "category": "列表"
+      },
+      {
+        "id": "outline-demote",
+        "title": "降低列表层级",
+        "category": "列表"
+      },
+      {
+        "id": "outline-branch",
+        "title": "查看列表分支",
+        "category": "列表"
+      },
+      {
+        "id": "outline-depth",
+        "title": "查看列表前几层",
+        "category": "列表"
+      },
+      {
+        "id": "outline-to-list",
+        "title": "将选中文本转换为列表",
+        "category": "列表"
+      },
+      {
+        "id": "outline-to-headings",
+        "title": "将选中列表转换为标题",
+        "category": "列表"
+      },
       {
         "id": "table-sort-asc",
-        "title": "按列升序排序",
+        "title": "表格：按列升序排序",
         "category": "表格"
       },
       {
         "id": "table-sort-desc",
-        "title": "按列降序排序",
+        "title": "表格：按列降序排序",
         "category": "表格"
       },
       {
         "id": "table-recalculate",
-        "title": "重新计算表格",
+        "title": "表格：重新计算",
         "category": "表格"
       },
       {
         "id": "table-total",
-        "title": "追加合计行",
+        "title": "表格：追加合计行",
         "category": "表格"
       },
       {
         "id": "table-transpose",
-        "title": "转置表格",
+        "title": "表格：转置",
         "category": "表格"
       },
       {
         "id": "table-csv-convert",
-        "title": "将选中的 CSV 转为表格",
+        "title": "表格：将选中的 CSV 转为表格",
         "category": "表格"
       }
     ],
     "keyBindings": [
-      {"command": "outline-up", "key": "Mod+Shift+F7"},
-      {"command": "outline-down", "key": "Mod+Shift+F8"},
-      {"command": "outline-promote", "key": "Mod+Shift+F9"},
-      {"command": "outline-demote", "key": "Mod+Shift+F10"}
+      {
+        "command": "outline-up",
+        "key": "Mod+Shift+F7"
+      },
+      {
+        "command": "outline-down",
+        "key": "Mod+Shift+F8"
+      },
+      {
+        "command": "outline-promote",
+        "key": "Mod+Shift+F9"
+      },
+      {
+        "command": "outline-demote",
+        "key": "Mod+Shift+F10"
+      }
     ],
     "menus": {
       "editor/context": [
-        {"command": "date-convert", "when": "editorHasSelection"},
+        {
+          "command": "date-convert",
+          "when": "editorHasSelection"
+        },
         {
           "command": "table-sort-asc",
           "when": "blockType == 'table_cell'"
@@ -115,26 +186,26 @@
         }
       ],
       "inlinePalette": [
-        {"command": "date-insert"},
         {
-          "command": "table-sort-asc",
-          "when": "blockType == 'table_cell'"
+          "command": "date-insert"
         },
         {
-          "command": "table-sort-desc",
-          "when": "blockType == 'table_cell'"
+          "command": "table-sort-asc"
         },
         {
-          "command": "table-recalculate",
-          "when": "blockType == 'table_cell'"
+          "command": "table-sort-desc"
         },
         {
-          "command": "table-total",
-          "when": "blockType == 'table_cell'"
+          "command": "table-recalculate"
         },
         {
-          "command": "table-transpose",
-          "when": "blockType == 'table_cell'"
+          "command": "table-total"
+        },
+        {
+          "command": "table-transpose"
+        },
+        {
+          "command": "table-csv-convert"
         }
       ]
     },
@@ -526,7 +597,12 @@
       }
     ],
     "detailViews": [
-      {"id": "outline-list", "title": "列表大纲", "icon": "list", "entry": "outline/index.html"},
+      {
+        "id": "outline-list",
+        "title": "列表大纲",
+        "icon": "list",
+        "entry": "outline/index.html"
+      },
       {
         "id": "figures",
         "title": "图表与图片",
@@ -563,16 +639,36 @@
         "dateFormat": {
           "type": "string",
           "title": "插入日期格式",
-          "enum": ["iso", "weekday", "wiki"],
-          "enumLabels": ["日期", "日期和星期", "Wiki 链接"],
+          "enum": [
+            "iso",
+            "weekday",
+            "wiki"
+          ],
+          "enumLabels": [
+            "日期",
+            "日期和星期",
+            "Wiki 链接"
+          ],
           "default": "iso"
         },
         "dateWeekStart": {
           "type": "number",
           "title": "每周起始日",
-          "enum": [1, 0],
-          "enumLabels": ["周一", "周日"],
+          "enum": [
+            1,
+            0
+          ],
+          "enumLabels": [
+            "周一",
+            "周日"
+          ],
           "default": 1
+        },
+        "presentationImageOrigin": {
+          "type": "string",
+          "title": "演示图片自定义来源",
+          "description": "填写一个 HTTPS 来源，如 https://images.example.com，留空则仅加载内置来源。",
+          "default": ""
         },
         "showMascot": {
           "type": "boolean",
@@ -583,7 +679,7 @@
         "lintHeadings": {
           "type": "boolean",
           "default": true,
-          "title": "整理标题层级与空行"
+          "title": "整理标题空格与空行"
         },
         "lintBullets": {
           "type": "boolean",
@@ -652,6 +748,7 @@
     }
   },
   "permissions": {
-    "document": "write"
+    "document": "write",
+    "network": ["https://pbs.twimg.com", "{config.presentationImageOrigin}"]
   }
 }

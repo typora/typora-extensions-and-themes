@@ -143,7 +143,7 @@ export function parseInline(source) {
 // Only these URL schemes may reach an <a href> or <img src>.
 export function safeUrl(url, { image = false } = {}) {
   const value = String(url || "").trim();
-  if (/^https?:\/\//i.test(value)) return value;
+  if (!image && /^https?:\/\//i.test(value)) return value;
   if (image && /^data:image\/(png|jpe?g|gif|webp|svg\+xml);/i.test(value)) return value;
   if (!image && /^#/.test(value)) return value;
   return null;
@@ -170,12 +170,20 @@ export function kpiParts(markdown) {
   return m ? { value: m[2], label: m[3] } : { value: "", label: String(markdown || "") };
 }
 
-// A fingerprint of everything a slide renders from, so the panel can skip
-// re-rendering (and re-drawing diagrams) while the user types elsewhere.
+// Footnote definitions render only through references. The view compares those
+// separately so changing an unused definition does not reset the page.
 export function slideKey(slide) {
-  const walk = (node) => [node.type, node.text, node.attrs, (node.children || []).map(walk)];
+  const walk = (node) => node.type === "def_footnote"
+    ? [node.type]
+    : [node.type, node.text, node.attrs, (node.children || []).map(walk)];
   return JSON.stringify(slide ? slide.nodes.map(walk) : null);
 }
 
 // Typora stores the list kind in attrs.listType: "ol", "ul" or "task".
 export const listTag = (attrs) => (attrs?.listType === "ol" ? "ol" : "ul");
+
+// Keep the original size when fitting would make text too small.
+export function slideContentFit(needed, available) {
+  const scale = needed > available ? available / needed : 1;
+  return scale < 0.45 ? { scale: 1, scroll: true } : { scale, scroll: false };
+}

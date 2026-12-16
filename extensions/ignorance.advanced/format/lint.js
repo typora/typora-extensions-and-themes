@@ -49,8 +49,6 @@ export function lintMarkdown(markdown, options = {}) {
   const protectedRows = protectedLines(rows.map((row) => row.text));
   const result = [];
   const levels = [];
-  let previousHeading = 0;
-  let seenH1 = false;
   let afterHeading = false;
 
   for (const [index, row] of rows.entries()) {
@@ -73,12 +71,7 @@ export function lintMarkdown(markdown, options = {}) {
     const item = !heading && !THEMATIC_BREAK.test(text) && LIST.exec(text);
     if (heading) {
       const [, indent, marker, title] = heading;
-      let depth = marker.length;
-      if (depth === 1 && seenH1) depth = 2;
-      if (previousHeading) depth = Math.min(depth, previousHeading + 1);
-      if (depth === 1) seenH1 = true;
-      previousHeading = depth;
-      formatted = indent + "#".repeat(depth) + " " + formatProse(title.trim(), options);
+      formatted = indent + marker + " " + formatProse(title.trim(), options);
       levels.length = 0;
     } else if (item) {
       formatted = listItem(item, levels, options);

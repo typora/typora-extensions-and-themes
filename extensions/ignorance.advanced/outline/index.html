@@ -5,10 +5,19 @@
 <title>列表大纲</title>
 <link rel="stylesheet" href="outline.css">
 <main>
-  <p id="status">请先运行列表分支或列表层数命令</p>
-  <textarea id="preview" aria-label="列表 Markdown" readonly hidden></textarea>
-  <button id="select" type="button" hidden>选中全部</button>
+  <p id="status">把光标放进列表，在命令面板选择「查看列表分支」。</p>
+  <div id="modes" role="group" aria-label="列表显示范围" hidden>
+    <button id="branch-mode" type="button">当前分支</button>
+    <button id="depth-mode" type="button">前 2 层</button>
+  </div>
+  <ul id="targets" aria-label="跳转到正文" hidden></ul>
+  <p id="navigation-status" role="status" hidden></p>
+  <details id="markdown" hidden>
+    <summary>复制 Markdown</summary>
+    <textarea id="preview" aria-label="列表 Markdown" readonly></textarea>
+    <button id="select" type="button">选中全部</button>
+  </details>
 </main>
 <script src="../__typora/view.js"></script>
-<script src="view.js"></script>
+<script type="module" src="view.js"></script>
 </html>

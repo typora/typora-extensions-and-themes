@@ -1,10 +1,24 @@
 // Reads a ```chart fence in the format of Typora's official Charts extension
 // (typora.chart) and turns it into the option object slides/charts.js draws:
 //
-//   type: bar | line | pie   (any other value draws bars)
+//   type: bar | line | pie | area | stacked | donut | scatter | radar
+//         (case-insensitive; any other value draws bars)
+//   scatter rows: label, x, y   radar rows: axis name, value per series
 //   title: Optional title
 //   series: Name A, Name B        (optional, one name per value column)
 //   label, value[, value2 ...]
+export const CHART_TYPES = ["bar", "line", "pie", "area", "stacked", "donut", "scatter", "radar"];
+
+// The `type:` value as written (last one wins, like parseChart), or "" when absent.
+export function requestedChartType(source) {
+  let type = "";
+  for (const raw of String(source).split("\n")) {
+    const match = /^type\s*:\s*(.*)$/i.exec(raw.trim());
+    if (match) type = match[1].trim();
+  }
+  return type;
+}
+
 export function parseChart(source) {
   const meta = { type: "bar", title: "", series: "" };
   const rows = [];
@@ -22,19 +36,36 @@ export function parseChart(source) {
     rows.push({ label: cells[0], values });
   }
   if (!rows.length) throw new Error("图表没有数据行。");
-  // Like the official Charts extension: anything that is not line or pie draws bars.
-  const type = ["line", "pie"].includes(meta.type.toLowerCase()) ? meta.type.toLowerCase() : "bar";
+  // Like the official Charts extension: an unknown type draws bars.
+  const requested = meta.type.toLowerCase();
+  const type = CHART_TYPES.includes(requested) ? requested : "bar";
   const option = {};
   if (meta.title) option.title = { text: meta.title };
-  if (type === "pie") {
-    option.series = [{ type, data: rows.map((r) => ({ name: r.label, value: r.values[0] })) }];
+  const names = meta.series ? meta.series.split(/\s*,\s*/) : [];
+  if (type === "pie" || type === "donut") {
+    option.series = [{ type: "pie", data: rows.map((r) => ({ name: r.label, value: r.values[0] })), ...(type === "donut" ? { radius: ["50%", "75%"] } : {}) }];
     return option;
   }
-  const names = meta.series ? meta.series.split(/\s*,\s*/) : [];
+  if (type === "scatter") {
+    if (rows.some((r) => r.values.length < 2)) throw new Error("散点图每行需要「名称, x, y」。");
+    option.xAxis = { type: "value" };
+    option.yAxis = { type: "value" };
+    option.series = [{ type: "scatter", ...(names[0] ? { name: names[0] } : {}), data: rows.map((r) => ({ name: r.label, value: [r.values[0], r.values[1]] })) }];
+    return option;
+  }
   const count = Math.max(...rows.map((r) => r.values.length));
+  if (type === "radar") {
+    if (rows.length < 3) throw new Error("雷达图至少需要 3 行（3 个维度）。");
+    option.radar = { indicator: rows.map((r) => ({ name: r.label })) };
+    option.series = [{ type: "radar", data: Array.from({ length: count }, (_, i) => ({ name: names[i] || `系列 ${i + 1}`, value: rows.map((r) => r.values[i] ?? 0) })) }];
+    if (count > 1 || names.length) option.legend = {};
+    return option;
+  }
+  const kind = type === "stacked" ? "bar" : type === "area" ? "line" : type;
+  const extra = type === "stacked" ? { stack: "total" } : type === "area" ? { areaStyle: {} } : {};
   option.xAxis = { type: "category", data: rows.map((r) => r.label) };
   option.yAxis = { type: "value" };
-  option.series = Array.from({ length: count }, (_, i) => ({ type, ...(names[i] ? { name: names[i] } : {}), data: rows.map((r) => r.values[i] ?? 0) }));
+  option.series = Array.from({ length: count }, (_, i) => ({ type: kind, ...extra, ...(names[i] ? { name: names[i] } : {}), data: rows.map((r) => r.values[i] ?? 0) }));
   if (names.length) option.legend = {};
   return option;
 }

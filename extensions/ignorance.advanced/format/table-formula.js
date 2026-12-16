@@ -8,6 +8,7 @@ class FormulaParser {
   constructor(source) {
     this.source = source.trim();
     this.offset = 0;
+    this.hasRowReference = false;
     this.advance();
   }
 
@@ -36,7 +37,10 @@ class FormulaParser {
 
   reference() {
     const row = this.token.startsWith("@") ? this.token.slice(1) : null;
-    if (row !== null) this.advance();
+    if (row !== null) {
+      this.hasRowReference = true;
+      this.advance();
+    }
     const column = this.token.startsWith("$") ? Number(this.token.slice(1)) : null;
     if (column !== null) this.advance();
     if (row === null && column === null) this.fail("需要单元格引用");
@@ -133,6 +137,23 @@ function evaluate(node, context) {
     }
     case "aggregate": return aggregate(node.name, node.values.flatMap((value) => evaluate(value, context)));
   }
+}
+
+// Check the entire assignment, including its target, with the calculator grammar.
+export function canSortWithFormula(expression, columnCount) {
+  const assignments = expression.split(";").map((part) => part.trim()).filter(Boolean);
+  return assignments.length > 0 && assignments.every((assignment) => {
+    try {
+      const parser = new FormulaParser(assignment);
+      const target = parser.reference();
+      if (!target.column || target.column > columnCount) return false;
+      parser.expect("=");
+      parser.expression();
+      return !parser.token && !parser.hasRowReference;
+    } catch {
+      return false;
+    }
+  });
 }
 
 export function calculateTable(rows, expression) {
