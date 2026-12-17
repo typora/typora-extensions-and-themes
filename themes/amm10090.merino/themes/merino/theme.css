@@ -1,0 +1,55 @@
+/* Preserve Typora's callout geometry and carry the Merino colors into export. */
+:is(.ty-document, .typora-export-content) .md-alert-note {
+  --merino-alert-ink: var(--theme-alert-note);
+  background-color: var(--theme-alert-note-bg);
+}
+
+:is(.ty-document, .typora-export-content) .md-alert-tip {
+  --merino-alert-ink: var(--theme-alert-tip);
+  background-color: var(--theme-alert-tip-bg);
+}
+
+:is(.ty-document, .typora-export-content) .md-alert-important {
+  --merino-alert-ink: var(--theme-alert-important);
+  background-color: var(--theme-alert-important-bg);
+}
+
+:is(.ty-document, .typora-export-content) .md-alert-warning {
+  --merino-alert-ink: var(--theme-alert-warning);
+  background-color: var(--theme-alert-warning-bg);
+}
+
+:is(.ty-document, .typora-export-content) .md-alert-caution {
+  --merino-alert-ink: var(--theme-alert-caution);
+  background-color: var(--theme-alert-caution-bg);
+}
+
+:is(.ty-document, .typora-export-content) .md-alert {
+  border-inline-start-color: var(--merino-alert-ink, var(--color-alert-note));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--merino-alert-ink, var(--color-alert-note)) 12%, transparent);
+}
+:is(.ty-document, .typora-export-content) .md-alert :is(.md-alert-title, .md-alert-text) {
+  color: var(--merino-alert-ink, var(--color-alert-note));
+}
+
+/* The beta5 exporter omits data-text on the icon container. Use its label. */
+.typora-export-content .md-alert-title:has(.md-alert-text-container:not([data-text]))::after {
+  content: "\2002" attr(aria-label);
+}
+.typora-export-content .md-alert-text-container:not([data-text])::after {
+  content: none;
+}
+
+/* A right-aligned data cell opts its values into the numeric style. */
+:is(.ty-document, .typora-export-content) td:is([align="right"], [style*="text-align: right"]) {
+  font-family: var(--font-mono, var(--theme-mono-font));
+  font-variant-numeric: tabular-nums;
+}
+:is(.ty-document, .typora-export-content) a {
+  text-decoration-color: color-mix(in srgb, currentColor 68%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+:is(.ty-document, .typora-export-content) a:hover {
+  text-decoration-color: currentColor;
+}
