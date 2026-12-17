@@ -1,0 +1,137 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Flexoki"
+author = "YZDame"
+version = "2.0.0"
+color-scheme = "auto"
+
+[vars]
+body-font = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif'
+mono-font = '"JetBrainsMono Nerd Font", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace'
+font-size = "16px"
+line-height = 1.7
+content-width = "860px"
+paragraph-spacing = "0.75rem"
+caret = "$accent"
+syntax-marker = "$muted"
+code-bg = "$surface"
+inline-code-bg = "$surface"
+
+[vars.light]
+bg = "#FFFCF0"
+text = "#100F0F"
+heading = "#100F0F"
+muted = "#6F6E69"
+accent = "#24837B"
+link = "#1C6C66"
+surface = "#F2F0E5"
+surface-hover = "#E6E4D9"
+border = "#DAD8CE"
+selection = "#24837B38"
+block-selection = "#24837B20"
+highlight = "#ECCB6066"
+alert-note = "#205EA6"
+alert-tip = "#66800B"
+alert-important = "#5E409D"
+alert-warning = "#BC5215"
+alert-caution = "#AF3029"
+
+[vars.dark]
+bg = "#100F0F"
+text = "#CECDC3"
+heading = "#CECDC3"
+muted = "#878580"
+accent = "#3AA99F"
+link = "#3AA99F"
+surface = "#1C1B1A"
+surface-hover = "#282726"
+border = "#403E3C"
+selection = "#3AA99F50"
+block-selection = "#3AA99F30"
+highlight = "#D0A21540"
+alert-note = "#4385BE"
+alert-tip = "#879A39"
+alert-important = "#8B7EC8"
+alert-warning = "#DA702C"
+alert-caution = "#D14D41"
+
+[elements.headings]
+weight = 700
+line-height = 1.3
+
+[elements.h1]
+size = "2.25em"
+margin = ["2rem", "1rem"]
+
+[elements.h2]
+size = "1.875em"
+margin = ["1.75rem", "1rem"]
+
+[elements.h3]
+size = "1.5em"
+margin = ["1.5rem", "1rem"]
+
+[elements.h4]
+size = "1.25em"
+
+[elements.h5]
+size = "1.125em"
+
+[elements.h6]
+size = "1em"
+weight = 600
+
+[elements.strong]
+weight = 700
+color = "$text"
+
+[elements.blockquote]
+style = "bar"
+bar-width = "2px"
+bar-color = "$accent"
+color = "$text"
+
+[elements.inline-code]
+color = "$text"
+border = "transparent"
+radius = "4px"
+
+[elements.code-block]
+style = "flat"
+radius = "6px"
+
+[elements.table]
+style = "grid"
+header-bg = "$surface-hover"
+stripe = "$surface"
+border = "$border"
+
+[elements.hr]
+color = "$border"
+
+[chrome]
+window-bg = "$surface"
+sidebar-bg = "$surface"
+detail-bg = "$surface"
+page-bg = "$bg"
+text = "$text"
+text-muted = "$muted"
+divider = "$border"
+border = "$border"
+accent = "$accent"
+hover-bg = "$surface-hover"
+tree-selected-bg = "$selection"
+tree-selected-fg = "$text"
+
+[variants.typeface]
+label = "Typeface"
+default = "standard"
+
+[variants.typeface.choices.standard]
+label = "Standard"
+
+[variants.typeface.choices.wenkai]
+label = "LXGW WenKai · 霞鹜文楷"
+
+[variants.typeface.choices.wenkai.vars]
+body-font = '"LXGW WenKai Mono", "LXGW WenKai", "Songti SC", SimSun, serif'
+heading-font = '"LXGW WenKai Mono", "LXGW WenKai", "Songti SC", SimSun, serif'
