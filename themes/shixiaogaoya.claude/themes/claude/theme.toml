@@ -1,0 +1,187 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Claude"
+color-scheme = "auto"
+author = "shixiaogaoya"
+version = "1.0.0"
+description = "Warm cream paper light mode and low-glare charcoal dark mode inspired by Claude."
+css = "theme.css"
+
+[[fonts]]
+family = "Newsreader"
+src = "fonts/newsreader-latin-wght-normal.woff2"
+weight = "300 700"
+style = "normal"
+
+[[fonts]]
+family = "Newsreader"
+src = "fonts/newsreader-latin-wght-italic.woff2"
+weight = "300 700"
+style = "italic"
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/jetbrains-mono-latin-wght-normal.woff2"
+weight = "400 700"
+style = "normal"
+
+[vars]
+body-font = '"Newsreader", Georgia, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "Microsoft YaHei UI", serif'
+heading-font = '"Newsreader", Georgia, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "Microsoft YaHei UI", serif'
+mono-font = '"JetBrains Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, "Noto Sans SC", monospace'
+font-size = "16px"
+line-height = 1.72
+content-width = "820px"
+paragraph-spacing = "0.85em"
+
+[vars.light]
+bg = "#faf9f5"
+text = "#1f1e1d"
+heading = "#141413"
+muted = "#6e6a63"
+accent = "#c96442"
+link = "#c96442"
+syntax-marker = "#a89f94"
+surface = "#f3f0e8"
+surface-hover = "#eae5d9"
+code-bg = "#f5f3ec"
+inline-code-bg = "#efece3"
+border = "#e3ddd1"
+highlight = "rgba(217, 119, 87, 0.24)"
+selection = "rgba(217, 119, 87, 0.22)"
+block-selection = "rgba(217, 119, 87, 0.12)"
+caret = "#d97757"
+del = "#8f8a82"
+placeholder = "#9e988e"
+alert-note = "#3b6ea5"
+alert-tip = "#2f7d57"
+alert-important = "#7c52a5"
+alert-warning = "#b57424"
+alert-caution = "#bf4342"
+
+[vars.dark]
+bg = "#262624"
+text = "#e8e6dc"
+heading = "#faf9f5"
+muted = "#a3a095"
+accent = "#e08463"
+link = "#e08463"
+syntax-marker = "#78756b"
+surface = "#2f2f2c"
+surface-hover = "#393935"
+code-bg = "#1f1f1d"
+inline-code-bg = "#33332f"
+border = "#3d3d39"
+highlight = "rgba(217, 119, 87, 0.30)"
+selection = "rgba(217, 119, 87, 0.32)"
+block-selection = "rgba(217, 119, 87, 0.18)"
+caret = "#e08463"
+del = "#8c8980"
+placeholder = "#757268"
+alert-note = "#6ea8e5"
+alert-tip = "#5ec492"
+alert-important = "#b38ce0"
+alert-warning = "#e0a458"
+alert-caution = "#e57373"
+
+[elements.headings]
+weight = 600
+line-height = 1.32
+letter-spacing = "0"
+
+[elements.h1]
+size = "1.85em"
+margin = ["0.6em", "0.7em"]
+weight = 700
+
+[elements.h2]
+size = "1.45em"
+margin = ["1.4em", "0.55em"]
+rule = "below"
+rule-color = "$border"
+
+[elements.h3]
+size = "1.22em"
+margin = ["1.2em", "0.45em"]
+
+[elements.h4]
+size = "1.08em"
+margin = ["1em", "0.4em"]
+
+[elements.blockquote]
+style = "bar"
+bar-width = "3px"
+bar-color = "$accent"
+bg = "$surface"
+color = "$muted"
+
+[elements.code-block]
+style = "card"
+bg = "$code-bg"
+border = "$border"
+radius = "8px"
+font-size = "0.9em"
+
+[elements.inline-code]
+bg = "$inline-code-bg"
+border = "$border"
+radius = "5px"
+
+[elements.inline-code.light]
+color = "#a84436"
+
+[elements.inline-code.dark]
+color = "#f09986"
+
+[elements.table]
+style = "lines"
+border = "$border"
+header-bg = "$surface"
+
+[elements.link]
+color = "$link"
+underline = "hover"
+
+[elements.strong]
+weight = 700
+color = "$heading"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$muted"
+
+[chrome.light]
+sidebar-bg = "#f4f2eb"
+page-bg = "#faf9f5"
+text = "#2b2a27"
+text-muted = "#6e6a63"
+text-faint = "#9a958b"
+divider = "#e5dfd3"
+border = "#ded7c9"
+hover-bg = "rgba(217, 119, 87, 0.08)"
+active-bg = "rgba(217, 119, 87, 0.14)"
+panel-bg = "#fcfbf7"
+panel-border = "#e3ddd1"
+tree-selected-bg = "rgba(217, 119, 87, 0.14)"
+tree-selected-fg = "#141413"
+
+[chrome.dark]
+sidebar-bg = "#1f1f1d"
+page-bg = "#262624"
+text = "#e8e6dc"
+text-muted = "#a3a095"
+text-faint = "#757268"
+divider = "#353531"
+border = "#3d3d39"
+hover-bg = "rgba(224, 132, 99, 0.12)"
+active-bg = "rgba(224, 132, 99, 0.20)"
+panel-bg = "#2c2c29"
+panel-border = "#3d3d39"
+tree-selected-bg = "rgba(224, 132, 99, 0.20)"
+tree-selected-fg = "#faf9f5"
+
+[syntax]
+light = "vitesse-light"
+dark = "vitesse-dark"

@@ -1,0 +1,16 @@
+/* Decoration-only enhancements for Claude Typora 2.0 theme */
+.ty-document {
+  text-rendering: optimizeLegibility;
+}
+
+.ty-document .md-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.ty-document .md-image img {
+  border-radius: 6px;
+}
+
+.ty-document .md-fences {
+  font-feature-settings: "calt" 1, "liga" 1;
+}
