@@ -1,0 +1,9 @@
+{
+  "sync.done": "已同步 {0} 条滴答任务",
+  "sync.failed": "同步失败：{0}",
+  "token.saved": "滴答 API Token 已安全保存",
+  "token.cleared": "滴答 API Token 已清除",
+  "task.created": "已创建滴答任务：{0}",
+  "weekly.updated": "已原地更新当前文档的周报区块（共 {0} 项）",
+  "weekly.inserted": "已插入本周已完成任务（共 {0} 项）"
+}
