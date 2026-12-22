@@ -1,0 +1,99 @@
+/*
+ * Catppuccin Maple for Typora 2.0
+ * Sizes, fonts, colours, syntax, chrome and accent variants live in theme.toml.
+ * This stylesheet only adds decorations that TOML cannot express.
+ */
+
+:is(.ty-document, .typora-export) {
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: contextual;
+  font-feature-settings: "calt" 1;
+}
+
+/* Maple Mono contextual ligatures in inline code and code fences */
+:is(.ty-document, .typora-export) :is(code, .md-fences) {
+  font-variant-ligatures: contextual;
+  font-feature-settings: "calt" 1, "liga" 1;
+}
+
+/* Inline typography accents */
+:is(.ty-document, .typora-export) em {
+  color: var(--theme-ctp-subtext1);
+  font-style: italic;
+}
+
+:is(.ty-document, .typora-export) del {
+  color: var(--theme-ctp-overlay2);
+  text-decoration-color: var(--theme-ctp-overlay0);
+}
+
+:is(.ty-document, .typora-export) a:hover {
+  color: var(--theme-ctp-sapphire);
+}
+
+:is(.ty-document, .typora-export) a code {
+  color: inherit;
+}
+
+:is(.ty-document, .typora-export) mark {
+  color: var(--color-text);
+  border-radius: 3px;
+}
+
+/* Rounded right edge for bar-style blockquotes */
+:is(.ty-document, .typora-export) .md-blockquote {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* Tinted GitHub-style alerts driven by Typora's --md-alert-color */
+:is(.ty-document, .typora-export) .md-alert {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  background: color-mix(in srgb, var(--md-alert-color) 10%, var(--theme-ctp-mantle));
+}
+
+:is(.ty-document, .typora-export) .md-alert-title {
+  color: var(--md-alert-color);
+}
+
+/* Completed task list items */
+:is(.ty-document, .typora-export) .md-task-list-item:has(> .md-task-list-control:checked) {
+  color: var(--theme-ctp-overlay1);
+  text-decoration: line-through;
+  text-decoration-color: var(--theme-ctp-overlay0);
+}
+
+/* Table headers */
+:is(.ty-document, .typora-export) .md-table th {
+  color: var(--theme-ctp-subtext1);
+}
+
+/* Table of contents card */
+:is(.ty-document, .typora-export) .md-toc {
+  background: var(--theme-ctp-mantle);
+  box-shadow: inset 0 0 0 1px var(--theme-ctp-surface0);
+}
+
+/* Rounded images */
+:is(.ty-document, .typora-export) .md-image img {
+  border-radius: 6px;
+}
+
+/* Keycaps */
+:is(.ty-document, .typora-export) kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--color-text);
+  background: var(--theme-ctp-mantle);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--theme-ctp-surface1), inset 0 -2px 0 var(--theme-ctp-surface2);
+}
+
+/* YAML front matter surface */
+:is(.ty-document, .typora-export) .md-meta-block {
+  background: var(--theme-ctp-mantle);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--theme-ctp-surface0);
+}
