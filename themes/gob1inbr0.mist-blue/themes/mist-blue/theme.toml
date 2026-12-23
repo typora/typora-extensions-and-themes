@@ -1,0 +1,156 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Mist Blue"
+color-scheme = "light"
+version = "1.0.0"
+author = "itworksig · v2 by Gob1inBr0"
+css = "theme.css"
+
+[vars]
+body-font = "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", Inter, sans-serif"
+mono-font = "\"JetBrains Mono\", \"Fira Code\", Menlo, Consolas, monospace"
+font-size = "16px"
+line-height = 1.78
+letter-spacing = "0"
+content-width = "732px"
+paragraph-spacing = "0.85em"
+text-align = "left"
+bg = "#ebeff6"
+text = "#263241"
+heading = "#1f2b39"
+muted = "#546478"
+accent = "#385e87"
+border = "#b8c3d0"
+code-bg = "#e0e6ef"
+surface = "#f4f6f9"
+heading-font = "\"iA Writer Quattro\", Inter, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+highlight = "#ffdc8099"
+link = "#385e87"
+selection = "color-mix(in srgb, $accent 25%, transparent)"
+inline-code-bg = "#e0e6ef"
+
+[elements.headings]
+weight = 700
+letter-spacing = "0"
+line-height = 1.3
+
+[elements.h1]
+size = "2.1em"
+margin = ["0", "0.5em"]
+color = "$heading"
+rule = "below"
+
+[elements.h2]
+size = "1.55em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h3]
+size = "1.24em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h4]
+size = "1.12em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h5]
+size = "1.03em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h6]
+size = "1em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.blockquote]
+style = "bar"
+bar-color = "#859eb7"
+color = "#435066"
+bar-width = "3px"
+bg = "$surface"
+
+[elements.code-block]
+style = "card"
+border = "$border"
+radius = "6px"
+font-size = "0.9em"
+color = "$text"
+
+[elements.inline-code]
+color = "#2b4d69"
+border = "transparent"
+radius = "3px"
+
+[elements.strong]
+weight = 700
+color = "#1e2a38"
+
+[elements.link]
+underline = "hover"
+
+[elements.table]
+style = "lines"
+header-bg = "$surface"
+border = "$border"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$muted"
+
+[chrome]
+sidebar-bg = "transparent"
+page-bg = "$bg"
+text = "$text"
+text-muted = "$muted"
+accent = "$accent"
+tree-selected-bg = "$selection"
+tree-selected-fg = "$text"
+divider = "$border"
+window-bg = "#d9dee8"
+surface-shadow = "md"
+surface-radius = "9px"
+surface-inset = "12px"
+surface-gap = "12px"
+detail-bg = "$bg"
+
+[layout]
+editor = "card"
+sidebar = "bare"
+titlebar = "merged"
+detail = "card"
+
+[[fonts]]
+family = "Inter"
+src = "fonts/Inter-Bold.woff2"
+weight = 700
+
+[[fonts]]
+family = "Inter"
+src = "fonts/Inter-Italic.woff2"
+weight = 400
+style = "italic"
+
+[[fonts]]
+family = "Inter"
+src = "fonts/Inter-Regular.woff2"
+weight = 400
+
+[[fonts]]
+family = "Inter"
+src = "fonts/Inter-SemiBold.woff2"
+weight = 600
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/JetBrainsMono-Bold.woff2"
+weight = 700
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/JetBrainsMono-Regular.woff2"
+weight = 400
