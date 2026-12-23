@@ -36,6 +36,7 @@ import {
   THEMES_SITE_ORIGIN,
   checkManifest,
   checkThemePackage,
+  gitAddedTime,
   gitTime,
   isoSeconds,
   packageDir,
@@ -230,6 +231,7 @@ const themes = pages
   .map(({ entry, manifest, readme }) => ({
     ...entry,
     slug: entry.id,
+    addedAt: gitAddedTime(packagePath(entry.id)) ?? isoSeconds(now),
     readme,
     colorSchemes: [...new Set(manifest.contributes.themes.map((path) => themeHead(join(packageDir(entry.id), path, "theme.toml")).colorScheme))],
   }));
@@ -246,12 +248,14 @@ const builtIn = existsSync(BUILT_IN_THEMES_DIR)
           builtIn: true,
           author: "Typora",
           colorSchemes: [info.colorScheme],
+          addedAt: gitAddedTime(`themes/built-in/${d.name}`) ?? isoSeconds(now),
           updatedAt: gitTime(`themes/built-in/${d.name}`) ?? isoSeconds(now),
           page: `${themesOrigin}/${d.name}/`,
         };
       })
   : [];
-const gallery = [...themes, ...builtIn].sort((a, b) => a.name.localeCompare(b.name, "en"));
+// Newest in the store first; themes added together go by name.
+const gallery = [...themes, ...builtIn].sort((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt) || a.name.localeCompare(b.name, "en"));
 write("themes", "index.html", galleryPage({ themes: gallery, assets: themeAssets, origin: themesOrigin, sites }));
 write("themes", "doc/index.html", docPage({ assets: themeAssets, origin: themesOrigin, sites }));
 for (const theme of gallery) write("themes", `${theme.slug}/index.html`, themePage({ theme, assets: themeAssets, origin: themesOrigin, sites }));

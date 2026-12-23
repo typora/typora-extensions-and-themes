@@ -762,6 +762,17 @@ export function gitTime(path) {
   }
 }
 
+/** When a path joined the main branch (its merge, not the contributor's commit), or null outside git. */
+export function gitAddedTime(path) {
+  try {
+    const out = execFileSync("git", ["log", "--first-parent", "--diff-filter=A", "--format=%cI", "--", path], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    const first = out.trim().split("\n").at(-1);
+    return first ? isoSeconds(new Date(first)) : null;
+  } catch {
+    return null;
+  }
+}
+
 export const isoSeconds = (date) => date.toISOString().replace(/\.\d{3}Z$/, "Z");
 
 export function git(args, options = {}) {
