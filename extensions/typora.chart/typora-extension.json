@@ -1,7 +1,7 @@
 {
   "id": "typora.chart",
   "name": "Charts",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "```chart fences drawn as bar, line or pie charts from a few lines of data. Works offline and exports as SVG.",
   "author": "Typora Team",
   "tags": ["Markdown Extension", "Diagram"],

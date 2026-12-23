@@ -81,12 +81,18 @@ function pieChart({ options, rows }, theme) {
   let out = "";
   rows.forEach((row, i) => {
     const value = Math.max(0, row.values[0]);
-    const sweep = (value / total) * Math.PI * 2;
-    const x1 = cx + r * Math.cos(angle), y1 = cy + r * Math.sin(angle);
-    angle += sweep;
-    const x2 = cx + r * Math.cos(angle), y2 = cy + r * Math.sin(angle);
     const color = PALETTE[i % PALETTE.length];
-    out += `<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${sweep > Math.PI ? 1 : 0} 1 ${x2},${y2} Z" fill="${color}"><title>${esc(row.label)}: ${value}</title></path>`;
+    const title = `<title>${esc(row.label)}: ${value}</title>`;
+    // A full turn has coincident endpoints, so SVG omits the arc.
+    if (value === total) {
+      out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}">${title}</circle>`;
+    } else {
+      const sweep = (value / total) * Math.PI * 2;
+      const x1 = cx + r * Math.cos(angle), y1 = cy + r * Math.sin(angle);
+      angle += sweep;
+      const x2 = cx + r * Math.cos(angle), y2 = cy + r * Math.sin(angle);
+      out += `<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${sweep > Math.PI ? 1 : 0} 1 ${x2},${y2} Z" fill="${color}">${title}</path>`;
+    }
     out += `<rect x="310" y="${60 + i * 20}" width="12" height="12" fill="${color}"/>`;
     out += `<text x="328" y="${71 + i * 20}" font-size="12" fill="${theme.foreground}">${esc(row.label)} (${Math.round((value / total) * 100)}%)</text>`;
   });
