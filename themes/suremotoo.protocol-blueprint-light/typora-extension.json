@@ -1,0 +1,20 @@
+{
+  "id": "suremotoo.protocol-blueprint-light",
+  "name": "Protocol Blueprint Light",
+  "version": "1.0.2",
+  "description": "A light blueprint-inspired theme with cobalt headings, pale-blue rules, and bold slab-serif type.",
+  "author": "Suremotoo",
+  "keywords": [
+    "light",
+    "blueprint",
+    "technical writing"
+  ],
+  "tags": [
+    "Theme"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/protocol-blueprint-light"
+    ]
+  }
+}

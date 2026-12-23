@@ -1,0 +1,34 @@
+{
+  "themes/protocol-blueprint-light/fonts/Zenbones-Slab-Bold.woff2": {
+    "built": "FontTools pyftsubset of WOFF2/Zenbones-Slab-Bold.woff2 from https://github.com/zenbones-theme/zenbones-mono/releases/download/v2.500/Zenbones-Slab-WOFF2.zip, using --flavor=woff2 --unicodes=U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F --layout-features=ccmp,kern,liga,calt,mark,mkmk --name-IDs=*",
+    "sha256": "47f05a0523f269cad3f4c9fa028e7f494b9f91c9aac62dde445752e3e70772fe"
+  },
+  "themes/protocol-blueprint-light/fonts/Zenbones-Slab-BoldItalic.woff2": {
+    "built": "FontTools pyftsubset of WOFF2/Zenbones-Slab-BoldItalic.woff2 from https://github.com/zenbones-theme/zenbones-mono/releases/download/v2.500/Zenbones-Slab-WOFF2.zip, using --flavor=woff2 --unicodes=U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F --layout-features=ccmp,kern,liga,calt,mark,mkmk --name-IDs=*",
+    "sha256": "9fb79cd6aa53dcde17ba5679441bdaf7a97daa9c62d2931c7125c9f69a5cdb22"
+  },
+  "themes/protocol-blueprint-light/fonts/Zenbones-Slab-ExtraBold.woff2": {
+    "built": "FontTools pyftsubset of WOFF2/Zenbones-Slab-ExtraBold.woff2 from https://github.com/zenbones-theme/zenbones-mono/releases/download/v2.500/Zenbones-Slab-WOFF2.zip, using --flavor=woff2 --unicodes=U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F --layout-features=ccmp,kern,liga,calt,mark,mkmk --name-IDs=*",
+    "sha256": "eb87dce63de66f5e5101cfc23f099e82797f6921cb252b265e63b38b07c6d363"
+  },
+  "themes/protocol-blueprint-light/fonts/Zenbones-Slab-ExtraBoldItalic.woff2": {
+    "built": "FontTools pyftsubset of WOFF2/Zenbones-Slab-ExtraBoldItalic.woff2 from https://github.com/zenbones-theme/zenbones-mono/releases/download/v2.500/Zenbones-Slab-WOFF2.zip, using --flavor=woff2 --unicodes=U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F --layout-features=ccmp,kern,liga,calt,mark,mkmk --name-IDs=*",
+    "sha256": "5cad15af2f8a9aee63022db754f2b2518f5e70c2077b357516e2be16b0f85a4d"
+  },
+  "themes/protocol-blueprint-light/fonts/Zenbones-Mono-Regular.woff2": {
+    "built": "FontTools pyftsubset of WOFF2/Zenbones-Mono-Regular.woff2 from https://github.com/zenbones-theme/zenbones-mono/releases/download/v2.500/Zenbones-Mono-WOFF2.zip, using --flavor=woff2 --unicodes=U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F --layout-features=ccmp,kern,liga,calt,mark,mkmk --name-IDs=*",
+    "sha256": "1e130a54d109a96bade0c72e0d76143fb7190fce8b335016c47dd4d0d9fa5e77"
+  },
+  "themes/protocol-blueprint-light/fonts/Zenbones-Mono-Italic.woff2": {
+    "built": "FontTools pyftsubset of WOFF2/Zenbones-Mono-Italic.woff2 from https://github.com/zenbones-theme/zenbones-mono/releases/download/v2.500/Zenbones-Mono-WOFF2.zip, using --flavor=woff2 --unicodes=U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F --layout-features=ccmp,kern,liga,calt,mark,mkmk --name-IDs=*",
+    "sha256": "3c63e5a5c1ff00bccf8a74b60e4fe5b7ee7f33f7c8ade4aace09f944e9abc89f"
+  },
+  "themes/protocol-blueprint-light/fonts/Zenbones-Mono-Bold.woff2": {
+    "built": "FontTools pyftsubset of WOFF2/Zenbones-Mono-Bold.woff2 from https://github.com/zenbones-theme/zenbones-mono/releases/download/v2.500/Zenbones-Mono-WOFF2.zip, using --flavor=woff2 --unicodes=U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F --layout-features=ccmp,kern,liga,calt,mark,mkmk --name-IDs=*",
+    "sha256": "1354a12d5a2d2700c4477618b07441a9e24149d3e754862a25d8e2db8747cf92"
+  },
+  "themes/protocol-blueprint-light/fonts/Zenbones-Mono-BoldItalic.woff2": {
+    "built": "FontTools pyftsubset of WOFF2/Zenbones-Mono-BoldItalic.woff2 from https://github.com/zenbones-theme/zenbones-mono/releases/download/v2.500/Zenbones-Mono-WOFF2.zip, using --flavor=woff2 --unicodes=U+0000-024F,U+0300-036F,U+0370-052F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-22FF,U+2300-23FF,U+2500-259F --layout-features=ccmp,kern,liga,calt,mark,mkmk --name-IDs=*",
+    "sha256": "fd9ea97b3ac4ed0bfc431ca0491b32184999bbbae8ee2ea9fc9e51fc028aae9f"
+  }
+}
