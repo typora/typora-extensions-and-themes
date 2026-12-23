@@ -1,0 +1,21 @@
+{
+  "id": "gob1inbr0.jetbrains-dark",
+  "name": "JetBrains Dark",
+  "version": "1.0.0",
+  "description": "A dark writing surface with the colours and monospaced code of a JetBrains-style editor.",
+  "author": "RavenZhong · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "JetBrains Dark",
+    "RavenZhong",
+    "Typora 2",
+    "writing"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/jetbrains-dark"
+    ]
+  }
+}

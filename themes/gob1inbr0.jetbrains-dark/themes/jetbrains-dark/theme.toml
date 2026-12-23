@@ -1,0 +1,128 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "JetBrains Dark"
+color-scheme = "dark"
+version = "1.0.0"
+author = "RavenZhong · v2 by Gob1inBr0"
+css = "theme.css"
+
+[vars]
+body-font = "\"PingFang SC\", \"Microsoft YaHei\", -apple-system, \"Segoe UI\", \"Noto Sans CJK SC\", sans-serif"
+mono-font = "\"JetBrains Mono\", \"Fira Code\", Menlo, Consolas, monospace"
+font-size = "16px"
+line-height = 1.6
+letter-spacing = "0"
+content-width = "800px"
+paragraph-spacing = "0.85em"
+text-align = "left"
+bg = "#191a1c"
+text = "#dfe1e5"
+heading = "#bcbec3"
+muted = "#aab0bc"
+accent = "#57a8f5"
+border = "#393b40"
+code-bg = "#1e1f22"
+surface = "#2b2d30"
+inline-code-bg = "#303238"
+heading-font = "\"PingFang SC\", \"Microsoft YaHei\", -apple-system, \"Segoe UI\", \"Noto Sans CJK SC\", sans-serif"
+link = "#57a8f5"
+selection = "color-mix(in srgb, $accent 25%, transparent)"
+highlight = "#6e552e"
+
+[elements.headings]
+weight = 700
+letter-spacing = "0"
+line-height = 1.3
+
+[elements.h1]
+size = "2.25em"
+margin = ["0", "0.5em"]
+color = "$heading"
+rule = "below"
+line-height = 1.2
+
+[elements.h2]
+size = "1.75em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+line-height = 1.225
+
+[elements.h3]
+size = "1.5em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h4]
+size = "1.25em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h5]
+size = "1.05em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h6]
+size = "1em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.blockquote]
+style = "bar"
+bar-color = "#606267"
+color = "$muted"
+bar-width = "4px"
+bg = "$surface"
+
+[elements.code-block]
+style = "card"
+border = "$border"
+radius = "4px"
+font-size = "0.9em"
+color = "$text"
+
+[elements.inline-code]
+color = "$text"
+border = "transparent"
+radius = "3px"
+
+[elements.strong]
+weight = 700
+color = "$heading"
+
+[elements.link]
+underline = "hover"
+
+[elements.table]
+style = "grid"
+header-bg = "$surface"
+border = "$border"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$muted"
+
+[chrome]
+sidebar-bg = "$surface"
+page-bg = "$bg"
+text = "$text"
+text-muted = "$muted"
+accent = "#6396fb"
+tree-selected-bg = "#2e436e"
+tree-selected-fg = "$text"
+divider = "$border"
+
+[syntax]
+dark = "dark-plus"
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/JetBrainsMono-Bold.woff2"
+weight = 700
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/JetBrainsMono-Regular.woff2"
+weight = 400

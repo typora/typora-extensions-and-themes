@@ -1,0 +1,10 @@
+{
+  "themes/jetbrains-dark/fonts/JetBrainsMono-Bold.woff2": {
+    "from": "https://raw.githubusercontent.com/qishaoyumu/typora-blue-topaz-theme/155897d0449c8866a934cba3fb7c8fd75946f266/blue-topaz/JetBrainsMono-Bold.woff2",
+    "sha256": "c503cc5ec5f8b2c7666b7ecda1adf44bd45f2e6579b2eba0fc292150416588a2"
+  },
+  "themes/jetbrains-dark/fonts/JetBrainsMono-Regular.woff2": {
+    "from": "https://raw.githubusercontent.com/qishaoyumu/typora-blue-topaz-theme/155897d0449c8866a934cba3fb7c8fd75946f266/blue-topaz/JetBrainsMono-Regular.woff2",
+    "sha256": "a9cb1cd82332b23a47e3a1239d25d13c86d16c4220695e34b243effa999f45f2"
+  }
+}
