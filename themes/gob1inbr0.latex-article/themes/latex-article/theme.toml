@@ -1,0 +1,217 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "LaTeX Article"
+color-scheme = "auto"
+version = "1.0.0"
+author = "shamsghi · v2 by Gob1inBr0"
+description = "An 11pt article at reading size, with Latin Modern optical sizes, Song Chinese and booktabs-style rules."
+css = "theme.css"
+
+[vars]
+body-font = "\"Article Roman\", \"Songti SC\", STSong, SimSun, \"Noto Serif CJK SC\", \"Source Han Serif SC\", serif"
+mono-font = "\"Article Mono\", \"Fira Code\", Menlo, \"Songti SC\", STSong, SimSun, \"Noto Serif CJK SC\", \"Source Han Serif SC\", serif"
+font-size = "17px"
+line-height = 1.2411
+letter-spacing = "0"
+content-width = "680px"
+paragraph-spacing = "0.55em"
+text-align = "justify"
+inline-code-bg = "transparent"
+heading-font = "\"Article Title\", \"Article Roman\", \"Songti SC\", STSong, SimSun, \"Noto Serif CJK SC\", \"Source Han Serif SC\", serif"
+
+[vars.light]
+bg = "#ffffff"
+text = "#000000"
+heading = "#000000"
+muted = "#4d4d4d"
+accent = "#183a63"
+border = "#888888"
+code-bg = "#fbfaf7"
+surface = "#f6f5f2"
+selection = "#dbe7f4"
+alert-note = "#2c5a85"
+alert-tip = "#3b5f35"
+alert-important = "#5d4773"
+alert-warning = "#875720"
+alert-caution = "#8c1c1c"
+link = "#183a63"
+highlight = "#fff2af"
+
+[vars.dark]
+bg = "#303030"
+text = "#e0e0e0"
+heading = "#eeeeee"
+muted = "#bdbdbd"
+accent = "#9dc7f5"
+border = "#606060"
+code-bg = "#282828"
+surface = "#383838"
+selection = "#475970"
+alert-note = "#9bc6ff"
+alert-tip = "#b6dd9a"
+alert-important = "#dbbcff"
+alert-warning = "#ffd29a"
+alert-caution = "#ffb0b0"
+link = "#9dc7f5"
+highlight = "#6e552e"
+
+[elements.headings]
+weight = 700
+letter-spacing = "0"
+line-height = 1.24
+
+[elements.h1]
+size = "1.5781em"
+margin = ["0", "1.95em"]
+color = "$heading"
+align = "center"
+weight = 400
+letter-spacing = "0"
+
+[elements.h2]
+size = "1.3151em"
+margin = ["1.18em", "0.66em"]
+color = "$heading"
+
+[elements.h3]
+size = "1.0959em"
+margin = ["1.24em", "0.59em"]
+color = "$heading"
+
+[elements.h4]
+size = "1em"
+margin = ["1.24em", "0.59em"]
+color = "$heading"
+
+[elements.h5]
+size = "1em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h6]
+size = "1em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+italic = true
+
+[elements.blockquote]
+style = "plain"
+bar-color = "$accent"
+color = "$text"
+bar-width = "0"
+bg = "transparent"
+indent = "1.5em"
+
+[elements.code-block]
+style = "flat"
+border = "transparent"
+radius = "0"
+font-size = "1em"
+color = "$text"
+
+[elements.code-block.light]
+bg = "transparent"
+
+[elements.inline-code]
+color = "$text"
+border = "transparent"
+radius = "0"
+
+[elements.strong]
+weight = 700
+color = "$heading"
+
+[elements.link]
+underline = "hover"
+
+[elements.table]
+style = "plain"
+header-bg = "transparent"
+border = "$text"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$text"
+
+[chrome]
+page-bg = "$bg"
+text = "$text"
+text-muted = "$muted"
+accent = "$accent"
+tree-selected-bg = "$selection"
+tree-selected-fg = "$text"
+
+[chrome.light]
+sidebar-bg = "$surface"
+divider = "$border"
+
+[chrome.dark]
+sidebar-bg = "#292929"
+divider = "#505050"
+window-bg = "$bg"
+detail-bg = "$bg"
+panel-bg = "$surface"
+panel-border = "$border"
+hover-bg = "#414141"
+active-bg = "#494949"
+
+[[fonts]]
+family = "Article Roman"
+src = "fonts/lmroman10-regular.otf"
+weight = 400
+
+[[fonts]]
+family = "Article Roman"
+src = "fonts/lmroman10-italic.otf"
+weight = 400
+style = "italic"
+
+[[fonts]]
+family = "Article Roman"
+src = "fonts/lmroman10-bold.otf"
+weight = 700
+
+[[fonts]]
+family = "Article Roman"
+src = "fonts/lmroman10-bolditalic.otf"
+weight = 700
+style = "italic"
+
+[[fonts]]
+family = "Article Mono"
+src = "fonts/lmmono10-regular.otf"
+weight = 400
+
+[[fonts]]
+family = "Article Mono"
+src = "fonts/lmmono10-italic.otf"
+weight = 400
+style = "italic"
+
+[[fonts]]
+family = "Article Mono"
+src = "fonts/lmmonolt10-bold.otf"
+weight = 700
+
+[[fonts]]
+family = "Article Mono"
+src = "fonts/lmmonolt10-boldoblique.otf"
+weight = 700
+style = "italic"
+
+[[fonts]]
+family = "Article Title"
+src = "fonts/lmroman17-regular.otf"
+weight = 400
+
+[[fonts]]
+family = "Article Title"
+src = "fonts/lmroman12-bold.otf"
+weight = 700
+
+[[fonts]]
+family = "Article Nastaliq"
+src = "fonts/NotoNastaliqUrdu-Regular.ttf"
+weight = 400

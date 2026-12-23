@@ -1,0 +1,25 @@
+{
+  "id": "gob1inbr0.latex-article",
+  "name": "LaTeX Article",
+  "version": "1.0.0",
+  "description": "A light and charcoal article theme with Latin Modern, Chinese serif fallbacks and three-rule tables.",
+  "author": "shamsghi · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "latex",
+    "article",
+    "academic",
+    "CJK",
+    "中文",
+    "math",
+    "Latin Modern",
+    "JuliaMono"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/latex-article"
+    ]
+  }
+}

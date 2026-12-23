@@ -1,0 +1,136 @@
+/* Typora 2 adaptation of shamsghi/LatexTypora. See NOTICE.md.
+   Only decorate live blocks. Pagination and title spacing below are print-only. */
+:is(.ty-document, .typora-export-content) .md-p {
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+:is(.ty-document, .typora-export-content) :is(.md-h4, .md-h5, .md-h6) {
+  font-family: var(--ty-body-font);
+}
+:is(.ty-document, .typora-export-content) :is(code, a, .math-inline) {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+:is(.ty-document, .typora-export-content) :is([lang="ur"], [lang="fa"]) {
+  font-family: "Article Nastaliq", serif;
+  unicode-bidi: isolate;
+}
+@media screen {
+  :is(.ty-document, .typora-export-content) .md-table th {
+    background: transparent;
+    box-shadow: inset 0 1.25px currentColor;
+  }
+  :is(.ty-document, .typora-export-content) .md-table-grid tr:last-child > td {
+    box-shadow: inset 0 -1.25px currentColor;
+  }
+}
+:is(.ty-document, .typora-export-content) .md-blockquote {
+  font-style: normal;
+}
+@page { size: A4; margin: 28mm; }
+@media print {
+  :root, body, .typora-export-content {
+    color-scheme: light;
+    --color-text: #000;
+    --color-bg: #fff;
+    --color-link: #000;
+    --color-heading: #000;
+    --color-muted: #333;
+    --color-code-bg: transparent;
+    --color-table-border: #000;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .typora-export-content {
+    font-size: 10.9091pt;
+    line-height: 1.2411;
+    --ty-paragraph-spacing: 0;
+  }
+  .typora-export-content :is(.md-heading, strong, code, a, .md-blockquote, .md-hl) {
+    color: #000 !important;
+  }
+  .typora-export-content .md-heading { break-after: avoid; }
+  .typora-export-content .md-h2 { margin-bottom: 0.71em; }
+  .typora-export-content .md-p { orphans: 2; widows: 2; }
+  .typora-export-content > .md-p + .md-p { text-indent: 1.5525em; }
+  .typora-export-content :is(.md-table, .math-display, .md-math-block, figure) { break-inside: avoid; }
+  .typora-export-content .md-table-grid {
+    margin-inline: auto;
+    width: auto;
+    max-width: 100%;
+    border-collapse: collapse;
+    font-size: 1em;
+    border-block: 0.8pt solid;
+    box-shadow: none;
+  }
+  .typora-export-content .md-table-grid :is(td, th) {
+    padding: 0.23em 0.55em;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+  .typora-export-content .md-table-grid th {
+    border-bottom: 0.5pt solid;
+    box-shadow: none;
+    font-weight: 400;
+  }
+  .typora-export-content :is(code, pre) {
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-size: 1em;
+    line-height: inherit;
+  }
+}
+/* Static HTML exports have the whole document. Indentation never enters
+   an inline formula or a code span. */
+.typora-export-content :is(.math-inline, mjx-container, code) { text-indent: 0; }
+.typora-export-content .md-task-list-item { list-style: none; }
+.typora-export-content .md-task-list-item > .md-p:first-of-type { display: inline; }
+.typora-export-content .md-task-list-control { margin-inline-end: .45em; }
+@media print {
+  .typora-export-content {
+    max-width: 154mm;
+    margin-inline: auto;
+  }
+  .typora-export-content > .md-h1:first-child {
+    margin-top: 35.4pt !important;
+    margin-bottom: 74.7pt;
+  }
+  .typora-export-content li::marker { color: #000; }
+  .typora-export-content .md-table-grid tr > :is(th,td) {
+    border-inline: none;
+  }
+}
+
+.typora-export-content .md-def-footnote {
+  font-size: 0.82em;
+  line-height: 1.25;
+  margin-top: 1em;
+  color: var(--color-muted);
+}
+.typora-export-content .md-def-footnote .md-blockmeta { display: none; }
+.typora-export-content .md-def-footnote .md-def-name { vertical-align: super; margin-right: .35em; }
+/* A named footnote's definition contains its source name, while
+   Typora's reference shows 1. Only relabel a single unambiguous note. */
+.typora-export-content:has(.md-footnote):not(:has(.md-def-footnote ~ .md-def-footnote)) > .md-def-footnote .md-def-name {
+  font-size: 0;
+}
+.typora-export-content:has(.md-footnote):not(:has(.md-def-footnote ~ .md-def-footnote)) > .md-def-footnote .md-def-name::after {
+  content: "1";
+  font-size: calc(var(--ty-font-size, 17px) * 0.65);
+  margin-right: 0.35em;
+}
+@media print {
+  .typora-export-content .md-def-footnote { break-inside: avoid; }
+  .typora-export-content .md-def-footnote:not(.md-def-footnote + .md-def-footnote)::before {
+    display: block;
+    content: "";
+    width: 40%;
+    margin-bottom: 0.45em;
+    border-top: 0.4pt solid currentColor;
+  }
+  .typora-export-content .math-display { margin-block: 1.3em; }
+}

@@ -1,0 +1,46 @@
+{
+  "themes/latex-article/fonts/NotoNastaliqUrdu-Regular.ttf": {
+    "from": "https://raw.githubusercontent.com/shamsghi/LatexTypora/2f0938be1c541e7e8a09a56fa2f7777d2802391f/latex_fonts/NotoNastaliqUrdu-Regular.ttf",
+    "sha256": "f54d65d170c84b7558b290064b37ba7ac2b949d313c6ac9251c1715bcd7edb19"
+  },
+  "themes/latex-article/fonts/lmmono10-italic.otf": {
+    "from": "https://ctan.math.illinois.edu/fonts/lm/fonts/opentype/public/lm/lmmono10-italic.otf",
+    "sha256": "14e6328a5383d2b927c47051093ce0aff60deea07e6df71b8b99ee8d9c2ff8f2"
+  },
+  "themes/latex-article/fonts/lmmono10-regular.otf": {
+    "from": "https://ctan.math.illinois.edu/fonts/lm/fonts/opentype/public/lm/lmmono10-regular.otf",
+    "sha256": "22deb6d3be3ffcb40b33f0e010afb256c677d97c2a2bdee1f5740cdc97751558"
+  },
+  "themes/latex-article/fonts/lmmonolt10-bold.otf": {
+    "from": "https://ctan.math.illinois.edu/fonts/lm/fonts/opentype/public/lm/lmmonolt10-bold.otf",
+    "sha256": "2f4ae1bd30d4203a1c74c61d61dddbd5e2c2d5a7001d456b1b98e08b7c47ffb9"
+  },
+  "themes/latex-article/fonts/lmmonolt10-boldoblique.otf": {
+    "from": "https://ctan.math.illinois.edu/fonts/lm/fonts/opentype/public/lm/lmmonolt10-boldoblique.otf",
+    "sha256": "a739b6deaafe0b9e8ae1eec9db1f425c52e1f6f483ca8e07e359bdd118310bba"
+  },
+  "themes/latex-article/fonts/lmroman10-bold.otf": {
+    "from": "https://ctan.math.illinois.edu/fonts/lm/fonts/opentype/public/lm/lmroman10-bold.otf",
+    "sha256": "102fe06c430a8b681b2bf6876b7cd967ae4d47b4b6b41d915eb7913b726d9fb1"
+  },
+  "themes/latex-article/fonts/lmroman10-bolditalic.otf": {
+    "from": "https://ctan.math.illinois.edu/fonts/lm/fonts/opentype/public/lm/lmroman10-bolditalic.otf",
+    "sha256": "c37a28eed7a6e03f792b98b5e5f637b2fcda378bb4855f99284f1a88fe35f124"
+  },
+  "themes/latex-article/fonts/lmroman10-italic.otf": {
+    "from": "https://ctan.math.illinois.edu/fonts/lm/fonts/opentype/public/lm/lmroman10-italic.otf",
+    "sha256": "c1fce25075567bb8dbf2151658c3b442690041db17a2d49fc9e55905ea5b7169"
+  },
+  "themes/latex-article/fonts/lmroman10-regular.otf": {
+    "from": "https://ctan.math.illinois.edu/fonts/lm/fonts/opentype/public/lm/lmroman10-regular.otf",
+    "sha256": "1aa18cfefa58132c52ce5de70db1fd1154201c19cd2b2cdaffba4906a33e6852"
+  },
+  "themes/latex-article/fonts/lmroman12-bold.otf": {
+    "from": "https://ctan.math.illinois.edu/fonts/lm/fonts/opentype/public/lm/lmroman12-bold.otf",
+    "sha256": "28c8782ac2b6486958b5dc7610ada7800c53546ff7f36bc65909a876e1cd338e"
+  },
+  "themes/latex-article/fonts/lmroman17-regular.otf": {
+    "from": "https://ctan.math.illinois.edu/fonts/lm/fonts/opentype/public/lm/lmroman17-regular.otf",
+    "sha256": "ed048c80fb4b67663b80899b89fe5fba17d7442e1286d61fd08fe5689c6b7c3c"
+  }
+}
