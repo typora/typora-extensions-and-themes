@@ -1,0 +1,255 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Catppuccin Latte"
+color-scheme = "light"
+author = "ibreez3"
+version = "2.0.0"
+description = "Catppuccin Latte (light) tuned for Maple Mono, with native Shiki highlighting, rainbow headings, and switchable accent swatches."
+css = "theme.css"
+
+[vars]
+body-font = '"Maple Mono NF CN", "Maple Mono CN", "Maple Mono Normal NF CN", "Maple Mono", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
+heading-font = '"Maple Mono NF CN", "Maple Mono CN", "Maple Mono Normal NF CN", "Maple Mono", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
+mono-font = '"Maple Mono NF CN", "Maple Mono CN", "Maple Mono Normal NF CN", "Maple Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace'
+font-size = "15px"
+line-height = 1.75
+content-width = "900px"
+paragraph-spacing = "0.8em"
+bg = "#eff1f5"
+text = "#4c4f69"
+heading = "#d20f39"
+muted = "#6c6f85"
+accent = "#8839ef"
+link = "#1e66f5"
+syntax-marker = "#8c8fa1"
+surface = "#e6e9ef"
+surface-hover = "rgba(204, 208, 218, 0.65)"
+code-bg = "#e6e9ef"
+inline-code-bg = "rgba(204, 208, 218, 0.72)"
+border = "#ccd0da"
+highlight = "rgba(223, 142, 29, 0.3)"
+selection = "rgba(136, 57, 239, 0.28)"
+block-selection = "rgba(136, 57, 239, 0.16)"
+caret = "#dc8a78"
+del = "#7c7f93"
+placeholder = "#9ca0b0"
+alert-note = "#1e66f5"
+alert-tip = "#40a02b"
+alert-important = "#8839ef"
+alert-warning = "#df8e1d"
+alert-caution = "#d20f39"
+table-stripe = "rgba(230, 233, 239, 0.48)"
+
+# Full Catppuccin palette exposed as --theme-ctp-* for theme.css
+ctp-rosewater = "#dc8a78"
+ctp-flamingo = "#dd7878"
+ctp-pink = "#ea76cb"
+ctp-mauve = "#8839ef"
+ctp-red = "#d20f39"
+ctp-maroon = "#e64553"
+ctp-peach = "#fe640b"
+ctp-yellow = "#df8e1d"
+ctp-green = "#40a02b"
+ctp-teal = "#179299"
+ctp-sky = "#04a5e5"
+ctp-sapphire = "#209fb5"
+ctp-blue = "#1e66f5"
+ctp-lavender = "#7287fd"
+ctp-text = "#4c4f69"
+ctp-subtext1 = "#5c5f77"
+ctp-subtext0 = "#6c6f85"
+ctp-overlay2 = "#7c7f93"
+ctp-overlay1 = "#8c8fa1"
+ctp-overlay0 = "#9ca0b0"
+ctp-surface2 = "#acb0be"
+ctp-surface1 = "#bcc0cc"
+ctp-surface0 = "#ccd0da"
+ctp-base = "#eff1f5"
+ctp-mantle = "#e6e9ef"
+ctp-crust = "#dce0e8"
+
+[elements.headings]
+weight = 700
+line-height = 1.38
+letter-spacing = "0"
+
+[elements.h1]
+size = "1.85em"
+margin = ["1.2em", "0.65em"]
+color = "$ctp-red"
+rule = "below"
+rule-color = "$ctp-surface1"
+
+[elements.h2]
+size = "1.48em"
+margin = ["1.35em", "0.55em"]
+color = "$ctp-peach"
+rule = "below"
+rule-color = "$ctp-surface0"
+
+[elements.h3]
+size = "1.24em"
+margin = ["1.2em", "0.45em"]
+color = "$ctp-yellow"
+
+[elements.h4]
+size = "1.08em"
+margin = ["1.05em", "0.4em"]
+color = "$ctp-green"
+
+[elements.h5]
+size = "0.98em"
+margin = ["0.95em", "0.35em"]
+color = "$ctp-sapphire"
+
+[elements.h6]
+size = "0.92em"
+margin = ["0.9em", "0.3em"]
+color = "$ctp-lavender"
+
+[elements.link]
+color = "$link"
+underline = "always"
+
+[elements.strong]
+color = "$text"
+weight = 700
+
+[elements.blockquote]
+style = "bar"
+bar-width = "4px"
+bar-color = "$accent"
+color = "$ctp-subtext1"
+bg = "$ctp-mantle"
+italic = false
+indent = "0"
+
+[elements.code-block]
+style = "card"
+bg = "$ctp-mantle"
+color = "$text"
+border = "$ctp-surface0"
+radius = "8px"
+font-size = "0.9em"
+
+[elements.inline-code]
+bg = "$inline-code-bg"
+color = "$accent"
+border = "transparent"
+radius = "5px"
+
+[elements.table]
+style = "grid"
+border = "$ctp-surface0"
+header-bg = "$ctp-mantle"
+stripe = "$table-stripe"
+
+[elements.hr]
+color = "$ctp-surface1"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$ctp-overlay2"
+
+[chrome]
+sidebar-bg = "#e6e9ef"
+page-bg = "#eff1f5"
+detail-bg = "#e6e9ef"
+text = "#4c4f69"
+text-muted = "#6c6f85"
+text-faint = "#9ca0b0"
+divider = "#ccd0da"
+border = "#ccd0da"
+accent = "$accent"
+hover-bg = "rgba(204, 208, 218, 0.65)"
+active-bg = "#ccd0da"
+panel-bg = "#e6e9ef"
+panel-border = "#bcc0cc"
+tree-fg = "#5c5f77"
+tree-dir-fg = "#4c4f69"
+tree-icon = "#7c7f93"
+tree-selected-bg = "#ccd0da"
+tree-selected-fg = "$accent"
+
+[syntax]
+light = "catppuccin-latte"
+dark = "catppuccin-latte"
+
+[variants.accent]
+label = "Accent"
+default = "mauve"
+
+[variants.accent.choices.mauve]
+label = "Mauve"
+swatch = "#8839ef"
+
+[variants.accent.choices.blue]
+label = "Blue"
+swatch = "#1e66f5"
+
+[variants.accent.choices.blue.vars]
+accent = "#1e66f5"
+selection = "rgba(30, 102, 245, 0.28)"
+block-selection = "rgba(30, 102, 245, 0.16)"
+
+[variants.accent.choices.lavender]
+label = "Lavender"
+swatch = "#7287fd"
+
+[variants.accent.choices.lavender.vars]
+accent = "#7287fd"
+selection = "rgba(114, 135, 253, 0.28)"
+block-selection = "rgba(114, 135, 253, 0.16)"
+
+[variants.accent.choices.pink]
+label = "Pink"
+swatch = "#ea76cb"
+
+[variants.accent.choices.pink.vars]
+accent = "#ea76cb"
+selection = "rgba(234, 118, 203, 0.28)"
+block-selection = "rgba(234, 118, 203, 0.16)"
+
+[variants.accent.choices.teal]
+label = "Teal"
+swatch = "#179299"
+
+[variants.accent.choices.teal.vars]
+accent = "#179299"
+selection = "rgba(23, 146, 153, 0.28)"
+block-selection = "rgba(23, 146, 153, 0.16)"
+
+[variants.accent.choices.sapphire]
+label = "Sapphire"
+swatch = "#209fb5"
+
+[variants.accent.choices.sapphire.vars]
+accent = "#209fb5"
+selection = "rgba(32, 159, 181, 0.28)"
+block-selection = "rgba(32, 159, 181, 0.16)"
+
+[variants.accent.choices.peach]
+label = "Peach"
+swatch = "#fe640b"
+
+[variants.accent.choices.peach.vars]
+accent = "#fe640b"
+selection = "rgba(254, 100, 11, 0.28)"
+block-selection = "rgba(254, 100, 11, 0.16)"
+
+[variants.accent.choices.green]
+label = "Green"
+swatch = "#40a02b"
+
+[variants.accent.choices.green.vars]
+accent = "#40a02b"
+selection = "rgba(64, 160, 43, 0.28)"
+block-selection = "rgba(64, 160, 43, 0.16)"
+
+[variants.accent.choices.red]
+label = "Red"
+swatch = "#d20f39"
+
+[variants.accent.choices.red.vars]
+accent = "#d20f39"
+selection = "rgba(210, 15, 57, 0.28)"
+block-selection = "rgba(210, 15, 57, 0.16)"

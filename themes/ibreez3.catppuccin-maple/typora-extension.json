@@ -1,0 +1,32 @@
+{
+  "id": "ibreez3.catppuccin-maple",
+  "name": "Catppuccin Maple",
+  "version": "2.0.0",
+  "description": "All four official Catppuccin flavors (Latte, Frappé, Macchiato, Mocha) tuned for Maple Mono, with native Shiki syntax highlighting, contextual ligatures, cursive italics, and switchable accent swatches.",
+  "author": "ibreez3",
+  "repository": "https://github.com/ibreez3/typora-catppuccin-maple",
+  "keywords": [
+    "catppuccin",
+    "latte",
+    "frappe",
+    "macchiato",
+    "mocha",
+    "maple-mono",
+    "monospace",
+    "dark",
+    "light",
+    "cjk"
+  ],
+  "tags": ["Theme"],
+  "engines": {
+    "typora": ">=2.0.0"
+  },
+  "contributes": {
+    "themes": [
+      "themes/catppuccin-latte",
+      "themes/catppuccin-frappe",
+      "themes/catppuccin-macchiato",
+      "themes/catppuccin-mocha"
+    ]
+  }
+}
