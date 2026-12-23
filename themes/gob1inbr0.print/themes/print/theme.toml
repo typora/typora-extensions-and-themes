@@ -1,0 +1,136 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Print"
+color-scheme = "light"
+version = "1.0.0"
+author = "Christian Schwarzenberger (semi72) · v2 by Gob1inBr0"
+css = "theme.css"
+
+[vars]
+body-font = "-apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+mono-font = "\"Fira Code\", \"SF Mono\", Menlo, Consolas, monospace"
+font-size = "10.5px"
+line-height = 1.45
+letter-spacing = "0"
+content-width = "603px"
+paragraph-spacing = "0.5em"
+text-align = "left"
+bg = "#ffffff"
+text = "#1a1a1a"
+heading = "#000000"
+muted = "#555555"
+accent = "#0066cc"
+border = "#cccccc"
+code-bg = "#f5f5f5"
+surface = "#f0f0f0"
+heading-font = "-apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+link = "#0066cc"
+selection = "color-mix(in srgb, $accent 25%, transparent)"
+inline-code-bg = "#f5f5f5"
+highlight = "#fff2af"
+
+[elements.headings]
+weight = 600
+letter-spacing = "0"
+line-height = 1.25
+
+[elements.h1]
+size = "1.8em"
+margin = ["0", "0.5em"]
+color = "$heading"
+weight = 700
+rule = "below"
+
+[elements.h2]
+size = "1.5em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+rule = "below"
+rule-color = "#e5e5e5"
+
+[elements.h3]
+size = "1.3em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h4]
+size = "1.15em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h5]
+size = "1.07em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h6]
+size = "1em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.blockquote]
+style = "bar"
+bar-color = "#999999"
+color = "$muted"
+bar-width = "3px"
+bg = "transparent"
+
+[elements.code-block]
+style = "flat"
+border = "transparent"
+radius = "0"
+font-size = "0.8em"
+color = "$text"
+bg = "transparent"
+
+[elements.inline-code]
+color = "$text"
+border = "transparent"
+radius = "3px"
+
+[elements.strong]
+weight = 700
+color = "$heading"
+
+[elements.link]
+underline = "hover"
+
+[elements.table]
+style = "grid"
+header-bg = "$surface"
+border = "$border"
+stripe = "#f8f8f8"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$muted"
+
+[chrome]
+sidebar-bg = "#fafafa"
+page-bg = "$bg"
+text = "$text"
+text-muted = "$muted"
+accent = "$accent"
+tree-selected-bg = "$selection"
+tree-selected-fg = "$text"
+divider = "$border"
+
+[variants.paper]
+label = "Paper width"
+default = "a4"
+
+[variants.paper.choices.a4]
+label = "A4"
+
+[variants.paper.choices.a4.vars]
+content-width = "603px"
+paper-width = "190mm"
+
+[variants.paper.choices.letter]
+label = "US Letter"
+
+[variants.paper.choices.letter.vars]
+content-width = "640px"
+paper-width = "195.9mm"

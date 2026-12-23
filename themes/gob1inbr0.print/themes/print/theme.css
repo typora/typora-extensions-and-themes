@@ -1,0 +1,36 @@
+@page { margin: 10mm 10mm 15mm; }
+@media print {
+  .typora-export-content { font-size: 9pt; max-width: var(--theme-paper-width, 190mm); margin-inline: auto; }
+  .typora-export-content :is(.md-p, li) { widows: 2; orphans: 2; }
+  .typora-export-content :is(.md-heading, th) { break-after: avoid; }
+  .typora-export-content :is(.math-display, tr, figure) { break-inside: avoid; }
+  .typora-export-content .md-fences { padding: 0.4em 0; font-size: 7pt; line-height: 1.25; }
+  .typora-export-content :is(th,td) { padding: 0.25em 0.6em; }
+  .typora-export-content :is(ul,ol,pre,table) { margin-block: 0.5em; }
+}
+
+/* The HTML writer in Typora 2.0 beta5 puts a block paragraph after
+   the task control. Keep both on the same line in static exports. */
+.typora-export-content .md-task-list-item { list-style: none; }
+.typora-export-content .md-task-list-item > .md-p:first-of-type { display: inline; }
+.typora-export-content .md-task-list-control { margin-inline-end: 0.45em; }
+.typora-export-content .md-def-footnote { font-size: 0.86em; color: var(--color-muted); }
+.typora-export-content .md-def-footnote .md-blockmeta { display: none; }
+.typora-export-content .md-def-footnote .md-def-name { vertical-align: super; margin-right: 0.35em; }
+@media print {
+  :root, body {
+    color-scheme: light;
+    background: #fff !important;
+    color: #202020 !important;
+  }
+  .typora-export-content { color: #202020; }
+  .typora-export-content :is(th,td,tr,pre,code,blockquote,.md-hl,.md-alert) {
+    background-color: transparent !important;
+    color: #202020 !important;
+  }
+  .typora-export-content :is(.md-heading, strong, a, .md-def-footnote, li) { color: #151515 !important; }
+  .typora-export-content li::marker { color: #333; }
+  .typora-export-content .md-heading { break-after: avoid; }
+  .typora-export-content :is(.math-display, tr, figure, .md-def-footnote) { break-inside: avoid; }
+  .typora-export-content :is(.md-p, li) { widows: 2; orphans: 2; }
+}
