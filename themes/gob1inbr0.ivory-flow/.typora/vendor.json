@@ -1,0 +1,14 @@
+{
+  "themes/ivory-flow/fonts/Literata.ttf": {
+    "from": "https://raw.githubusercontent.com/google/fonts/4e5f06dbb274a27ebe71ed54ea706b3ee40eabd9/ofl/literata/Literata%5Bopsz,wght%5D.ttf",
+    "sha256": "b41138c9373112f32abb589cc22e8674b06ed4048b0c513be922bdd26f274440"
+  },
+  "themes/ivory-flow/fonts/Literata-Italic.ttf": {
+    "from": "https://raw.githubusercontent.com/google/fonts/4e5f06dbb274a27ebe71ed54ea706b3ee40eabd9/ofl/literata/Literata-Italic%5Bopsz,wght%5D.ttf",
+    "sha256": "d483dfaeba9cbf4ce71d32a52ee65df82f7e35b15fff8d1011cdb242d1fcd465"
+  },
+  "themes/ivory-flow/fonts/Inter-Bold.woff2": {
+    "from": "https://raw.githubusercontent.com/qishaoyumu/typora-blue-topaz-theme/155897d0449c8866a934cba3fb7c8fd75946f266/blue-topaz/Inter-Bold.woff2",
+    "sha256": "fa888127b6da015b65569f0351f3b5c391ad928904951f1c20e9f8462a8d95ea"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "gob1inbr0.ivory-flow",
+  "name": "Ivory Flow",
+  "version": "1.0.0",
+  "description": "A warm ivory page with Literata body text, Inter headings and understated rules.",
+  "author": "case-j · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "Ivory Flow",
+    "case-j",
+    "Typora 2",
+    "writing"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/ivory-flow"
+    ]
+  }
+}
