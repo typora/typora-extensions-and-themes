@@ -1,9 +1,9 @@
 {
   "id": "0murat0654.workspace",
   "name": "Typora Workspace",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "0Murat0654",
-  "description": "Browse notes by tag and type, insert wiki links, review backlinks and start structured Markdown notes.",
+  "description": "Find related notes, follow backlinks and insert wiki links across a Markdown folder. Start with five writing templates.",
   "main": "main.js",
   "activationEvents": [
     "onStartupFinished"
@@ -104,4 +104,3 @@
     "knowledge"
   ]
 }
-
