@@ -1,0 +1,390 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Merino Prose"
+description = "A restrained, high-clarity light & dark Typora theme crafted for long-form prose and technical writing — layered cool-slate surfaces, hairline geometry, and a single cobalt-blue accent."
+author = "amm10090"
+version = "1.4.0"
+color-scheme = "auto"
+css = "theme.css"
+
+[vars]
+body-font = 'Inter, "SF Pro Text", "Helvetica Neue", "Segoe UI", "Noto Sans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif'
+body-serif = 'Charter, Georgia, "Noto Serif", "Songti SC", SimSun, "Noto Serif CJK SC", serif'
+body-system = 'system-ui, sans-serif'
+heading-font = 'Inter, "SF Pro Display", "Helvetica Neue", "Segoe UI", "Noto Sans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif'
+mono-font = '"JetBrains Mono", "SF Mono", ui-monospace, Menlo, "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Noto Sans Mono CJK SC", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", monospace'
+font-size = "16px"
+line-height = 1.8
+letter-spacing = "0"
+content-width = "820px"
+paragraph-spacing = "1em"
+table-header-bg = "color-mix(in srgb, $window-divider 29%, $bg)"
+table-stripe = "color-mix(in srgb, $text 3%, $bg)"
+quote-bg = "color-mix(in srgb, $text 3%, $bg)"
+heading = "$text"
+placeholder = "$muted"
+syntax-marker = "$muted"
+del = "$muted"
+alert-note = "$link"
+
+# Rex Merino inspired the cool slate palette. The selection blend
+# retains Typora's document foreground color.
+[vars.light]
+bg = "#ffffff"
+text = "#1f2328"
+caret = "#0969da"
+accent = "#0969da"
+link = "#0969da"
+muted = "#565c63"
+surface = "#f6f7f8"
+surface-hover = "rgb(31 35 40 / 0.041)"
+code-bg = "#f8f9fb"
+inline-code-bg = "#f6f7f8"
+border = "#e7e9eb"
+border-strong = "#d1d2d5"
+selection = "color-mix(in srgb, $link 30%, $bg)"
+sidebar-selection = "#dce9fa"
+block-selection = "rgb(6 103 216 / 0.14)"
+highlight = "rgb(186 125 0 / 0.22)"
+inline-code-ink = "#8250df"
+sidebar-surface = "#eceef2"
+sidebar-hover = "color-mix(in srgb, $link 7%, $sidebar-surface)"
+sidebar-pressed = "color-mix(in srgb, $link 15%, $sidebar-surface)"
+sidebar-current-ink = "#0754b3"
+window-surface = "#e2e7ef"
+window-divider = "#c9d0d9"
+alert-tip = "#116329"
+alert-important = "#8250df"
+alert-warning = "#9d5c00"
+alert-caution = "#cf222e"
+alert-note-bg = "#eff5fd"
+alert-tip-bg = "#e5ede6"
+alert-important-bg = "color-mix(in srgb, $alert-important 8%, $bg)"
+alert-warning-bg = "#f5ede5"
+alert-caution-bg = "#fee9e7"
+
+[vars.dark]
+bg = "#0d1117"
+text = "#e6edf3"
+caret = "#2f81f7"
+accent = "#2f81f7"
+link = "#58a6ff"
+muted = "#999fa5"
+surface = "#222427"
+surface-hover = "rgb(230 237 243 / 0.042)"
+code-bg = "#0f1319"
+inline-code-bg = "#222427"
+border = "#2e3135"
+border-strong = "#424549"
+selection = "color-mix(in srgb, $link 31%, $bg)"
+sidebar-selection = "#1c324e"
+block-selection = "rgb(52 133 250 / 0.18)"
+highlight = "rgb(210 153 34 / 0.29)"
+inline-code-ink = "#d2a8ff"
+sidebar-surface = "#131519"
+sidebar-hover = "color-mix(in srgb, $link 11%, $sidebar-surface)"
+sidebar-pressed = "color-mix(in srgb, $link 19%, $sidebar-surface)"
+sidebar-current-ink = "#b2d5ff"
+window-surface = "#090d13"
+window-divider = "#3a434f"
+alert-tip = "#3fb950"
+alert-important = "#bc8cff"
+alert-warning = "#d29922"
+alert-caution = "#ff7b72"
+alert-note-bg = "#182536"
+alert-tip-bg = "#162822"
+alert-important-bg = "color-mix(in srgb, $alert-important 13%, $bg)"
+alert-warning-bg = "#27241f"
+alert-caution-bg = "#2e2125"
+
+[[fonts]]
+family = "Inter"
+src = "fonts/Inter/InterVariable.woff2"
+weight = "100 900"
+
+[[fonts]]
+family = "Inter"
+src = "fonts/Inter/InterVariable-Italic.woff2"
+weight = "100 900"
+style = "italic"
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/JetBrainsMono/JetBrainsMono-Regular.woff2"
+weight = 400
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/JetBrainsMono/JetBrainsMono-Italic.woff2"
+weight = 400
+style = "italic"
+
+# Relative sizes follow the editor font size selected in Typora.
+[elements.headings]
+weight = 650
+line-height = 1.35
+letter-spacing = "0"
+rule-color = "$border-strong"
+
+[elements.h1]
+size = "2em"
+weight = 700
+margin = ["0.94em", "0.54em"]
+rule = "none"
+
+[elements.h2]
+size = "1.625em"
+weight = 700
+margin = ["1.38em", "0.5em"]
+rule = "none"
+
+[elements.h3]
+size = "1.375em"
+margin = ["1.27em", "0.45em"]
+rule = "none"
+
+[elements.h4]
+size = "1.1875em"
+margin = ["1.16em", "0.4em"]
+
+[elements.h5]
+size = "1.0625em"
+weight = 600
+color = "$muted"
+margin = ["1.12em", "0.36em"]
+
+[elements.h6]
+size = "1em"
+weight = 600
+color = "$muted"
+margin = ["1.06em", "0.32em"]
+
+[elements.blockquote]
+style = "bar"
+bar-width = "3px"
+bar-color = "$accent"
+color = "$text"
+bg = "$quote-bg"
+indent = "0.5em"
+
+[elements.code-block]
+style = "card"
+color = "$text"
+border = "$border"
+radius = "8px"
+font-size = "0.875em"
+indent = "0"
+
+[elements.inline-code]
+color = "$inline-code-ink"
+border = "$border"
+radius = "4px"
+
+[elements.table]
+style = "card"
+border = "$border"
+header-bg = "$table-header-bg"
+stripe = "$table-stripe"
+
+[elements.link]
+underline = "always"
+
+[elements.strong]
+weight = 700
+
+[elements.hr]
+color = "$border-strong"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$muted"
+
+[chrome]
+sidebar-bg = "$sidebar-surface"
+page-bg = "$bg"
+detail-bg = "$sidebar-surface"
+text = "$text"
+text-muted = "$muted"
+text-faint = "$muted"
+border = "$border"
+divider = "$window-divider"
+accent = "$accent"
+hover-bg = "$sidebar-hover"
+active-bg = "$sidebar-pressed"
+panel-bg = "$bg"
+panel-border = "$border"
+tree-fg = "$text"
+tree-dir-fg = "$muted"
+tree-icon = "$muted"
+tree-selected-bg = "$sidebar-selection"
+tree-selected-fg = "$sidebar-current-ink"
+
+[layout]
+sidebar = "docked"
+titlebar = "merged"
+editor = "docked"
+split = "merged"
+detail = "docked"
+
+[syntax]
+light = "merino-light.json"
+dark = "merino-dark.json"
+
+# Each option writes different properties so choices compose independently.
+[variants.density]
+label = "排版密度"
+default = "comfortable"
+
+[variants.density.choices.comfortable]
+label = "舒适"
+
+[variants.density.choices.compact]
+label = "紧凑"
+
+[variants.density.choices.compact.vars]
+line-height = 1.62
+content-width = "780px"
+paragraph-spacing = "0.72em"
+
+[variants.density.choices.compact.elements.h1]
+margin = ["0.7em", "0.4em"]
+
+[variants.density.choices.compact.elements.h2]
+margin = ["1.02em", "0.37em"]
+
+[variants.density.choices.compact.elements.h3]
+margin = ["0.96em", "0.34em"]
+
+[variants.density.choices.compact.elements.h4]
+margin = ["0.89em", "0.30em"]
+
+[variants.density.choices.compact.elements.h5]
+margin = ["0.84em", "0.28em"]
+
+[variants.density.choices.compact.elements.h6]
+margin = ["0.8em", "0.26em"]
+
+[variants.density.choices.compact.elements.blockquote]
+indent = "0"
+
+[variants.density.choices.relaxed]
+label = "宽松"
+
+[variants.density.choices.relaxed.vars]
+line-height = 1.94
+content-width = "860px"
+paragraph-spacing = "1.25em"
+
+[variants.density.choices.relaxed.elements.h1]
+margin = ["1.16em", "0.67em"]
+
+[variants.density.choices.relaxed.elements.h2]
+margin = ["1.65em", "0.63em"]
+
+[variants.density.choices.relaxed.elements.h3]
+margin = ["1.56em", "0.56em"]
+
+[variants.density.choices.relaxed.elements.h4]
+margin = ["1.46em", "0.50em"]
+
+[variants.density.choices.relaxed.elements.h5]
+margin = ["1.38em", "0.45em"]
+
+[variants.density.choices.relaxed.elements.h6]
+margin = ["1.32em", "0.40em"]
+
+[variants.density.choices.relaxed.elements.blockquote]
+indent = "1em"
+
+[variants.headings]
+label = "标题样式"
+default = "minimal"
+
+[variants.headings.choices.minimal]
+label = "极简"
+
+[variants.headings.choices.accented]
+label = "强调"
+
+[variants.headings.choices.accented.elements.h1]
+color = "$link"
+rule = "below"
+rule-color = "$link"
+
+[variants.headings.choices.accented.elements.h2]
+rule = "below"
+
+[variants.headings.choices.article]
+label = "文章"
+
+[variants.headings.choices.article.elements.headings]
+font = "$body-serif"
+
+[variants.headings.choices.article.elements.h1]
+size = "2.25em"
+align = "center"
+rule = "short"
+rule-color = "$link"
+
+[variants.headings.choices.article.elements.h2]
+weight = 600
+
+[variants.code-block]
+label = "代码块"
+default = "card"
+
+[variants.code-block.choices.card]
+label = "卡片"
+
+[variants.code-block.choices.flat]
+label = "扁平"
+
+[variants.code-block.choices.flat.elements.code-block]
+style = "flat"
+border = "transparent"
+radius = "0"
+
+[variants.body-font]
+label = "正文字体"
+default = "sans"
+
+[variants.body-font.choices.sans]
+label = "无衬线"
+
+[variants.body-font.choices.serif]
+label = "衬线"
+
+[variants.body-font.choices.serif.vars]
+body-font = "$body-serif"
+
+[variants.body-font.choices.system]
+label = "系统默认"
+
+[variants.body-font.choices.system.vars]
+body-font = "$body-system"
+
+[variants.workbench]
+label = "窗口布局"
+default = "docked"
+
+[variants.workbench.choices.docked]
+label = "经典停靠"
+
+[variants.workbench.choices.cards]
+label = "卡片"
+
+[variants.workbench.choices.cards.layout]
+sidebar = "card"
+titlebar = "bare"
+editor = "card"
+split = "card"
+detail = "card"
+
+[variants.workbench.choices.cards.chrome]
+window-bg = "$window-surface"
+surface-radius = "10px"
+surface-shadow = "sm"
+surface-border = "$border"
+surface-inset = "6px"
+surface-gap = "8px"
+tree-selected-radius = "6px"
+tree-selected-shadow = "none"
