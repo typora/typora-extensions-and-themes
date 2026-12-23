@@ -1,0 +1,25 @@
+{
+  "id": "shixiaogaoya.claude",
+  "name": "Claude",
+  "version": "1.0.0",
+  "description": "Warm cream paper and low-glare charcoal editorial theme (auto light & dark) inspired by Claude, with bundled Newsreader and JetBrains Mono fonts.",
+  "author": "shixiaogaoya",
+  "keywords": [
+    "claude",
+    "warm",
+    "paper",
+    "editorial",
+    "serif",
+    "light",
+    "dark",
+    "cjk"
+  ],
+  "tags": [
+    "Theme"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/claude"
+    ]
+  }
+}
