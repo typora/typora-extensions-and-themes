@@ -50,7 +50,7 @@ jobs:
         working-directory: trusted
 
       - name: Validate
-        run: STORE_ROOT="$GITHUB_WORKSPACE/pr" node trusted/scripts/validate.mjs
+        run: STORE_ROOT="$GITHUB_WORKSPACE/pr" node trusted/scripts/run-step.mjs Validate results/failures.json node trusted/scripts/validate.mjs
 
       - name: Permission diff
         if: ${{ !cancelled() }}
@@ -63,11 +63,11 @@ jobs:
 
       - name: Tests on the pull request's packages
         if: ${{ !cancelled() }}
-        run: STORE_ROOT="$GITHUB_WORKSPACE/pr" node --test trusted/tests/*.test.mjs
+        run: STORE_ROOT="$GITHUB_WORKSPACE/pr" node trusted/scripts/run-step.mjs Tests results/failures.json node --test --test-reporter=tap trusted/tests/*.test.mjs
 
       - name: Build
         if: ${{ !cancelled() }}
-        run: STORE_ROOT="$GITHUB_WORKSPACE/pr" node trusted/scripts/build.mjs
+        run: STORE_ROOT="$GITHUB_WORKSPACE/pr" node trusted/scripts/run-step.mjs Build results/failures.json node trusted/scripts/build.mjs
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: ${{ always() }}

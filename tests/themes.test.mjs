@@ -42,7 +42,13 @@ test("every theme is a valid themes-only package", () => {
     const dir = join(THEMES_DIR, id);
     assert.deepEqual(checkManifest(raw, dir, id).errors, []);
     assert.deepEqual(checkThemePackage(raw, dir), []);
-    for (const path of raw.contributes.themes) assert.equal(themeHead(join(dir, path, "theme.toml")).name, raw.name);
+    // One theme carries the package's name; a suite names each of its themes.
+    const names = raw.contributes.themes.map((path) => themeHead(join(dir, path, "theme.toml")).name);
+    if (names.length === 1) assert.equal(names[0], raw.name, id);
+    else {
+      assert.ok(names.every(Boolean), `${id}: every theme needs a name`);
+      assert.equal(new Set(names).size, names.length, `${id}: theme names must differ (${names.join(", ")})`);
+    }
   }
 });
 

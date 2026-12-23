@@ -15,6 +15,8 @@ import { contrast, parseColor, themeVars } from "../scripts/review/theme.mjs";
 import { parseSource, samePublished, untar } from "../scripts/review/vendor.mjs";
 import { sha256Hex } from "../scripts/lib.mjs";
 import { classify } from "../scripts/pr-check.mjs";
+import { render } from "../scripts/pr-report.mjs";
+import { excerpt } from "../scripts/run-step.mjs";
 import { expandSnippet, fences } from "../scripts/harness/harness.mjs";
 
 const rules = (text) => analyzeSource(text).hits.map((h) => h.rule);
@@ -229,4 +231,20 @@ test("harness examples come from fences, snippets expanded", () => {
 
 test("text from a pull request cannot mention, link or break tables", () => {
   assert.equal(md("@team [x](http://e) | <img>"), "@​team \\[x\\](http://e) \\| \\<img\\>");
+});
+
+test("report: a failed test run is cut down to its failing tests", () => {
+  const tap = ["ok 1 - fine", "not ok 2 - names", "  ---", "  duration_ms: 6", "  location: 'a.test.mjs:1:1'", "  error: |-", "    + 'Latte'", "    - 'Maple'", "  stack: |-", "    at x", "  ...", "ok 3 - fine"].join("\n");
+  const text = excerpt(tap);
+  assert.match(text, /^not ok 2 - names\n/);
+  assert.match(text, /\+ 'Latte'/);
+  assert.doesNotMatch(text, /ok 1|ok 3|duration_ms|stack|at x/);
+  assert.equal(excerpt("one\n\u001b[31mtwo\u001b[0m\n"), "one\ntwo");
+});
+
+test("report: failed steps are shown as text that cannot leave its code block", () => {
+  const args = { risk: { level: "low", reasons: [] }, rows: [], problems: [], headSha: "a".repeat(40), checks: "failure" };
+  const text = render({ ...args, failures: [{ step: "Tests", output: "```\n@someone <b>" }, { step: 1 }] });
+  assert.match(text, /#### Failed steps\n\n\*\*Tests\*\*\n\n````text\n```\n@someone <b>\n````\n/);
+  assert.doesNotMatch(render({ ...args, failures: null }), /Failed steps/);
 });

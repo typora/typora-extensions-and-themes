@@ -51,7 +51,7 @@ jobs:
           for name in static-results runtime-results; do
             dir="$RUNNER_TEMP/$name"
             gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$name" -D "$dir" || continue
-            for file in static.json permissions.json runtime.json; do
+            for file in static.json permissions.json runtime.json failures.json; do
               if [ -f "$dir/$file" ] && [ ! -L "$dir/$file" ]; then cp "$dir/$file" results/; fi
             done
           done

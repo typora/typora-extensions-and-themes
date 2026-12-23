@@ -8,7 +8,8 @@
 //     node scripts/pr-report.mjs results/
 //
 // results/ may hold static.json (scripts/pr-check.mjs), permissions.json
-// (scripts/permission-diff.mjs) and runtime.json (scripts/harness/harness.mjs).
+// (scripts/permission-diff.mjs), runtime.json (scripts/harness/harness.mjs) and
+// failures.json (scripts/run-step.mjs).
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -47,6 +48,22 @@ function cleanFindings(items) {
     }));
 }
 
+/** Failed steps and what they printed. */
+function cleanFailures(items) {
+  if (!Array.isArray(items)) return [];
+  return items
+    .filter((f) => f && typeof f.step === "string" && typeof f.output === "string")
+    .slice(0, 5)
+    .map((f) => ({ step: f.step.slice(0, 80), output: f.output.replace(/[^\P{C}\n\t]/gu, "").slice(0, 4000) }));
+}
+
+/** A code block its text cannot close. */
+function codeBlock(text) {
+  const longest = Math.max(2, ...[...text.matchAll(/`+/g)].map((m) => m[0].length));
+  const fence = "`".repeat(longest + 1);
+  return `${fence}text\n${text}\n${fence}`;
+}
+
 const PATH = /^[\w.@/-]+$/;
 
 function link(packages, headSha, f) {
@@ -56,13 +73,16 @@ function link(packages, headSha, f) {
   return `[\`${md(label)}\`](https://github.com/${repo()}/blob/${headSha}/${base}/${f.file}${f.line ? `#L${f.line}` : ""})`;
 }
 
-export function render({ risk, rows, problems, staticResult, runtime, headSha, checks }) {
+export function render({ risk, rows, problems, staticResult, runtime, failures, headSha, checks }) {
   const icon = { error: "❌", review: "👀", warn: "⚠️", info: "ℹ️" };
   const findings = [...cleanFindings(staticResult?.findings), ...cleanFindings(runtime?.findings)];
   const packages = staticResult?.packages ?? {};
   let out = `### Review: **${risk.level}** risk\n\n`;
   if (risk.reasons.length) out += `${risk.reasons.map((r) => `- ${r}`).join("\n")}\n\n`;
   out += `Checks on \`${headSha.slice(0, 7)}\`: ${md(checks)}.\n\n`;
+
+  const failed = cleanFailures(failures);
+  if (failed.length) out += `#### Failed steps\n\n${failed.map((f) => `**${md(f.step)}**\n\n${codeBlock(f.output)}`).join("\n\n")}\n\n`;
 
   if (rows.length) {
     out += "#### Permissions\n\n| Package | Status | Version | Tier | Permissions | Change |\n| --- | --- | --- | --- | --- | --- |\n";
@@ -131,6 +151,7 @@ async function main() {
   const staticResult = readJson(dir, "static.json");
   const runtime = readJson(dir, "runtime.json");
   const permissions = readJson(dir, "permissions.json");
+  const failures = readJson(dir, "failures.json");
   const rows = Array.isArray(permissions?.rows) ? permissions.rows.filter((r) => r && typeof r.id === "string") : [];
   const problems = Array.isArray(permissions?.problems) ? permissions.problems.map(String) : [];
   const { result: gateResult } = await gateFor(pr.number);
@@ -146,7 +167,7 @@ async function main() {
     method: "POST",
     body: { state, context: CONTEXT, description: description.slice(0, 140), target_url: process.env.CHECKS_RUN_URL || undefined },
   });
-  await upsertComment(pr.number, MARKER, render({ risk, rows, problems, staticResult, runtime, headSha, checks }));
+  await upsertComment(pr.number, MARKER, render({ risk, rows, problems, staticResult, runtime, failures, headSha, checks }));
   console.log(`#${pr.number}: ${risk.level} risk → ${state}`);
 }
 
