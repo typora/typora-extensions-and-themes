@@ -1,0 +1,107 @@
+{
+  "id": "0murat0654.workspace",
+  "name": "Typora Workspace",
+  "version": "1.0.0",
+  "author": "0Murat0654",
+  "description": "Browse notes by tag and type, insert wiki links, review backlinks and start structured Markdown notes.",
+  "main": "main.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "permissions": {
+    "document": "write",
+    "workspace": "read"
+  },
+  "contributes": {
+    "templates": "templates",
+    "commands": [
+      {
+        "id": "foundation",
+        "title": "Foundation"
+      },
+      {
+        "id": "investigation",
+        "title": "Investigation"
+      },
+      {
+        "id": "implementation",
+        "title": "Implementation"
+      },
+      {
+        "id": "workflow",
+        "title": "Workflow"
+      },
+      {
+        "id": "experiment",
+        "title": "Experiment"
+      },
+      {
+        "id": "reference",
+        "title": "Link a note"
+      },
+      {
+        "id": "links",
+        "title": "Linked notes"
+      },
+      {
+        "id": "refresh",
+        "title": "Refresh index"
+      },
+      {
+        "id": "palette",
+        "title": "Workspace commands"
+      }
+    ],
+    "menus": {
+      "inlinePalette": [
+        {
+          "command": "foundation"
+        },
+        {
+          "command": "investigation"
+        },
+        {
+          "command": "implementation"
+        },
+        {
+          "command": "workflow"
+        },
+        {
+          "command": "experiment"
+        },
+        {
+          "command": "reference"
+        },
+        {
+          "command": "links"
+        },
+        {
+          "command": "refresh"
+        },
+        {
+          "command": "palette"
+        }
+      ]
+    },
+    "detailViews": [
+      {
+        "id": "notes",
+        "title": "Workspace",
+        "icon": "network",
+        "entry": "detail.html"
+      }
+    ]
+  },
+  "tags": [
+    "Productivity",
+    "Template",
+    "Writing"
+  ],
+  "keywords": [
+    "backlinks",
+    "wikilinks",
+    "workspace",
+    "knowledge"
+  ]
+}
+
