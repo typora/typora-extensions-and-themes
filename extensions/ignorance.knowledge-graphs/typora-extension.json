@@ -1,7 +1,7 @@
 {
   "id": "ignorance.knowledge-graphs",
   "name": "Ignorance Knowledge Graphs",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "工作区笔记的双链关系图：节点、链接、层级、任务和模型整理建议。",
   "author": "Ignorance",
   "repository": "https://github.com/ignorance-shiyao/ignorance-for-typora",
