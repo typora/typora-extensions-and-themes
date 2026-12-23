@@ -1,0 +1,1 @@
+This developer edition adapts the LaTeX Dev Dark theme of shamsghi/LatexTypora for Typora 2. It replaces the CSS rules, updates the font assets and uses two JuliaMono web faces. See the package README and Apache-2.0 license.

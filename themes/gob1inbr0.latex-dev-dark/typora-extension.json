@@ -1,0 +1,23 @@
+{
+  "id": "gob1inbr0.latex-dev-dark",
+  "name": "LaTeX Dev Dark",
+  "version": "1.0.0",
+  "description": "A charcoal writing theme with JuliaMono body text, iA Writer Mono headings and a wide column for code.",
+  "author": "shamsghi · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "LaTeX",
+    "code",
+    "JuliaMono",
+    "iA Writer Mono",
+    "monospace",
+    "dark"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/latex-dev-dark"
+    ]
+  }
+}

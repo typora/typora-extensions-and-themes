@@ -1,0 +1,26 @@
+{
+  "themes/latex-dev-dark/fonts/JuliaMono-Bold.woff2": {
+    "from": "https://raw.githubusercontent.com/cormullion/juliamono/5c85612615eb521dde5976b032ac259dd976387c/webfonts/JuliaMono-Bold.woff2",
+    "sha256": "9ffd596514e31ba6317fffbf367c51c4ff93f2a68a1499c3e80ac9309dcd68fa"
+  },
+  "themes/latex-dev-dark/fonts/JuliaMono-Regular.woff2": {
+    "from": "https://raw.githubusercontent.com/cormullion/juliamono/5c85612615eb521dde5976b032ac259dd976387c/webfonts/JuliaMono-Regular.woff2",
+    "sha256": "cd371c92e94978a6888b71e89a4b57f443604ad63595150511ceb7d5c354b857"
+  },
+  "themes/latex-dev-dark/fonts/iAWriterMonoS-Bold.ttf": {
+    "from": "https://raw.githubusercontent.com/shamsghi/LatexTypora/2f0938be1c541e7e8a09a56fa2f7777d2802391f/latex_fonts/iAWriterMonoS-Bold.ttf",
+    "sha256": "76aa5b5b4f9091a9c686a2a6fe5ff3495bb791994d7079857e5b24ae98063743"
+  },
+  "themes/latex-dev-dark/fonts/iAWriterMonoS-BoldItalic.ttf": {
+    "from": "https://raw.githubusercontent.com/shamsghi/LatexTypora/2f0938be1c541e7e8a09a56fa2f7777d2802391f/latex_fonts/iAWriterMonoS-BoldItalic.ttf",
+    "sha256": "b0cf9571234528b0896aacf97eb3ec45712da40b8410c799fa43ea123bc19e35"
+  },
+  "themes/latex-dev-dark/fonts/iAWriterMonoS-Italic.ttf": {
+    "from": "https://raw.githubusercontent.com/shamsghi/LatexTypora/2f0938be1c541e7e8a09a56fa2f7777d2802391f/latex_fonts/iAWriterMonoS-Italic.ttf",
+    "sha256": "c7e7e36e8167bf50f27e46c9cab447d04cc570bd388b998044e2e29f4cebc216"
+  },
+  "themes/latex-dev-dark/fonts/iAWriterMonoS-Regular.ttf": {
+    "from": "https://raw.githubusercontent.com/shamsghi/LatexTypora/2f0938be1c541e7e8a09a56fa2f7777d2802391f/latex_fonts/iAWriterMonoS-Regular.ttf",
+    "sha256": "929605302a57250e712908cb5f6e1ce80c7d0accd5fd2555345f29a5e8d4e30b"
+  }
+}
