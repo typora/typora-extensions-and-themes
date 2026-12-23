@@ -1,0 +1,460 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Bloom"
+color-scheme = "auto"
+version = "1.0.0"
+author = "webkubor · v2 by Gob1inBr0"
+css = "theme.css"
+
+[vars]
+body-font = "MiSans, \"PingFang SC\", \"Microsoft YaHei\", sans-serif"
+mono-font = "\"SF Mono\", \"Fira Code\", Menlo, monospace"
+font-size = "16px"
+paragraph-spacing = "0.85em"
+text-align = "left"
+heading-font = "MiSans, \"PingFang SC\", \"Microsoft YaHei\", sans-serif"
+
+[vars.light]
+line-height = 1.8
+letter-spacing = "0"
+content-width = "796px"
+bg = "oklch(98% 0.01 350)"
+surface = "oklch(96% 0.015 350)"
+text = "oklch(25% 0.02 354)"
+heading = "oklch(25% 0.02 354)"
+accent = "oklch(64% 0.22 350)"
+muted = "oklch(45% 0.02 354)"
+link = "color-mix(in oklch, oklch(64% 0.22 350) 60%, oklch(25% 0.02 354))"
+border = "color-mix(in oklch, oklch(25% 0.02 354) 19%, oklch(98% 0.01 350))"
+selection = "color-mix(in oklch, oklch(64% 0.22 350) 28%, oklch(98% 0.01 350))"
+highlight = "color-mix(in oklch, oklch(64% 0.22 350) 31%, oklch(98% 0.01 350))"
+code-bg = "oklch(96% 0.015 350)"
+inline-code-bg = "oklch(94% 0.02 350)"
+bloom-tint = "color-mix(in oklch, oklch(64% 0.22 350) 9%, oklch(98% 0.01 350))"
+bloom-line = "color-mix(in oklch, oklch(64% 0.22 350) 42%, oklch(98% 0.01 350))"
+
+[vars.dark]
+line-height = 1.85
+letter-spacing = "0.015em"
+content-width = "816px"
+bg = "oklch(28% 0.02 350)"
+surface = "oklch(34% 0.02 350)"
+text = "oklch(98% 0.01 350)"
+heading = "oklch(98% 0.01 350)"
+accent = "oklch(75% 0.18 350)"
+muted = "oklch(86% 0.02 350)"
+link = "color-mix(in oklch, oklch(75% 0.18 350) 85%, oklch(98% 0.01 350))"
+border = "color-mix(in oklch, oklch(98% 0.01 350) 19%, oklch(28% 0.02 350))"
+selection = "color-mix(in oklch, oklch(75% 0.18 350) 28%, oklch(28% 0.02 350))"
+highlight = "color-mix(in oklch, oklch(75% 0.18 350) 31%, oklch(28% 0.02 350))"
+code-bg = "oklch(34% 0.02 350)"
+inline-code-bg = "oklch(40% 0.02 350)"
+bloom-tint = "color-mix(in oklch, oklch(75% 0.18 350) 9%, oklch(28% 0.02 350))"
+bloom-line = "color-mix(in oklch, oklch(75% 0.18 350) 42%, oklch(28% 0.02 350))"
+
+[elements.headings]
+weight = 800
+letter-spacing = "0"
+line-height = 1.25
+
+[elements.h1]
+margin = ["0", "0.5em"]
+color = "$heading"
+rule = "below"
+rule-color = "$bloom-line"
+letter-spacing = "-0.02em"
+
+[elements.h1.light]
+size = "2.25em"
+
+[elements.h1.dark]
+size = "2.35em"
+
+[elements.h2]
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+rule = "below"
+rule-color = "$bloom-line"
+
+[elements.h2.light]
+size = "1.68em"
+
+[elements.h2.dark]
+size = "1.82em"
+
+[elements.h3]
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h3.light]
+size = "1.32em"
+
+[elements.h3.dark]
+size = "1.36em"
+
+[elements.h4]
+size = "1.18em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h5]
+size = "1.03em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h6]
+size = "1em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.blockquote]
+style = "bar"
+bar-color = "$accent"
+color = "$text"
+bar-width = "4px"
+bg = "$bloom-tint"
+
+[elements.code-block]
+style = "card"
+border = "$border"
+radius = "10px"
+font-size = "0.9em"
+color = "$text"
+
+[elements.inline-code]
+color = "$link"
+border = "transparent"
+radius = "6px"
+
+[elements.strong]
+weight = 700
+color = "$heading"
+
+[elements.link]
+underline = "hover"
+
+[elements.table]
+style = "card"
+header-bg = "$surface"
+border = "$border"
+stripe = "$bloom-tint"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$muted"
+
+[chrome]
+sidebar-bg = "transparent"
+page-bg = "$bg"
+text = "$text"
+text-muted = "$muted"
+accent = "$accent"
+tree-selected-bg = "$selection"
+tree-selected-fg = "$text"
+divider = "$border"
+window-bg = "linear-gradient(140deg, var(--theme-bloom-tint), var(--theme-bg))"
+surface-shadow = "sm"
+surface-radius = "9px"
+surface-inset = "10px"
+surface-gap = "10px"
+detail-bg = "$bg"
+
+[variants.palette]
+label = "Palette"
+default = "petal"
+
+[variants.palette.choices.petal]
+label = "Petal"
+swatch = "oklch(64% 0.22 350)"
+
+[variants.palette.choices.petal.vars.light]
+bg = "oklch(98% 0.01 350)"
+surface = "oklch(96% 0.015 350)"
+text = "oklch(25% 0.02 354)"
+heading = "oklch(25% 0.02 354)"
+accent = "oklch(64% 0.22 350)"
+muted = "oklch(45% 0.02 354)"
+link = "color-mix(in oklch, oklch(64% 0.22 350) 60%, oklch(25% 0.02 354))"
+border = "color-mix(in oklch, oklch(25% 0.02 354) 19%, oklch(98% 0.01 350))"
+selection = "color-mix(in oklch, oklch(64% 0.22 350) 28%, oklch(98% 0.01 350))"
+highlight = "color-mix(in oklch, oklch(64% 0.22 350) 31%, oklch(98% 0.01 350))"
+code-bg = "oklch(96% 0.015 350)"
+inline-code-bg = "oklch(94% 0.02 350)"
+bloom-tint = "color-mix(in oklch, oklch(64% 0.22 350) 9%, oklch(98% 0.01 350))"
+bloom-line = "color-mix(in oklch, oklch(64% 0.22 350) 42%, oklch(98% 0.01 350))"
+
+[variants.palette.choices.petal.vars.dark]
+bg = "oklch(28% 0.02 350)"
+surface = "oklch(34% 0.02 350)"
+text = "oklch(98% 0.01 350)"
+heading = "oklch(98% 0.01 350)"
+accent = "oklch(75% 0.18 350)"
+muted = "oklch(86% 0.02 350)"
+link = "color-mix(in oklch, oklch(75% 0.18 350) 85%, oklch(98% 0.01 350))"
+border = "color-mix(in oklch, oklch(98% 0.01 350) 19%, oklch(28% 0.02 350))"
+selection = "color-mix(in oklch, oklch(75% 0.18 350) 28%, oklch(28% 0.02 350))"
+highlight = "color-mix(in oklch, oklch(75% 0.18 350) 31%, oklch(28% 0.02 350))"
+code-bg = "oklch(34% 0.02 350)"
+inline-code-bg = "oklch(40% 0.02 350)"
+bloom-tint = "color-mix(in oklch, oklch(75% 0.18 350) 9%, oklch(28% 0.02 350))"
+bloom-line = "color-mix(in oklch, oklch(75% 0.18 350) 42%, oklch(28% 0.02 350))"
+
+[variants.palette.choices.mist]
+label = "Mist"
+swatch = "oklch(50% 0.08 240)"
+
+[variants.palette.choices.mist.vars.light]
+bg = "oklch(96% 0.01 240)"
+surface = "oklch(94% 0.01 240)"
+text = "oklch(25% 0.02 240)"
+heading = "oklch(25% 0.02 240)"
+accent = "oklch(50% 0.08 240)"
+muted = "oklch(45% 0.02 240)"
+link = "color-mix(in oklch, oklch(50% 0.08 240) 60%, oklch(25% 0.02 240))"
+border = "color-mix(in oklch, oklch(25% 0.02 240) 19%, oklch(96% 0.01 240))"
+selection = "color-mix(in oklch, oklch(50% 0.08 240) 28%, oklch(96% 0.01 240))"
+highlight = "color-mix(in oklch, oklch(50% 0.08 240) 31%, oklch(96% 0.01 240))"
+code-bg = "oklch(94% 0.01 240)"
+inline-code-bg = "oklch(91% 0.01 240)"
+bloom-tint = "color-mix(in oklch, oklch(50% 0.08 240) 9%, oklch(96% 0.01 240))"
+bloom-line = "color-mix(in oklch, oklch(50% 0.08 240) 42%, oklch(96% 0.01 240))"
+
+[variants.palette.choices.mist.vars.dark]
+bg = "oklch(28% 0.02 240)"
+surface = "oklch(34% 0.02 240)"
+text = "oklch(96% 0.01 240)"
+heading = "oklch(96% 0.01 240)"
+accent = "oklch(72% 0.12 240)"
+muted = "oklch(82% 0.02 240)"
+link = "color-mix(in oklch, oklch(72% 0.12 240) 85%, oklch(96% 0.01 240))"
+border = "color-mix(in oklch, oklch(96% 0.01 240) 19%, oklch(28% 0.02 240))"
+selection = "color-mix(in oklch, oklch(72% 0.12 240) 28%, oklch(28% 0.02 240))"
+highlight = "color-mix(in oklch, oklch(72% 0.12 240) 31%, oklch(28% 0.02 240))"
+code-bg = "oklch(34% 0.02 240)"
+inline-code-bg = "oklch(40% 0.02 240)"
+bloom-tint = "color-mix(in oklch, oklch(72% 0.12 240) 9%, oklch(28% 0.02 240))"
+bloom-line = "color-mix(in oklch, oklch(72% 0.12 240) 42%, oklch(28% 0.02 240))"
+
+[variants.palette.choices.verdant]
+label = "Verdant"
+swatch = "oklch(50% 0.07 160)"
+
+[variants.palette.choices.verdant.vars.light]
+bg = "oklch(96% 0.01 160)"
+surface = "oklch(94% 0.01 160)"
+text = "oklch(25% 0.02 160)"
+heading = "oklch(25% 0.02 160)"
+accent = "oklch(50% 0.07 160)"
+muted = "oklch(45% 0.02 160)"
+link = "color-mix(in oklch, oklch(50% 0.07 160) 60%, oklch(25% 0.02 160))"
+border = "color-mix(in oklch, oklch(25% 0.02 160) 19%, oklch(96% 0.01 160))"
+selection = "color-mix(in oklch, oklch(50% 0.07 160) 28%, oklch(96% 0.01 160))"
+highlight = "color-mix(in oklch, oklch(50% 0.07 160) 31%, oklch(96% 0.01 160))"
+code-bg = "oklch(94% 0.01 160)"
+inline-code-bg = "oklch(91% 0.01 160)"
+bloom-tint = "color-mix(in oklch, oklch(50% 0.07 160) 9%, oklch(96% 0.01 160))"
+bloom-line = "color-mix(in oklch, oklch(50% 0.07 160) 42%, oklch(96% 0.01 160))"
+
+[variants.palette.choices.verdant.vars.dark]
+bg = "oklch(28% 0.02 160)"
+surface = "oklch(34% 0.02 160)"
+text = "oklch(96% 0.01 160)"
+heading = "oklch(96% 0.01 160)"
+accent = "oklch(72% 0.12 160)"
+muted = "oklch(82% 0.02 160)"
+link = "color-mix(in oklch, oklch(72% 0.12 160) 85%, oklch(96% 0.01 160))"
+border = "color-mix(in oklch, oklch(96% 0.01 160) 19%, oklch(28% 0.02 160))"
+selection = "color-mix(in oklch, oklch(72% 0.12 160) 28%, oklch(28% 0.02 160))"
+highlight = "color-mix(in oklch, oklch(72% 0.12 160) 31%, oklch(28% 0.02 160))"
+code-bg = "oklch(34% 0.02 160)"
+inline-code-bg = "oklch(40% 0.02 160)"
+bloom-tint = "color-mix(in oklch, oklch(72% 0.12 160) 9%, oklch(28% 0.02 160))"
+bloom-line = "color-mix(in oklch, oklch(72% 0.12 160) 42%, oklch(28% 0.02 160))"
+
+[variants.palette.choices.stone]
+label = "Stone"
+swatch = "oklch(50% 0.06 30)"
+
+[variants.palette.choices.stone.vars.light]
+bg = "oklch(96% 0.01 30)"
+surface = "oklch(94% 0.01 30)"
+text = "oklch(25% 0.02 30)"
+heading = "oklch(25% 0.02 30)"
+accent = "oklch(50% 0.06 30)"
+muted = "oklch(45% 0.02 40)"
+link = "color-mix(in oklch, oklch(50% 0.06 30) 60%, oklch(25% 0.02 30))"
+border = "color-mix(in oklch, oklch(25% 0.02 30) 19%, oklch(96% 0.01 30))"
+selection = "color-mix(in oklch, oklch(50% 0.06 30) 28%, oklch(96% 0.01 30))"
+highlight = "color-mix(in oklch, oklch(50% 0.06 30) 31%, oklch(96% 0.01 30))"
+code-bg = "oklch(94% 0.01 30)"
+inline-code-bg = "oklch(91% 0.01 30)"
+bloom-tint = "color-mix(in oklch, oklch(50% 0.06 30) 9%, oklch(96% 0.01 30))"
+bloom-line = "color-mix(in oklch, oklch(50% 0.06 30) 42%, oklch(96% 0.01 30))"
+
+[variants.palette.choices.stone.vars.dark]
+bg = "oklch(20% 0.02 30)"
+surface = "oklch(28% 0.02 30)"
+text = "oklch(96% 0.01 30)"
+heading = "oklch(96% 0.01 30)"
+accent = "oklch(75% 0.12 30)"
+muted = "oklch(82% 0.02 40)"
+link = "color-mix(in oklch, oklch(75% 0.12 30) 85%, oklch(96% 0.01 30))"
+border = "color-mix(in oklch, oklch(96% 0.01 30) 19%, oklch(20% 0.02 30))"
+selection = "color-mix(in oklch, oklch(75% 0.12 30) 28%, oklch(20% 0.02 30))"
+highlight = "color-mix(in oklch, oklch(75% 0.12 30) 31%, oklch(20% 0.02 30))"
+code-bg = "oklch(28% 0.02 30)"
+inline-code-bg = "oklch(34% 0.03 30)"
+bloom-tint = "color-mix(in oklch, oklch(75% 0.12 30) 9%, oklch(20% 0.02 30))"
+bloom-line = "color-mix(in oklch, oklch(75% 0.12 30) 42%, oklch(20% 0.02 30))"
+
+[variants.palette.choices.ripple]
+label = "Ripple"
+swatch = "oklch(62% 0.12 195)"
+
+[variants.palette.choices.ripple.vars.light]
+bg = "oklch(96% 0.01 195)"
+surface = "oklch(94% 0.01 195)"
+text = "oklch(25% 0.02 195)"
+heading = "oklch(25% 0.02 195)"
+accent = "oklch(62% 0.12 195)"
+muted = "oklch(45% 0.02 195)"
+link = "color-mix(in oklch, oklch(62% 0.12 195) 60%, oklch(25% 0.02 195))"
+border = "color-mix(in oklch, oklch(25% 0.02 195) 19%, oklch(96% 0.01 195))"
+selection = "color-mix(in oklch, oklch(62% 0.12 195) 28%, oklch(96% 0.01 195))"
+highlight = "color-mix(in oklch, oklch(62% 0.12 195) 31%, oklch(96% 0.01 195))"
+code-bg = "oklch(94% 0.01 195)"
+inline-code-bg = "oklch(91% 0.01 195)"
+bloom-tint = "color-mix(in oklch, oklch(62% 0.12 195) 9%, oklch(96% 0.01 195))"
+bloom-line = "color-mix(in oklch, oklch(62% 0.12 195) 42%, oklch(96% 0.01 195))"
+
+[variants.palette.choices.ripple.vars.dark]
+bg = "oklch(20% 0.02 195)"
+surface = "oklch(28% 0.02 195)"
+text = "oklch(96% 0.01 195)"
+heading = "oklch(96% 0.01 195)"
+accent = "oklch(75% 0.12 195)"
+muted = "oklch(82% 0.02 195)"
+link = "color-mix(in oklch, oklch(75% 0.12 195) 85%, oklch(96% 0.01 195))"
+border = "color-mix(in oklch, oklch(96% 0.01 195) 19%, oklch(20% 0.02 195))"
+selection = "color-mix(in oklch, oklch(75% 0.12 195) 28%, oklch(20% 0.02 195))"
+highlight = "color-mix(in oklch, oklch(75% 0.12 195) 31%, oklch(20% 0.02 195))"
+code-bg = "oklch(28% 0.02 195)"
+inline-code-bg = "oklch(34% 0.03 195)"
+bloom-tint = "color-mix(in oklch, oklch(75% 0.12 195) 9%, oklch(20% 0.02 195))"
+bloom-line = "color-mix(in oklch, oklch(75% 0.12 195) 42%, oklch(20% 0.02 195))"
+
+[variants.palette.choices.cinnabar]
+label = "Cinnabar"
+swatch = "oklch(55% 0.18 25)"
+
+[variants.palette.choices.cinnabar.vars.light]
+bg = "oklch(97% 0.005 25)"
+surface = "oklch(95% 0.005 25)"
+text = "oklch(25% 0.02 25)"
+heading = "oklch(25% 0.02 25)"
+accent = "oklch(55% 0.18 25)"
+muted = "oklch(45% 0.02 25)"
+link = "color-mix(in oklch, oklch(55% 0.18 25) 60%, oklch(25% 0.02 25))"
+border = "color-mix(in oklch, oklch(25% 0.02 25) 19%, oklch(97% 0.005 25))"
+selection = "color-mix(in oklch, oklch(55% 0.18 25) 28%, oklch(97% 0.005 25))"
+highlight = "color-mix(in oklch, oklch(55% 0.18 25) 31%, oklch(97% 0.005 25))"
+code-bg = "oklch(95% 0.005 25)"
+inline-code-bg = "oklch(92% 0.01 25)"
+bloom-tint = "color-mix(in oklch, oklch(55% 0.18 25) 9%, oklch(97% 0.005 25))"
+bloom-line = "color-mix(in oklch, oklch(55% 0.18 25) 42%, oklch(97% 0.005 25))"
+
+[variants.palette.choices.cinnabar.vars.dark]
+bg = "oklch(28% 0.02 25)"
+surface = "oklch(34% 0.02 25)"
+text = "oklch(96% 0.01 25)"
+heading = "oklch(96% 0.01 25)"
+accent = "oklch(72% 0.12 25)"
+muted = "oklch(82% 0.02 25)"
+link = "color-mix(in oklch, oklch(72% 0.12 25) 85%, oklch(96% 0.01 25))"
+border = "color-mix(in oklch, oklch(96% 0.01 25) 19%, oklch(28% 0.02 25))"
+selection = "color-mix(in oklch, oklch(72% 0.12 25) 28%, oklch(28% 0.02 25))"
+highlight = "color-mix(in oklch, oklch(72% 0.12 25) 31%, oklch(28% 0.02 25))"
+code-bg = "oklch(34% 0.02 25)"
+inline-code-bg = "oklch(40% 0.02 25)"
+bloom-tint = "color-mix(in oklch, oklch(72% 0.12 25) 9%, oklch(28% 0.02 25))"
+bloom-line = "color-mix(in oklch, oklch(72% 0.12 25) 42%, oklch(28% 0.02 25))"
+
+[variants.palette.choices.sage]
+label = "Sage"
+swatch = "oklch(62% 0.11 115)"
+
+[variants.palette.choices.sage.vars.light]
+bg = "oklch(97% 0.01 115)"
+surface = "oklch(95% 0.01 115)"
+text = "oklch(25% 0.02 115)"
+heading = "oklch(25% 0.02 115)"
+accent = "oklch(62% 0.11 115)"
+muted = "oklch(45% 0.02 45)"
+link = "color-mix(in oklch, oklch(62% 0.11 115) 60%, oklch(25% 0.02 115))"
+border = "color-mix(in oklch, oklch(25% 0.02 115) 19%, oklch(97% 0.01 115))"
+selection = "color-mix(in oklch, oklch(62% 0.11 115) 28%, oklch(97% 0.01 115))"
+highlight = "color-mix(in oklch, oklch(62% 0.11 115) 31%, oklch(97% 0.01 115))"
+code-bg = "oklch(95% 0.01 115)"
+inline-code-bg = "oklch(92% 0.01 115)"
+bloom-tint = "color-mix(in oklch, oklch(62% 0.11 115) 9%, oklch(97% 0.01 115))"
+bloom-line = "color-mix(in oklch, oklch(62% 0.11 115) 42%, oklch(97% 0.01 115))"
+
+[variants.palette.choices.sage.vars.dark]
+bg = "oklch(20% 0.02 115)"
+surface = "oklch(28% 0.02 115)"
+text = "oklch(96% 0.01 115)"
+heading = "oklch(96% 0.01 115)"
+accent = "oklch(72% 0.12 115)"
+muted = "oklch(82% 0.02 45)"
+link = "color-mix(in oklch, oklch(72% 0.12 115) 85%, oklch(96% 0.01 115))"
+border = "color-mix(in oklch, oklch(96% 0.01 115) 19%, oklch(20% 0.02 115))"
+selection = "color-mix(in oklch, oklch(72% 0.12 115) 28%, oklch(20% 0.02 115))"
+highlight = "color-mix(in oklch, oklch(72% 0.12 115) 31%, oklch(20% 0.02 115))"
+code-bg = "oklch(28% 0.02 115)"
+inline-code-bg = "oklch(34% 0.03 115)"
+bloom-tint = "color-mix(in oklch, oklch(72% 0.12 115) 9%, oklch(20% 0.02 115))"
+bloom-line = "color-mix(in oklch, oklch(72% 0.12 115) 42%, oklch(20% 0.02 115))"
+
+[variants.palette.choices.spring]
+label = "Spring"
+swatch = "oklch(65% 0.16 285)"
+
+[variants.palette.choices.spring.vars.light]
+bg = "oklch(97% 0.005 285)"
+surface = "oklch(95% 0.005 285)"
+text = "oklch(25% 0.02 285)"
+heading = "oklch(25% 0.02 285)"
+accent = "oklch(65% 0.16 285)"
+muted = "oklch(45% 0.02 295)"
+link = "color-mix(in oklch, oklch(65% 0.16 285) 60%, oklch(25% 0.02 285))"
+border = "color-mix(in oklch, oklch(25% 0.02 285) 19%, oklch(97% 0.005 285))"
+selection = "color-mix(in oklch, oklch(65% 0.16 285) 28%, oklch(97% 0.005 285))"
+highlight = "color-mix(in oklch, oklch(65% 0.16 285) 31%, oklch(97% 0.005 285))"
+code-bg = "oklch(95% 0.005 285)"
+inline-code-bg = "oklch(92% 0.01 285)"
+bloom-tint = "color-mix(in oklch, oklch(65% 0.16 285) 9%, oklch(97% 0.005 285))"
+bloom-line = "color-mix(in oklch, oklch(65% 0.16 285) 42%, oklch(97% 0.005 285))"
+
+[variants.palette.choices.spring.vars.dark]
+bg = "oklch(24% 0.03 285)"
+surface = "oklch(30% 0.03 285)"
+text = "oklch(96% 0.01 285)"
+heading = "oklch(96% 0.01 285)"
+accent = "oklch(75% 0.16 285)"
+muted = "oklch(86% 0.02 295)"
+link = "color-mix(in oklch, oklch(75% 0.16 285) 85%, oklch(96% 0.01 285))"
+border = "color-mix(in oklch, oklch(96% 0.01 285) 19%, oklch(24% 0.03 285))"
+selection = "color-mix(in oklch, oklch(75% 0.16 285) 28%, oklch(24% 0.03 285))"
+highlight = "color-mix(in oklch, oklch(75% 0.16 285) 31%, oklch(24% 0.03 285))"
+code-bg = "oklch(30% 0.03 285)"
+inline-code-bg = "oklch(36% 0.04 285)"
+bloom-tint = "color-mix(in oklch, oklch(75% 0.16 285) 9%, oklch(24% 0.03 285))"
+bloom-line = "color-mix(in oklch, oklch(75% 0.16 285) 42%, oklch(24% 0.03 285))"
+
+[layout]
+editor = "card"
+sidebar = "bare"
+titlebar = "merged"
+detail = "card"
