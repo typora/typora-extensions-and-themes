@@ -1,0 +1,21 @@
+{
+  "id": "gob1inbr0.morandi-garden",
+  "name": "Morandi Garden",
+  "version": "1.0.0",
+  "description": "Soft green paper with six muted heading colours for Chinese and English writing.",
+  "author": "Kitsunee-CN · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "Morandi Garden",
+    "Kitsunee-CN",
+    "Typora 2",
+    "writing"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/morandigarden"
+    ]
+  }
+}
