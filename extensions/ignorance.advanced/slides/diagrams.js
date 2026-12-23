@@ -23,9 +23,13 @@ export function parsePie(source) {
   return { series: [{ type: "pie", data }], ...(title ? { title: { text: title } } : {}) };
 }
 
-export function renderMermaidSvg(source, theme) {
+export function mermaidKind(source) {
   const first = String(source).split(/\r?\n/).map((l) => l.trim()).find((l) => l && !l.startsWith("%%")) || "";
-  const kind = /^(graph|flowchart|sequenceDiagram|pie|gantt)\b/i.exec(first)?.[1].toLowerCase();
+  return /^(graph|flowchart|sequenceDiagram|pie|gantt)\b/i.exec(first)?.[1].toLowerCase();
+}
+
+export function renderMermaidSvg(source, theme) {
+  const kind = mermaidKind(source);
   if (kind === "graph" || kind === "flowchart") return renderFlowSvg(source, theme);
   if (kind === "sequencediagram") return renderSequenceSvg(source, theme);
   if (kind === "pie") return renderChartSvg(parsePie(source), theme, { width: 960, height: 460 });

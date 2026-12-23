@@ -111,9 +111,13 @@ export function csvToTable(csv) {
   let field = "";
   let quoted = false;
   let closed = false;
-  const value = csv.replace(/^\uFEFF/, "").replace(/\r\n?|\n/g, "\n");
+  const normalized = csv.replace(/^\uFEFF/, "").replace(/\r\n?|\n/g, "\n");
+  // Typora can include empty paragraphs after the last CSV record in Select All.
+  const trailingBreak = normalized.indexOf("\n", normalized.trimEnd().length);
+  const value = trailingBreak === -1 ? normalized : normalized.slice(0, trailingBreak);
   function finishCell() {
-    row.push(field.replace(/[\\|]/g, "\\$&").replace(/[<>]/g, (tag) => tag === "<" ? "&lt;" : "&gt;").replace(/\n/g, "<br>"));
+    // A Unicode line separator wraps inside the cell without starting a new Markdown row.
+    row.push(field.replace(/[\\|<>&]/g, "\\$&").replace(/\n/g, "\u2028"));
     field = "";
     closed = false;
   }

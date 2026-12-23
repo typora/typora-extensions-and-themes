@@ -1,4 +1,4 @@
-import { changeListItem, inspectList, listBranch, listOutline, listToHeadings, textToList } from "./outliner.js";
+import { changeListItem, inspectList, listBranch, listOutline, listPreviewRows, listToHeadings, textToList } from "./outliner.js";
 
 const ACTIONS = {
   "outline-up": "up",
@@ -39,11 +39,12 @@ async function activeList(api) {
     return undefined;
   }
   const markdown = await api.editor.getMarkdown();
-  if (!matchingListTree(inspectList(markdown), context)) {
+  const sourceItems = inspectList(markdown);
+  if (!matchingListTree(sourceItems, context)) {
     await api.ui.toast("无法核对当前列表结构");
     return undefined;
   }
-  return { markdown, index: context.index, blockId: blocks[0]?.id };
+  return { markdown, index: context.index, blockId: blocks[0]?.id, sourceItems, items: context.items, blocks };
 }
 
 async function convertListSelection(api, selection) {
@@ -61,14 +62,33 @@ async function convertListSelection(api, selection) {
   return true;
 }
 
-async function showInOutline(api, context, markdown) {
+async function showInOutline(api, context, mode, levels = 2) {
   if (!context.blockId) return;
   const stamp = Date.now();
-  if (new TextEncoder().encode(markdown).length > 200_000) return api.ui.toast("列表太长，无法预览");
+  const branch = listBranch(context.markdown, context.index);
+  const depth = listOutline(context.markdown, context.index, levels);
+  const markdown = mode === "branch" ? branch : depth;
+  const other = mode === "branch" ? depth : branch;
+  const encoder = new TextEncoder();
+  if (encoder.encode(markdown).length > 200_000) return api.ui.toast("列表太长，无法预览");
+  const alternate = encoder.encode(other).length <= 200_000 ? other : undefined;
+  const paragraphs = new Map();
+  for (const block of context.blocks) {
+    if (block.type === "paragraph" && !paragraphs.has(block.parent)) paragraphs.set(block.parent, block);
+  }
+  const itemsByRow = new Map(context.sourceItems.map(({ row }, index) => [row, context.items[index]]));
+  const rows = listPreviewRows(context.markdown, context.index, levels);
+  const targetsFor = (entries) => entries.flatMap(({ row, depth }) => {
+    const itemId = itemsByRow.get(row)?.id;
+    const paragraph = paragraphs.get(itemId);
+    const text = paragraph?.text?.trim();
+    return itemId && text ? [{ blockId: paragraph.id, itemId, text, depth }] : [];
+  });
+  const targets = { branch: targetsFor(rows.branch), depth: targetsFor(rows.depth) };
   await api.storage.update("outline-preview", (previous) => {
     const recent = Object.entries(previous ?? {}).filter(([id, data]) => id !== context.blockId && stamp - data.stamp < 300_000)
       .sort((a, b) => b[1].stamp - a[1].stamp).slice(0, 3);
-    return Object.fromEntries([[context.blockId, { markdown, stamp }], ...recent]);
+    return Object.fromEntries([[context.blockId, { markdown, alternate, mode, levels, stamp, targets }], ...recent]);
   });
   return api.ui.toast("在「列表大纲」侧栏查看");
 }
@@ -87,7 +107,7 @@ export function registerOutlinerCommands(api, subscriptions) {
   subscriptions.push(api.commands.register("outline-branch", async () => {
     const context = await activeList(api);
     if (!context) return;
-    await showInOutline(api, context, listBranch(context.markdown, context.index));
+    await showInOutline(api, context, "branch");
   }));
   subscriptions.push(api.commands.register("outline-depth", async () => {
     const context = await activeList(api);
@@ -95,8 +115,7 @@ export function registerOutlinerCommands(api, subscriptions) {
     const levels = await api.ui.input({ prompt: "显示层数", value: "2" });
     if (levels == null) return;
     if (!/^[1-9]\d?$/.test(levels.trim())) return api.ui.toast("请输入 1 至 99");
-    const outline = listOutline(context.markdown, context.index, Number(levels));
-    await showInOutline(api, context, outline);
+    await showInOutline(api, context, "depth", Number(levels));
   }));
   for (const [id, convert] of [["outline-to-list", textToList], ["outline-to-headings", listToHeadings]]) {
     subscriptions.push(api.commands.register(id, async () => {

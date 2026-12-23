@@ -1,16 +1,20 @@
 // Slides detail view: the current document as 16:9 slides. Slides are split
 // on `---` (or before each h1/h2 when the note has no rule). In the panel it
 // shows the current slide and a list; in fullsize it is the presentation.
-import { slideKey, splitSlides, parseInline, headingText, safeUrl, slideLayout, kpiParts, footnoteDefinitions, listTag } from "./core.js";
-import { parseChart } from "./chart-source.js";
-import { renderChartSvg } from "./charts.js";
-import { renderMermaidSvg } from "./diagrams.js";
+import { slideKey, splitSlides, parseInline, headingText, safeUrl, slideLayout, kpiParts, footnoteDefinitions, listTag, slideContentFit } from "./core.js";
+import { resolveFence } from "./fence.js";
+import { scanSlides } from "./checks.js";
+import { customImageOrigin, fetchPresentationImage, presentationImageUrl } from "./remote-images.js";
 
 const view = window.typora.view;
 const SLIDE_W = 1280;
 const SLIDE_H = 720;
 
 const state = { slides: [], index: 0, theme: view.theme };
+let imageOrigin = null;
+let imageResults = new Map();
+const remoteImages = new Map();
+const scrollablePages = new Map();
 const saved = view.getState?.();
 if (saved && Number.isInteger(saved.index)) state.index = saved.index;
 
@@ -78,7 +82,9 @@ function renderIcon(name) {
 }
 
 // ---------- footnotes ----------
-let footnotes = { defs: new Map(), order: [] };
+const footnotes = { defs: new Map(), order: [] };
+const shownFootnotes = new Map();
+let shownKey = null;
 
 // ---------- inline ----------
 function renderInline(parent, nodes) {
@@ -122,7 +128,9 @@ function renderInline(parent, nodes) {
         parent.append(renderIcon(node.name));
         break;
       case "footnote": {
-        if (!footnotes.defs.has(node.id)) {
+        const definition = footnotes.defs.get(node.id);
+        shownFootnotes.set(node.id, definition);
+        if (definition === undefined) {
           parent.append(`[^${node.id}]`);
           break;
         }
@@ -161,12 +169,42 @@ function renderInline(parent, nodes) {
         break;
       }
       case "image": {
-        const src = safeUrl(node.src, { image: true });
+        const remote = presentationImageUrl(node.src, imageOrigin);
+        const src = remote ?? safeUrl(node.src, { image: true });
         if (src) {
           const img = el("img");
-          img.src = src;
           img.alt = node.alt;
+          const results = imageResults;
+          const report = (status) => {
+            if (results !== imageResults || !img.isConnected || results.get(src) === status) return;
+            results.set(src, status);
+            renderChecks();
+          };
+          img.addEventListener("load", () => report("loaded"), { once: true });
+          img.addEventListener("error", () => report("failed"), { once: true });
           parent.append(img);
+          if (!remote) {
+            img.src = src;
+            break;
+          }
+          let image = remoteImages.get(remote);
+          if (!image) {
+            image = fetchPresentationImage(remote, (url, options) => view.fetch(url, options), imageOrigin);
+            if (remoteImages.size >= 12) remoteImages.delete(remoteImages.keys().next().value);
+            remoteImages.set(remote, image);
+          }
+          image.then((blob) => {
+            if (!img.isConnected || results !== imageResults) return;
+            const localUrl = URL.createObjectURL(blob);
+            const release = () => URL.revokeObjectURL(localUrl);
+            img.addEventListener("load", release, { once: true });
+            img.addEventListener("error", release, { once: true });
+            img.src = localUrl;
+          }).catch(() => {
+            if (remoteImages.get(remote) === image) remoteImages.delete(remote);
+            report("failed");
+            img.replaceWith(el("span", "image-missing", node.alt || "图片无法显示"));
+          });
         } else {
           parent.append(el("span", "image-missing", node.alt || node.src));
         }
@@ -321,7 +359,7 @@ function renderContainer(node) {
 // cannot draw falls back to the source with a one-line reason.
 function svgFigure(className, svg) {
   const root = new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
-  if (root.nodeName.toLowerCase() !== "svg") throw new Error("图形没有画出来。");
+  if (root.nodeName.toLowerCase() !== "svg") return null;
   const figure = el("div", className);
   const svgNode = document.importNode(root, true);
   const box = svgNode.getAttribute("viewBox")?.split(/\s+/).map(Number);
@@ -334,22 +372,18 @@ function svgFigure(className, svg) {
 function renderFence(node) {
   const lang = String(node.attrs?.lang || "").toLowerCase();
   const source = node.text || "";
-  const draw = { chart: () => svgFigure("chart", renderChartSvg(parseChart(source), state.theme, { width: 960, height: 460 })), mermaid: () => svgFigure("diagram", renderMermaidSvg(source, state.theme)) }[lang];
-  let note = null;
-  if (draw) {
-    try {
-      return draw();
-    } catch (error) {
-      note = el("div", "chart-error", String(error?.message || error).split("\n")[0]);
-    }
+  const graphic = resolveFence(lang, source, state.theme);
+  if (graphic.svg) {
+    const figure = svgFigure(graphic.className, graphic.svg);
+    if (figure) return figure;
   }
   const pre = el("pre");
-  const code = el("code", undefined, source);
   if (lang) pre.dataset.lang = lang;
-  pre.append(code);
-  if (!note) return pre;
+  pre.append(el("code", undefined, graphic.source ?? source));
+  const message = graphic.svg ? "图形没有画出来。" : graphic.message;
+  if (!message) return pre;
   const box = el("div", "fallback");
-  box.append(note, pre);
+  box.append(el("div", "chart-error", message), pre);
   return box;
 }
 
@@ -393,26 +427,83 @@ function renderSlide(slide) {
     for (const id of footnotes.order) list.append(inline("li", undefined, footnotes.defs.get(id)));
     content.append(list);
   }
-  page.append(content);
+  const viewport = el("div", "slide-viewport");
+  viewport.append(content);
+  page.append(viewport);
   return page;
 }
 
-// Shrink a slide whose content is taller than the page instead of clipping it.
 function fitContent(page) {
-  const content = page.querySelector(".slide-content");
-  content.style.transform = "";
-  const available = SLIDE_H - 2 * 56;
+  const viewport = page.firstElementChild;
+  const content = viewport.firstElementChild;
+  const padding = getComputedStyle(page);
+  const available = page.clientHeight - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom);
   const needed = content.scrollHeight;
-  if (needed > available) {
-    content.style.transformOrigin = "top center";
-    content.style.transform = `scale(${Math.max(0.45, available / needed)})`;
+  const { scale, scroll } = slideContentFit(needed, available);
+  page.classList.toggle("is-scrollable", scroll);
+  if (scroll) {
+    viewport.tabIndex = 0;
+    viewport.setAttribute("role", "region");
+    viewport.setAttribute("aria-label", "滚动查看本页内容");
+  } else {
+    viewport.removeAttribute("tabindex");
+    viewport.removeAttribute("role");
+    viewport.removeAttribute("aria-label");
+  }
+  viewport.style.height = scale < 1 ? needed * scale + "px" : "";
+  content.style.transform = scale < 1 ? `scale(${scale})` : "";
+
+  const index = state.index;
+  if (scroll) {
+    const key = slideKey(state.slides[index]);
+    if (scrollablePages.get(index) !== key) {
+      scrollablePages.set(index, key);
+      renderChecks();
+    }
+  } else if (scrollablePages.delete(index)) {
+    renderChecks();
   }
 }
+
+const contentObserver = new ResizeObserver((entries) => {
+  for (const { target } of entries) {
+    if (stage.contains(target)) fitContent(target.closest(".slide"));
+  }
+});
 
 const stage = document.getElementById("stage");
 const counter = document.getElementById("counter");
 const outline = document.getElementById("outline");
 const empty = document.getElementById("empty");
+const checksPanel = document.getElementById("checks");
+const checksSummary = document.getElementById("checks-summary");
+const checksList = document.getElementById("checks-list");
+
+function renderChecks() {
+  const checks = scanSlides(state.slides, imageResults, imageOrigin);
+  for (const [index, key] of scrollablePages) {
+    const slide = state.slides[index];
+    if (!slide || slideKey(slide) !== key) {
+      scrollablePages.delete(index);
+      continue;
+    }
+    checks.push({ page: index + 1, title: slide.title || "无标题", message: "内容过长，建议拆页。当前页可滚动。" });
+  }
+  checks.sort((a, b) => a.page - b.page);
+  const count = checks.length;
+  checksPanel.hidden = checks.length === 0;
+  if (!checks.length) checksPanel.open = false;
+  checksSummary.textContent = `演示检查 · ${count}`;
+  checksList.replaceChildren(...checks.map(({ page, title, message }) => {
+    const item = el("li");
+    const button = el("button");
+    button.type = "button";
+    button.append(el("span", "check-location", `第 ${page} 页 · ${title}`), el("span", undefined, message));
+    button.addEventListener("click", () => show(page - 1));
+    item.append(button);
+    return item;
+  }));
+}
 
 function scaleStage() {
   const page = stage.firstElementChild;
@@ -427,31 +518,38 @@ function scaleStage() {
 
 function show(index, { reveal = false } = {}) {
   const total = state.slides.length;
+  contentObserver.disconnect();
   empty.hidden = total > 0;
   document.body.classList.toggle("is-empty", total === 0);
   if (!total) {
+    shownKey = "empty";
+    shownFootnotes.clear();
     stage.replaceChildren();
     counter.textContent = "";
     outline.replaceChildren();
     return;
   }
   state.index = Math.max(0, Math.min(index, total - 1));
+  shownKey = pageKey(state.index);
+  shownFootnotes.clear();
   view.setState?.({ index: state.index });
   const page = renderSlide(state.slides[state.index]);
   page.classList.toggle("is-last", state.index === total - 1);
   stage.replaceChildren(page);
   fitContent(page);
+  contentObserver.observe(page.querySelector(".slide-content"));
   scaleStage();
   counter.textContent = `${state.index + 1} / ${total}`;
   for (const [i, item] of [...outline.children].entries()) item.classList.toggle("active", i === state.index);
   if (reveal && state.slides[state.index].firstId) view.reveal?.({ blockId: state.slides[state.index].firstId });
 }
 
-function renderOutline() {
+function renderOutline(index) {
   outline.replaceChildren(
     ...state.slides.map((slide, i) => {
       const item = el("button", "outline-item");
       item.type = "button";
+      item.classList.toggle("active", i === index);
       item.append(el("span", "outline-no", String(i + 1)), el("span", "outline-title", slide.title || "无标题"));
       item.addEventListener("click", () => show(i, { reveal: true }));
       return item;
@@ -463,12 +561,14 @@ const step = (delta) => show(state.index + delta);
 document.getElementById("prev").addEventListener("click", () => step(-1));
 document.getElementById("next").addEventListener("click", () => step(1));
 stage.addEventListener("click", (event) => {
-  if (!view.fullsize || event.target.closest("a")) return;
+  if (!view.fullsize || event.target.closest("a, .is-scrollable .slide-viewport")) return;
   step(event.clientX < window.innerWidth / 3 ? -1 : 1);
 });
 
 document.addEventListener("keydown", (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.target.closest?.(".is-scrollable .slide-viewport") &&
+      ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) return;
   const keys = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, " ": 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 };
   if (event.key in keys) {
     event.preventDefault();
@@ -523,24 +623,43 @@ document.documentElement.dataset.theme = view.theme?.dark ? "dark" : "light";
 // stage alone when the visible slide did not change, so the editor stays smooth.
 let pendingDoc = null;
 let docTimer = 0;
-let shownKey = "";
+let receivedDocument = false;
+function pageKey(index) {
+  if (!state.slides.length) return "empty";
+  return index + ":" + state.slides.length + ":" + slideKey(state.slides[index]);
+}
+
 function applyDocument() {
   const { blocks, switched } = pendingDoc;
   pendingDoc = null;
+  if (switched) {
+    imageResults = new Map();
+    remoteImages.clear();
+    scrollablePages.clear();
+    checksPanel.open = false;
+  }
   state.slides = splitSlides(blocks || []);
-  footnotes = { defs: footnoteDefinitions(blocks), order: [] };
-  renderOutline();
-  ensureToolbar();
   const index = switched ? 0 : Math.min(state.index, Math.max(0, state.slides.length - 1));
-  const key = index + ":" + state.slides.length + ":" + slideKey(state.slides[index]);
-  if (!switched && key === shownKey) return;
-  shownKey = key;
+  renderChecks();
+  footnotes.defs = footnoteDefinitions(blocks);
+  renderOutline(index);
+  ensureToolbar();
+  if (!switched && pageKey(index) === shownKey &&
+      [...shownFootnotes].every(([id, text]) => footnotes.defs.get(id) === text)) return;
   show(index);
 }
 async function applySettings() {
   try {
     const settings = await view.settings?.();
     document.body.classList.toggle("mascot", Boolean(settings?.showMascot));
+    const nextOrigin = customImageOrigin(settings?.presentationImageOrigin);
+    if (nextOrigin !== imageOrigin) {
+      imageOrigin = nextOrigin;
+      imageResults = new Map();
+      remoteImages.clear();
+      show(state.index);
+      renderChecks();
+    }
   } catch {
     document.body.classList.remove("mascot");
   }
@@ -549,7 +668,8 @@ applySettings();
 
 view.onDocument((doc) => {
   applySettings();
-  const first = !pendingDoc && !shownKey;
+  const first = !receivedDocument;
+  receivedDocument = true;
   pendingDoc = { blocks: doc.blocks, switched: Boolean(doc.switched || pendingDoc?.switched) };
   clearTimeout(docTimer);
   if (first || doc.switched) applyDocument();

@@ -78,8 +78,10 @@ export function parseNaturalDate(input, baseline = new Date(), { weekStart = 1 }
     return iso(unit.endsWith("月") ? shiftMonths(base, delta) : shiftDays(base, delta * (unit === "天" ? 1 : 7)));
   }
 
+  if (source === "周末") return iso(shiftDays(base, (6 - base.getUTCDay() + 7) % 7));
+
   const week = /^(本周|这周|下周|下下周)([一二三四五六日天]|末)$/.exec(source);
-  if (source === "周末" || week) {
+  if (week) {
     const prefix = week?.[1];
     const day = week?.[2] ?? "末";
     const weeks = prefix === "下下周" ? 2 : Number(prefix === "下周");

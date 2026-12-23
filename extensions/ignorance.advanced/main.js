@@ -3,9 +3,11 @@ import { registerDateCommands } from "./format/date-commands.js";
 import { cjkSpacing } from "./format/cjk-spacing.js";
 import { registerOutlinerCommands } from "./format/outliner-commands.js";
 import { registerTableCommands } from "./format/table-commands.js";
+import { registerHeadingCommands } from "./format/heading-commands.js";
 import { lintMarkdown } from "./format/lint.js";
 
 export async function activate(ctx) {
+  registerHeadingCommands(typora, ctx.subscriptions);
   registerTableCommands(typora, ctx.subscriptions);
   registerOutlinerCommands(typora, ctx.subscriptions);
   registerDateCommands(typora, ctx.subscriptions);

@@ -156,15 +156,25 @@ export function listOutline(markdown, index, limit) {
   const { lines, endings } = sourceLines(markdown);
   const item = listItems(lines).items[index];
   if (!item) return "";
-  const output = [];
-  function visit(siblings, depth) {
-    for (const current of siblings) {
-      output.push("  ".repeat(depth) + current.marker + " " + current.content);
-      if (depth + 1 < limit) visit(current.children, depth + 1);
-    }
+  return [...walkList(item.roots, limit)]
+    .map(({ item, depth }) => "  ".repeat(depth) + item.marker + " " + item.content)
+    .join(endings.find(Boolean) ?? "\n");
+}
+
+function* walkList(items, limit, depth = 0) {
+  for (const item of items) {
+    yield { item, depth };
+    if (depth + 1 < limit) yield* walkList(item.children, limit, depth + 1);
   }
-  visit(item.roots, 0);
-  return output.join(endings.find(Boolean) ?? "\n");
+}
+
+export function listPreviewRows(markdown, index, levels) {
+  const { lines } = sourceLines(markdown);
+  const item = listItems(lines).items[index];
+  if (!item) return { branch: [], depth: [] };
+  const rows = (items, limit) => [...walkList(items, limit)]
+    .map(({ item, depth }) => ({ row: item.row, depth }));
+  return { branch: rows([item], Infinity), depth: rows(item.roots, levels) };
 }
 
 export function textToList(markdown) {
@@ -193,7 +203,8 @@ export function listToHeadings(markdown, start, end) {
     let level = 2;
     for (let p = item.parent; p; p = p.parent) level++;
     if (level > 6) throw new Error("列表超过五层，无法转换为 Markdown 标题");
-    lines[item.row] = "#".repeat(level) + " " + item.content;
+    // A task box means nothing in a heading, so only a leading one is dropped.
+    lines[item.row] = "#".repeat(level) + " " + item.content.replace(/^\[[ xX]\][ \t]+/, "");
   }
   return lines.map((line, index) => line + endings[index]).join("");
 }

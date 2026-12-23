@@ -1,25 +1,64 @@
 :root {
   color: var(--typora-foreground);
   background: var(--typora-background);
-  font: 14px/1.5 system-ui, sans-serif;
+  font: 13px/1.5 system-ui, sans-serif;
 }
 body { margin: 0; }
-main { padding: 8px; }
-p { margin: 0 0 8px; }
-textarea {
-  box-sizing: border-box;
+main { padding: 9px 10px; }
+button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover, summary:hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--typora-accent, currentColor);
+  outline-offset: -2px;
+}
+
+#status, #navigation-status { margin: 4px 5px; }
+#modes:not([hidden]) { display: flex; gap: 3px; margin-bottom: 7px; }
+#modes button { padding: 3px 8px; }
+#modes button[aria-pressed="true"] {
+  font-weight: 600;
+  background: color-mix(in srgb, var(--typora-accent, currentColor) 17%, transparent);
+}
+
+#targets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#targets button {
+  display: block;
   width: 100%;
-  min-height: 8em;
+  padding: 4px 6px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+#markdown { margin-top: 8px; }
+#markdown summary {
+  width: fit-content;
+  padding: 2px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#preview {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 7em;
+  margin: 5px 0;
+  padding: 6px;
   resize: vertical;
-  color: var(--typora-foreground);
+  color: inherit;
   background: var(--typora-background);
   border: 1px solid var(--typora-border);
-  padding: 6px;
+  border-radius: 6px;
 }
-button {
-  color: var(--typora-foreground);
-  background: var(--typora-panel);
-  border: 1px solid var(--typora-border);
-  font: inherit;
-  margin-top: 6px;
-}
+#select { padding: 2px 5px; }
