@@ -1,0 +1,21 @@
+{
+  "id": "gob1inbr0.blue-topaz",
+  "name": "Blue Topaz",
+  "version": "1.0.0",
+  "description": "Blue headings in daylight and a distinct colour for each heading level at night.",
+  "author": "Cyrus Cui (qishaoyumu) · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "Blue Topaz",
+    "qishaoyumu",
+    "Typora 2",
+    "writing"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/blue-topaz"
+    ]
+  }
+}
