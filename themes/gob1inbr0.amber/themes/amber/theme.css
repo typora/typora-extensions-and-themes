@@ -1,0 +1,46 @@
+/* Copyright (c) 2024 Haitang Studio. MIT. */
+:is(.ty-document, .typora-export-content) em { font-family: Playfair, "LXGW WenKai", serif; }
+:is(.ty-document, .typora-export-content) .md-h1 { box-shadow: -6px 0 var(--theme-amber); }
+:is(.ty-document, .typora-export-content) .md-blockquote { box-shadow: 0 2px var(--theme-amber); }
+@media screen {
+  body.typora-export { background: linear-gradient(#fffdf0f7,#fffdf0f7), url("paper.svg") center / 52vh no-repeat fixed; }
+}
+/* A static HTML reader can lay out the full text from right to left.
+   The virtual editor and paginated PDF stay horizontal to avoid clipping. */
+@media screen and (min-width: 960px) {
+  body.typora-export .typora-export-content {
+    writing-mode: vertical-rl; text-orientation: mixed;
+    inline-size: min(84vh, 740px); block-size: calc(100vw - 48px);
+    box-sizing: border-box; overflow: auto;
+    margin: 6vh auto; padding: 0 3em;
+  }
+  .typora-export-content :is(.md-table,.md-fences,.math-display) { writing-mode: horizontal-tb; }
+}
+
+@page { margin: 16mm; }
+
+/* The HTML writer in Typora 2.0 beta5 puts a block paragraph after
+   the task control. Keep both on the same line in static exports. */
+.typora-export-content .md-task-list-item { list-style: none; }
+.typora-export-content .md-task-list-item > .md-p:first-of-type { display: inline; }
+.typora-export-content .md-task-list-control { margin-inline-end: 0.45em; }
+.typora-export-content .md-def-footnote { font-size: 0.86em; color: var(--color-muted); }
+.typora-export-content .md-def-footnote .md-blockmeta { display: none; }
+.typora-export-content .md-def-footnote .md-def-name { vertical-align: super; margin-right: 0.35em; }
+@media print {
+  :root, body {
+    color-scheme: light;
+    background: #fff !important;
+    color: #202020 !important;
+  }
+  .typora-export-content { color: #202020; }
+  .typora-export-content :is(th,td,tr,pre,code,blockquote,.md-hl,.md-alert) {
+    background-color: transparent !important;
+    color: #202020 !important;
+  }
+  .typora-export-content :is(.md-heading, strong, a, .md-def-footnote, li) { color: #151515 !important; }
+  .typora-export-content li::marker { color: #333; }
+  .typora-export-content .md-heading { break-after: avoid; }
+  .typora-export-content :is(.math-display, tr, figure, .md-def-footnote) { break-inside: avoid; }
+  .typora-export-content :is(.md-p, li) { widows: 2; orphans: 2; }
+}

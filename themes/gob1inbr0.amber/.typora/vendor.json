@@ -1,0 +1,18 @@
+{
+  "themes/amber/paper.svg": {
+    "from": "https://raw.githubusercontent.com/MichaelLaw2003/amber-vertical-typora-theme/6401f453c0a32c5ea76bba9a1675cbf9d6bc524e/amber/bgimg.svg",
+    "sha256": "cee30d2987b537130e20af2a9c3cb22c2875753d08b3f0cda49b2bae77bb8f8d"
+  },
+  "themes/amber/fonts/Playfair-regular.woff2": {
+    "from": "https://cdn.jsdelivr.net/npm/@fontsource/playfair@5.2.6/files/playfair-latin-400-normal.woff2",
+    "sha256": "ae3879774a5fcb48411f142b9fe91a2cf755029ca19f4b481a95baf3ae530f21"
+  },
+  "themes/amber/fonts/Playfair-italic.woff2": {
+    "from": "https://cdn.jsdelivr.net/npm/@fontsource/playfair@5.2.6/files/playfair-latin-400-italic.woff2",
+    "sha256": "fa7afc307a5bee25c14958debc0ee0737c062f01fffed6918f89729ee9e6c3eb"
+  },
+  "themes/amber/fonts/Playfair-bold.woff2": {
+    "from": "https://cdn.jsdelivr.net/npm/@fontsource/playfair@5.2.6/files/playfair-latin-700-normal.woff2",
+    "sha256": "75ce63cbdf235f59ad34209b06328dff097e8ee2ee0bbd0e4abea2209d808577"
+  }
+}

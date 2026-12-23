@@ -1,0 +1,131 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Amber"
+color-scheme = "light"
+version = "1.0.0"
+author = "Michael Law · Haitang Studio · v2 by Gob1inBr0"
+css = "theme.css"
+
+[vars]
+body-font = "\"Playfair\", \"Qiji Fallback\", \"Qiji\", \"Songti SC\", \"Noto Serif CJK SC\", serif"
+mono-font = "\"Cascadia Code\", \"Fira Code\", Menlo, Consolas, monospace"
+font-size = "18px"
+line-height = 1.5
+letter-spacing = "0"
+content-width = "730px"
+paragraph-spacing = "0.85em"
+text-align = "justify"
+bg = "#fffdf0"
+text = "#2a1a10"
+heading = "#2a1a10"
+muted = "#704422"
+accent = "#a82f00"
+border = "#dab382"
+code-bg = "#fbebb4"
+highlight = "#ffdb87"
+amber = "#ffa312"
+heading-font = "\"Playfair\", \"Qiji Fallback\", \"Qiji\", \"Songti SC\", \"Noto Serif CJK SC\", serif"
+link = "#a82f00"
+selection = "color-mix(in srgb, $accent 25%, transparent)"
+surface = "#fbebb4"
+inline-code-bg = "#fbebb4"
+
+[elements.headings]
+weight = 400
+letter-spacing = "0"
+line-height = 1.3
+
+[elements.h1]
+size = "1.75em"
+margin = ["0", "0.5em"]
+color = "$heading"
+rule = "below"
+rule-color = "#ffa312"
+
+[elements.h2]
+size = "1.5em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h3]
+size = "1.25em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h4]
+size = "1.18em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h5]
+size = "1.03em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h6]
+size = "1em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.blockquote]
+style = "bar"
+bar-color = "#ffa312"
+color = "$muted"
+bar-width = "4px"
+bg = "transparent"
+
+[elements.code-block]
+style = "card"
+border = "$border"
+radius = "6px"
+font-size = "0.9em"
+color = "$text"
+
+[elements.inline-code]
+color = "#60402b"
+border = "transparent"
+radius = "3px"
+
+[elements.strong]
+weight = 600
+color = "#bf2441"
+
+[elements.link]
+underline = "hover"
+
+[elements.table]
+style = "lines"
+header-bg = "$surface"
+border = "$border"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$muted"
+
+[chrome]
+sidebar-bg = "#fbf4da"
+page-bg = "$bg"
+text = "$text"
+text-muted = "$muted"
+accent = "$accent"
+tree-selected-bg = "$selection"
+tree-selected-fg = "$text"
+divider = "$border"
+
+[[fonts]]
+family = "Playfair"
+src = "fonts/Playfair-regular.woff2"
+weight = 400
+
+[[fonts]]
+family = "Playfair"
+src = "fonts/Playfair-italic.woff2"
+weight = 400
+style = "italic"
+
+[[fonts]]
+family = "Playfair"
+src = "fonts/Playfair-bold.woff2"
+weight = 700

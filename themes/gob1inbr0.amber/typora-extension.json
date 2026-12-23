@@ -1,0 +1,21 @@
+{
+  "id": "gob1inbr0.amber",
+  "name": "Amber",
+  "version": "1.0.0",
+  "description": "Warm paper and amber rules for Chinese prose, with vertical columns in wide HTML exports.",
+  "author": "Michael Law · Haitang Studio · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "Amber",
+    "MichaelLaw2003",
+    "Typora 2",
+    "writing"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/amber"
+    ]
+  }
+}
