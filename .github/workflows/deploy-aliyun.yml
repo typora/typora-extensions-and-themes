@@ -17,6 +17,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20 # Takes about 5; a hung push to Dokku would hold up every later deploy.
     strategy:
       fail-fast: false # A failure on one site does not stop the other.
       matrix:
