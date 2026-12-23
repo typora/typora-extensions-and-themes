@@ -1,8 +1,8 @@
-# Typora Workspace
+## Find the notes behind an idea
 
-Typora Workspace helps you find related notes and see how ideas connect across a folder of Markdown files. It adds a **Workspace** detail view to Typora 2.0 where you can search your notes, filter them by type, and see which notes link to the one you are reading.
+Open **Workspace** beside a saved note to see which files link to it, which notes it mentions, and which references need attention.
 
-Suppose you keep a note about a design decision. Months later, you want to know which experiments informed it. If each experiment links to the decision, open the decision note and check **Backlinks**. You can trace the evidence without maintaining a separate list of experiments.
+In the preview, **Alpine light** connects field observations to a photography experiment. Search for `#camera` to find the camera settings and exposure log. Clear the search to see how those notes connect to the one you’re reading.
 
 ## Try it with two notes
 
@@ -41,5 +41,9 @@ Choose a template through **Workspace commands** in a blank document. Each comma
 **Document write** lets the commands you select insert a link or template at the cursor. The extension reads the current document path to calculate relative links. It does not rewrite other notes.
 
 The extension stores its index locally, including paths, titles, tags, types, identifiers and references. It requests no network access and runs no external programs.
+
+## Looking for Chrome inside Typora?
+
+[Chrome View for Windows](https://github.com/0Murat0654/typora-extensions-and-themes#chrome-view-for-typora) is a separate project for Typora 1.14.18. Its screenshots show Google, ChatGPT and Twitch inside notes. Installing Typora Workspace here adds the note tools described above. It does not install a browser helper.
 
 Created by [0Murat0654](https://github.com/0Murat0654) for Typora 2.0.
