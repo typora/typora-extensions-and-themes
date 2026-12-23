@@ -1,0 +1,21 @@
+{
+  "id": "gob1inbr0.inkwell",
+  "name": "Inkwell",
+  "version": "1.0.0",
+  "description": "A narrow reading column with fine rules and shaded quotations in light and dark appearances.",
+  "author": "toxic-19 · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "Inkwell",
+    "toxic-19",
+    "Typora 2",
+    "writing"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/inkwell"
+    ]
+  }
+}

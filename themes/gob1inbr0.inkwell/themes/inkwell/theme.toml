@@ -1,0 +1,164 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Inkwell"
+color-scheme = "auto"
+version = "1.0.0"
+author = "toxic-19 · v2 by Gob1inBr0"
+css = "theme.css"
+
+[vars]
+body-font = "-apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+mono-font = "\"JetBrains Mono\", \"Fira Code\", Menlo, Consolas, monospace"
+font-size = "15px"
+line-height = 1.75
+letter-spacing = "0"
+content-width = "785px"
+paragraph-spacing = "0.85em"
+text-align = "left"
+heading-font = "-apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif"
+selection = "color-mix(in srgb, $accent 25%, transparent)"
+
+[vars.light]
+bg = "#ffffff"
+text = "#3d4852"
+heading = "#1a2332"
+muted = "#5a6872"
+accent = "#306fa9"
+border = "#e2e8f0"
+code-bg = "#f6f8fb"
+surface = "#f8fafc"
+second = "#2c3e50"
+link = "#306fa9"
+inline-code-bg = "#f6f8fb"
+highlight = "#fff2af"
+
+[vars.dark]
+bg = "#1a2030"
+text = "#c4cdd8"
+heading = "#edf1f7"
+muted = "#a8b8cc"
+accent = "#6ba8e0"
+border = "#2d3848"
+code-bg = "#242e42"
+surface = "#1e2636"
+second = "#a8b8cc"
+link = "#6ba8e0"
+inline-code-bg = "#242e42"
+highlight = "#6e552e"
+
+[elements.headings]
+weight = 600
+letter-spacing = "0"
+line-height = 1.35
+
+[elements.h1]
+size = "2em"
+margin = ["0", "0.5em"]
+color = "$heading"
+weight = 700
+rule = "below"
+
+[elements.h2]
+size = "1.55em"
+margin = ["1.3em", "0.5em"]
+color = "$second"
+weight = 650
+rule = "below"
+
+[elements.h3]
+size = "1.3em"
+margin = ["1.3em", "0.5em"]
+color = "$second"
+
+[elements.h4]
+size = "1.12em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h5]
+size = "1.04em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.h6]
+size = "1em"
+margin = ["1.3em", "0.5em"]
+color = "$heading"
+
+[elements.blockquote]
+style = "bar"
+color = "$muted"
+bar-width = "4px"
+bg = "$surface"
+
+[elements.blockquote.light]
+bar-color = "#94a3b8"
+
+[elements.blockquote.dark]
+bar-color = "#4a5a6e"
+
+[elements.code-block]
+style = "card"
+border = "$border"
+radius = "6px"
+font-size = "0.9em"
+color = "$text"
+
+[elements.inline-code]
+border = "transparent"
+radius = "4px"
+
+[elements.inline-code.light]
+color = "#b11e47"
+
+[elements.inline-code.dark]
+color = "#f0a0b8"
+
+[elements.strong]
+weight = 600
+
+[elements.strong.light]
+color = "#2c3644"
+
+[elements.strong.dark]
+color = "#d8e0ea"
+
+[elements.link]
+underline = "hover"
+
+[elements.table]
+style = "grid"
+border = "$border"
+stripe = "$surface"
+
+[elements.table.light]
+header-bg = "#f1f5f9"
+
+[elements.table.dark]
+header-bg = "#222c3c"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$muted"
+
+[chrome]
+sidebar-bg = "$surface"
+page-bg = "$bg"
+text = "$text"
+text-muted = "$muted"
+accent = "$accent"
+tree-selected-bg = "$selection"
+tree-selected-fg = "$text"
+divider = "$border"
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/JetBrainsMono-Bold.woff2"
+weight = 700
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/JetBrainsMono-Regular.woff2"
+weight = 400
