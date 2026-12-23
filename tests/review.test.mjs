@@ -15,6 +15,7 @@ import { contrast, parseColor, themeVars } from "../scripts/review/theme.mjs";
 import { parseSource, samePublished, untar } from "../scripts/review/vendor.mjs";
 import { sha256Hex } from "../scripts/lib.mjs";
 import { classify } from "../scripts/pr-check.mjs";
+import { wanted } from "../scripts/pr-conflicts.mjs";
 import { render } from "../scripts/pr-report.mjs";
 import { excerpt } from "../scripts/run-step.mjs";
 import { expandSnippet, fences } from "../scripts/harness/harness.mjs";
@@ -247,4 +248,11 @@ test("report: failed steps are shown as text that cannot leave its code block", 
   const text = render({ ...args, failures: [{ step: "Tests", output: "```\n@someone <b>" }, { step: 1 }] });
   assert.match(text, /#### Failed steps\n\n\*\*Tests\*\*\n\n````text\n```\n@someone <b>\n````\n/);
   assert.doesNotMatch(render({ ...args, failures: null }), /Failed steps/);
+});
+
+test("conflicts: the label follows GitHub's answer and waits for one", () => {
+  assert.deepEqual(wanted({ state: "open", mergeable: false }), ["conflicts"]);
+  assert.deepEqual(wanted({ state: "open", mergeable: true }), []);
+  assert.equal(wanted({ state: "open", mergeable: null }), null);
+  assert.equal(wanted({ state: "closed", mergeable: false }), null);
 });
