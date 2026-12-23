@@ -2,7 +2,7 @@
 
 Open **Workspace** beside a saved note to see which files link to it, which notes it mentions, and which references need attention.
 
-In the preview, **Alpine light** connects field observations to a photography experiment. Search for `#camera` to find the camera settings and exposure log. Clear the search to see how those notes connect to the one you’re reading.
+The preview shows **Workspace** on the right, with three linked notes and a backlink from **Research workflow**. The sample note on the left includes a screenshot of Google running in [Chrome View for Windows](https://github.com/0Murat0654/typora-extensions-and-themes#chrome-view-for-typora), a separate install for Typora 1.14.18. The store package provides the note tools only.
 
 ## Try it with two notes
 
