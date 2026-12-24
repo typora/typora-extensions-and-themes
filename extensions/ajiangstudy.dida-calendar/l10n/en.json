@@ -1,0 +1,9 @@
+{
+  "sync.done": "Synced {0} Dida tasks",
+  "sync.failed": "Sync failed: {0}",
+  "token.saved": "Dida API token saved securely",
+  "token.cleared": "Dida API token cleared",
+  "task.created": "Created Dida task: {0}",
+  "weekly.updated": "Updated weekly report block in place ({0} tasks)",
+  "weekly.inserted": "Inserted weekly completed tasks ({0} tasks)"
+}
