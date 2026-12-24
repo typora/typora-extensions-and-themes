@@ -33,6 +33,10 @@ Lightweight **Dida365 / TickTick** calendar, task manager, summary dashboard, IS
 - **`network` (`https://api.dida365.com`, `https://api.ticktick.com`)**: Connects exclusively to official Dida365 / TickTick Open API v1 endpoints. No telemetry, analytics, or third-party relays.
 - **`document: write`**: Used to read selected text when creating a task from selection, insert today's tasks, insert or non-destructively update the `<!-- dida:weekly-completed -->` block in the active document, and link/open the active document.
 - **`clipboard`**: Used only when you click **Copy Markdown** in Summary or Weekly Report views.
+- **`ai`**: Registers three tools for Typora's built-in AI assistant (data is only read or sent when the assistant invokes a tool):
+  - `dida_list_tasks` (`read`): Returns up to 100 matching tasks to the AI assistant with fields `id`, `title`, `project`, `status`, `priority`, `isAllDay`, `startDate`, `dueDate`, `completedTime`, `tags`, and `content` (and queries Dida365 / TickTick for completed date ranges or initial sync when needed).
+  - `dida_weekly_completed` (`read`): Fetches completed tasks for the requested ISO week from Dida365 / TickTick and returns rendered Markdown along with task `title`, `project`, `completedTime`, and `tags` to the AI assistant.
+  - `dida_create_task` (`external`): Sends AI-provided `title`, `content`, `project` (resolved to a `projectId` or Inbox), `startDate`, `dueDate`, `isAllDay`, `priority`, and `tags` to Dida365 / TickTick to create a task, then returns `created`, `id`, `title`, and `projectId`.
 - **Credentials**: Your `dp_` API token is stored strictly in the OS credential store via `typora.secrets` and never written to plaintext settings.
 
 ## License

@@ -30,7 +30,8 @@
       "https://api.ticktick.com"
     ],
     "document": "write",
-    "clipboard": true
+    "clipboard": true,
+    "ai": true
   },
   "contributes": {
     "templates": "templates",
