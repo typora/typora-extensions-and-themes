@@ -1,0 +1,84 @@
+{
+  "id": "liuxiaozha.llm-wiki",
+  "name": "LLM Wiki",
+  "version": "1.0.0",
+  "engines": {
+    "typora": ">=2.0.0"
+  },
+  "description": "Compile raw notes into an interconnected Markdown wiki with your AI model: ingest sources, query with citations, compound answers into pages, and lint broken links or orphans.",
+  "author": "LIUXIAOZHA",
+  "tags": ["AI", "Detail View", "Writing", "Productivity"],
+  "keywords": ["wiki", "knowledge base", "karpathy", "backlinks", "wikilinks", "ingest", "lint", "pkm", "llm"],
+  "permissions": {
+    "document": "read",
+    "workspace": "read",
+    "ai": true,
+    "process": ["python3", "python"]
+  },
+  "contributes": {
+    "detailViews": [
+      {
+        "id": "wiki",
+        "title": "LLM Wiki",
+        "icon": "book-open",
+        "sfSymbol": "books.vertical",
+        "entry": "view.html",
+        "retainWhenHidden": true
+      }
+    ],
+    "commands": [
+      { "id": "init", "title": "Initialize LLM Wiki", "category": "LLM Wiki" },
+      { "id": "ingest", "title": "Ingest Source into Wiki…", "category": "LLM Wiki" },
+      { "id": "query", "title": "Query Wiki…", "category": "LLM Wiki" },
+      { "id": "lint", "title": "Lint Wiki Health", "category": "LLM Wiki" },
+      { "id": "rebuildIndex", "title": "Rebuild Wiki Index", "category": "LLM Wiki" }
+    ],
+    "menus": {
+      "extensions": [
+        { "command": "init" },
+        { "command": "ingest" },
+        { "command": "query" },
+        { "command": "lint" },
+        { "command": "rebuildIndex" }
+      ]
+    },
+    "configuration": {
+      "title": "LLM Wiki",
+      "properties": {
+        "rawDir": {
+          "type": "string",
+          "default": "raw",
+          "title": "Raw sources folder",
+          "description": "Read-only folder holding original articles, papers, and notes."
+        },
+        "wikiDir": {
+          "type": "string",
+          "default": "wiki",
+          "title": "Wiki pages folder",
+          "description": "Folder where compiled Markdown wiki pages are maintained."
+        },
+        "schemaFile": {
+          "type": "string",
+          "default": "WIKI.md",
+          "title": "Schema file",
+          "description": "Markdown file describing wiki conventions and page structure."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["auto", "en", "zh-CN"],
+          "enumLabels": ["Match app language", "English", "简体中文"],
+          "default": "auto",
+          "title": "Wiki language",
+          "description": "Language used for UI labels, generated templates, compiled pages, and answers."
+        },
+        "autoConfirmWrite": {
+          "type": "boolean",
+          "default": false,
+          "title": "Apply AI changes without preview",
+          "description": "When off, review proposed file creates and updates before writing to disk."
+        }
+      }
+    }
+  },
+  "main": "main.js"
+}
