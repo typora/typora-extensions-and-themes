@@ -717,30 +717,32 @@
   });
 
   if (view) {
-    view.onActiveFile((file) => {
-      const prevFolder = state.folder;
-      const prevPath = state.activeFile?.path || "";
-      state.activeFile = file || null;
-      const nextFolder = file?.folder || "";
-      const nextPath = file?.path || "";
-      if (nextFolder) {
-        if (nextFolder !== prevFolder) {
-          state.folder = nextFolder;
-          state.scan = null;
-          state.previewPlan = null;
-          state.queryResult = null;
-          state.aiLintResult = null;
-          state.selectedRaw = "";
-          state.useActiveDoc = false;
-          render();
-          dispatchJob("scan", { activeFile: nextPath });
-        } else if (nextPath !== prevPath && !state.job) {
-          dispatchJob("scan", { activeFile: nextPath });
+    if (typeof view.onActiveFile === "function") {
+      view.onActiveFile((file) => {
+        const prevFolder = state.folder;
+        const prevPath = state.activeFile?.path || "";
+        state.activeFile = file || null;
+        const nextFolder = file?.folder || "";
+        const nextPath = file?.path || "";
+        if (nextFolder) {
+          if (nextFolder !== prevFolder) {
+            state.folder = nextFolder;
+            state.scan = null;
+            state.previewPlan = null;
+            state.queryResult = null;
+            state.aiLintResult = null;
+            state.selectedRaw = "";
+            state.useActiveDoc = false;
+            render();
+            dispatchJob("scan", { activeFile: nextPath });
+          } else if (nextPath !== prevPath && !state.job) {
+            dispatchJob("scan", { activeFile: nextPath });
+          }
+        } else {
+          syncFromStorage();
         }
-      } else {
-        syncFromStorage();
-      }
-    });
+      });
+    }
     setTimeout(() => {
       syncFromStorage();
       if (!state.scan && !state.job) dispatchJob("scan", { activeFile: state.activeFile?.path || "" });
