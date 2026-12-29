@@ -1,0 +1,51 @@
+{
+  "id": "superbed.image-uploader",
+  "name": "Superbed Image Uploader",
+  "version": "1.0.0",
+  "description": "Upload selected images directly to your Superbed account and insert their HTTPS links.",
+  "author": "Superbed",
+  "tags": ["Image Uploader", "Media"],
+  "keywords": ["superbed", "聚合图床", "image upload", "image hosting", "markdown", "CDN"],
+  "permissions": {
+    "network": ["https://api.superbed.cc", "https://api.superbed.cn"]
+  },
+  "main": "main.js",
+  "contributes": {
+    "imageUploaders": [
+      {
+        "id": "superbed",
+        "title": "Superbed / 聚合图床",
+        "description": "Upload images using your Superbed API key (Lite or higher subscription).",
+        "url": "https://superbed.cc"
+      }
+    ],
+    "commands": [
+      {
+        "id": "forgetApiKeys",
+        "title": "Forget Superbed API Keys",
+        "category": "Superbed"
+      }
+    ],
+    "configuration": {
+      "title": "Superbed",
+      "secretsCommand": "saveApiKey",
+      "properties": {
+        "region": {
+          "type": "string",
+          "title": "Upload endpoint",
+          "default": "international",
+          "enum": ["international", "china"],
+          "enumLabels": ["International (superbed.cc)", "China mainland (superbed.cn)"],
+          "description": "The selected endpoint receives images and its own saved API key. Uploaded links can be public."
+        },
+        "apiKey": {
+          "type": "string",
+          "format": "secret",
+          "title": "Superbed API key",
+          "default": "",
+          "description": "Requires Lite or higher. Stored in Typora's secret store for the selected endpoint and sent only in the X-API-Key header to that endpoint. Leave empty to keep it. The Forget Superbed API Keys command removes saved keys."
+        }
+      }
+    }
+  }
+}
