@@ -1,7 +1,5 @@
-const ENDPOINTS = Object.freeze({
-  international: "https://api.superbed.cc/api/v1/upload/",
-  china: "https://api.superbed.cn/api/v1/upload/",
-});
+const ENDPOINT = "https://api.superbed.cc/api/v1/upload/";
+const API_KEY_NAME = "apiKey:cc";
 
 const EXTENSIONS = Object.freeze({
   "image/jpeg": "jpg",
@@ -21,18 +19,6 @@ const EXTENSIONS = Object.freeze({
 
 const REQUEST_TIMEOUT_MS = 90_000;
 const UPLOAD_BUDGET_MS = 540_000;
-
-function selectedRegion() {
-  const region = typora.settings.get("region");
-  if (region !== "international" && region !== "china") {
-    throw new Error("Select a Superbed upload endpoint in the extension settings.");
-  }
-  return region;
-}
-
-function keyName(region) {
-  return "apiKey:" + region;
-}
 
 function validateKey(value) {
   if (typeof value !== "string" || !value.trim() || /[\r\n]/.test(value)) {
@@ -71,7 +57,7 @@ async function multipart(image) {
 }
 
 function statusError(status) {
-  if (status === 401) return "Superbed rejected the API key. Check the selected endpoint and saved key.";
+  if (status === 401) return "Superbed rejected the API key. Check the saved api.superbed.cc key.";
   if (status === 403) return "Superbed denied the upload. Check your API plan, quota and account permissions.";
   if (status === 413) return "The image exceeds the server's upload size limit.";
   if (status === 429) return "Superbed upload rate limit reached. Wait before trying again.";
@@ -99,11 +85,11 @@ function resultUrl(result) {
   return value;
 }
 
-async function uploadOne(image, endpoint, key, timeoutMs) {
+async function uploadOne(image, key, timeoutMs) {
   const { body, contentType } = await multipart(image);
   let response;
   try {
-    response = await typora.net.fetch(endpoint, {
+    response = await typora.net.fetch(ENDPOINT, {
       method: "POST",
       headers: { "X-API-Key": key, "Content-Type": contentType },
       body,
@@ -114,7 +100,7 @@ async function uploadOne(image, endpoint, key, timeoutMs) {
     // Do not log the underlying error, which could contain a URL or credential.
     throw new Error("Could not reach Superbed. The upload may have completed; check your account before retrying.");
   }
-  if (response.url && response.url !== endpoint) {
+  if (response.url && response.url !== ENDPOINT) {
     throw new Error("Superbed redirected the upload unexpectedly. Check your account before retrying.");
   }
   if (!response.ok) throw new Error(statusError(response.status));
@@ -130,9 +116,8 @@ async function uploadImages(images) {
   if (images.length === 0) return [];
   // Validate every input before creating anything remotely.
   const prepared = images.map(prepareImage);
-  const region = selectedRegion();
-  const endpoint = ENDPOINTS[region];
-  const key = validateKey(await typora.secrets.get(keyName(region)));
+  // A new CC-only slot deliberately ignores all legacy region keys.
+  const key = validateKey(await typora.secrets.get(API_KEY_NAME));
   const started = Date.now();
   const urls = [];
   for (const image of prepared) {
@@ -141,7 +126,7 @@ async function uploadImages(images) {
       throw new Error("Upload time limit reached. " + urls.length + " image(s) may already be in your Superbed account.");
     }
     try {
-      urls.push(await uploadOne(image, endpoint, key, Math.min(REQUEST_TIMEOUT_MS, remaining)));
+      urls.push(await uploadOne(image, key, Math.min(REQUEST_TIMEOUT_MS, remaining)));
     } catch (error) {
       // Returning a partial array would shift image links in the document.
       // Never auto-retry a POST because its outcome may be uncertain.
@@ -155,12 +140,12 @@ async function uploadImages(images) {
 export function activate(ctx) {
   ctx.subscriptions.push(
     typora.commands.register("saveApiKey", async ({ apiKey }) => {
-      const region = selectedRegion();
-      await typora.secrets.set(keyName(region), validateKey(apiKey));
+      await typora.secrets.set(API_KEY_NAME, validateKey(apiKey));
     }),
     typora.commands.register("forgetApiKeys", async () => {
-      await typora.secrets.delete(keyName("international"));
-      await typora.secrets.delete(keyName("china"));
+      await typora.secrets.delete(API_KEY_NAME);
+      await typora.secrets.delete("apiKey:international");
+      await typora.secrets.delete("apiKey:china");
       await typora.ui.toast("Saved Superbed API keys removed from this computer.");
     }),
     typora.images.registerUploader("superbed", uploadImages),
