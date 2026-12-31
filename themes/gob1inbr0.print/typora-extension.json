@@ -1,0 +1,21 @@
+{
+  "id": "gob1inbr0.print",
+  "name": "Print",
+  "version": "1.0.0",
+  "description": "A compact print layout with A4 and US Letter widths.",
+  "author": "Christian Schwarzenberger (semi72) · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "Print",
+    "semi72",
+    "Typora 2",
+    "writing"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/print"
+    ]
+  }
+}
