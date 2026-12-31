@@ -1,0 +1,13 @@
+{
+  "id": "faasss.quote-follow-up",
+  "name": "Quote Follow-Up",
+  "version": "1.0.0",
+  "description": "Templates and snippets for tracking sent quotes and following up on day 2, day 5, and day 9.",
+  "author": "faasss",
+  "tags": ["Template", "Productivity"],
+  "keywords": ["quote", "follow-up", "freelancer", "sales", "tracker", "messages"],
+  "contributes": {
+    "templates": "templates",
+    "snippets": "snippets"
+  }
+}
