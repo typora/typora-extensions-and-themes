@@ -1,0 +1,55 @@
+{
+  "id": "superbed.image-uploader",
+  "name": "Superbed Image Uploader",
+  "version": "1.0.1",
+  "description": "Upload images requested by Typora to api.superbed.cc, the only network permission, and insert their HTTPS links.",
+  "author": "Superbed",
+  "tags": [
+    "Image Uploader",
+    "Media"
+  ],
+  "keywords": [
+    "superbed",
+    "聚合图床",
+    "image upload",
+    "image hosting",
+    "markdown",
+    "CDN"
+  ],
+  "permissions": {
+    "network": [
+      "https://api.superbed.cc"
+    ]
+  },
+  "main": "main.js",
+  "contributes": {
+    "imageUploaders": [
+      {
+        "id": "superbed",
+        "title": "Superbed / 聚合图床",
+        "description": "Upload selected images to api.superbed.cc using your API key (Lite or higher subscription).",
+        "url": "https://superbed.cc"
+      }
+    ],
+    "commands": [
+      {
+        "id": "forgetApiKeys",
+        "title": "Forget Superbed API Keys",
+        "category": "Superbed"
+      }
+    ],
+    "configuration": {
+      "title": "Superbed",
+      "secretsCommand": "saveApiKey",
+      "properties": {
+        "apiKey": {
+          "type": "string",
+          "format": "secret",
+          "title": "Superbed API key",
+          "default": "",
+          "description": "Requires Lite or higher. Enter a fresh key for api.superbed.cc; legacy region keys are not reused. Stored in Typora’s secret store and sent only in the X-API-Key header to api.superbed.cc. Leave empty to keep it. The Forget Superbed API Keys command removes saved keys."
+        }
+      }
+    }
+  }
+}
