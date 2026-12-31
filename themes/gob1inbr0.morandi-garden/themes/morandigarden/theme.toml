@@ -1,0 +1,126 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+name = "Morandi Garden"
+color-scheme = "light"
+version = "1.0.0"
+author = "Kitsunee-CN · v2 by Gob1inBr0"
+css = "theme.css"
+
+[vars]
+body-font = "\"Alibaba PuHuiTi 3.0\", PuHuiTi, \"PingFang SC\", \"Microsoft YaHei\", sans-serif"
+mono-font = "\"JetBrains Mono NL\", \"JetBrains Mono\", \"Fira Code\", monospace"
+font-size = "16px"
+line-height = 1.8
+letter-spacing = "0"
+content-width = "828px"
+paragraph-spacing = "0.85em"
+text-align = "left"
+bg = "#fbfdfb"
+text = "#403c3c"
+heading = "#7a5f52"
+muted = "#5c675e"
+accent = "#506956"
+border = "#dde6df"
+code-bg = "#f0f5f3"
+surface = "#eef4ef"
+heading-font = "\"Alibaba PuHuiTi 3.0\", PuHuiTi, \"PingFang SC\", \"Microsoft YaHei\", sans-serif"
+link = "#506956"
+selection = "color-mix(in srgb, $accent 25%, transparent)"
+inline-code-bg = "#f0f5f3"
+highlight = "#fff2af"
+
+[elements.headings]
+weight = 700
+letter-spacing = "0"
+line-height = 1.4
+
+[elements.h1]
+size = "2.2em"
+margin = ["0", "0.5em"]
+color = "$heading"
+rule = "below"
+rule-color = "#dde6df"
+
+[elements.h2]
+size = "1.8em"
+margin = ["1.3em", "0.5em"]
+color = "#506956"
+weight = 800
+
+[elements.h3]
+size = "1.5em"
+margin = ["1.3em", "0.5em"]
+color = "#7a6f89"
+
+[elements.h4]
+size = "1.3em"
+margin = ["1.3em", "0.5em"]
+color = "#626f78"
+
+[elements.h5]
+size = "1.1em"
+margin = ["1.3em", "0.5em"]
+color = "#76695f"
+
+[elements.h6]
+size = "1em"
+margin = ["1.3em", "0.5em"]
+color = "#6a685f"
+
+[elements.blockquote]
+style = "bar"
+bar-color = "#7a5f52"
+color = "$text"
+bar-width = "4px"
+bg = "$surface"
+
+[elements.code-block]
+style = "card"
+border = "$border"
+radius = "6px"
+font-size = "0.9em"
+color = "$text"
+
+[elements.inline-code]
+color = "$text"
+border = "transparent"
+radius = "3px"
+
+[elements.strong]
+weight = 700
+color = "$heading"
+
+[elements.link]
+underline = "hover"
+
+[elements.table]
+style = "lines"
+header-bg = "$surface"
+border = "$border"
+stripe = "$surface"
+
+[elements.hr]
+color = "$border"
+thickness = "1px"
+
+[elements.list]
+marker-color = "$muted"
+
+[chrome]
+sidebar-bg = "$surface"
+page-bg = "$bg"
+text = "$text"
+text-muted = "$muted"
+accent = "$accent"
+tree-selected-bg = "$selection"
+tree-selected-fg = "$text"
+divider = "$border"
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/JetBrainsMono-Regular.woff2"
+weight = 400
+
+[[fonts]]
+family = "JetBrains Mono"
+src = "fonts/JetBrainsMono-Bold.woff2"
+weight = 700
