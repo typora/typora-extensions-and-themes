@@ -1,0 +1,21 @@
+{
+  "id": "gob1inbr0.bloom",
+  "name": "Bloom",
+  "version": "1.0.0",
+  "description": "Eight botanical palettes with tinted headings and soft gradients in light and dark appearances.",
+  "author": "webkubor · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "Bloom",
+    "webkubor",
+    "Typora 2",
+    "writing"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/bloom"
+    ]
+  }
+}
