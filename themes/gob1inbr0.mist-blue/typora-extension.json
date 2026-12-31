@@ -1,0 +1,21 @@
+{
+  "id": "gob1inbr0.mist-blue",
+  "name": "Mist Blue",
+  "version": "1.0.0",
+  "description": "A cool grey-blue workspace with a pale writing surface, compact code and quiet callouts.",
+  "author": "itworksig · v2 by Gob1inBr0",
+  "tags": [
+    "Theme"
+  ],
+  "keywords": [
+    "Mist Blue",
+    "itworksig",
+    "Typora 2",
+    "writing"
+  ],
+  "contributes": {
+    "themes": [
+      "themes/mist-blue"
+    ]
+  }
+}
